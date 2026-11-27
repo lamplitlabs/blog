@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "AI Security: Unicode Tricks vs Keyword Guardrails, Measured"
+title: "AI Security: 20 Prompt-Injection Lines in 9 Unicode Disguises vs a Regex Guard"
 date: 2026-11-26 00:05:00 +0100
 categories: ai
 author: manishtiwari25

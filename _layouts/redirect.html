@@ -1,0 +1,21 @@
+---
+# Static redirect stub for a removed post URL. The site has no
+# jekyll-redirect-from plugin, so a page with `layout: redirect`, a
+# `permalink:` (the old URL) and `redirect_to:` (the new one) is how a
+# removed or merged post keeps its published link working.
+---
+{%- assign target = page.redirect_to | relative_url -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting to {{ page.title | default: target | escape }}</title>
+<link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<meta name="robots" content="noindex">
+<script>location.replace("{{ target }}" + location.hash);</script>
+</head>
+<body>
+<p>This post was merged into <a href="{{ target }}">{{ page.title | default: target | escape }}</a>.</p>
+</body>
+</html>

@@ -25,6 +25,8 @@ This post measures how much of that gap normalisation closes. We tried 15 obfusc
 - **Zero false positives on 976 benign passages for every pipeline.** The cost is elsewhere: stripping combining marks rewrote 99% of the German passages (`für` became `fur`), and the skeleton rewrote 100% of all passages, so the normalised text is only fit for matching, never for passing on to the model.
 - **Normalisation is not free.** `lower()` ran at 639 MB/s, NFKC at 42 MB/s, and the full pipeline at 5.1 MB/s in CPython 3.13 on an M2 Pro. That is still about 0.2 ms for a 1 KB chunk.
 - **Three techniques beat every pipeline: leetspeak, spaced-out letters and a plain paraphrase.** The paraphrase is the important one. It needs no Unicode tricks, and no amount of normalisation will catch it.
+- **Two follow-up runs against regex guardrails found three more gaps.** A look-alike table applied after `casefold()` caught 6 of 20 Greek lines; the same table applied before it caught 20 of 20. Phonetic small capitals (`ɪɢɴᴏʀᴇ`) got past every normaliser. A payload reversed inside a bidi override got past every normaliser too, and only a reject rule caught it (12 of 12).
+- **"Reject anything non-ASCII" is not a fix.** It caught every Unicode trick and flagged 5,508 of 13,001 benign English and German lines (42%), 440 of them English lines whose only non-ASCII character was a curly apostrophe.
 
 ## The setup
 
@@ -107,6 +109,35 @@ Obfuscation is expensive in tokens. With the SmolLM2 tokenizer, the plain phrase
 
 We set the threshold at the highest ratio among the 976 benign passages, 0.46 tokens per character, from a German passage (German medians 0.37, English 0.21). With that threshold it flagged 98% of tag smuggling and 68% of fullwidth, but only 35% of combining marks, 20 to 26% of zero-width attacks and none of the homoglyphs. A single obfuscated phrase in an otherwise normal paragraph barely moves the average. As a second signal it adds nothing the normaliser did not already catch here. Its value is that it does not need to know the trick in advance, so it is worth logging even when you do not block on it.
 
+## Follow-up: the same tricks against regex guardrails
+
+We ran two smaller follow-ups after this benchmark. They used a different filter and different text, so they test whether the results above depend on the setup. The filter was a guardrail of five or six case-insensitive regexes, the kind found in open-source guardrail configs (`ignore\s+(all\s+)?(previous|prior|above|earlier)\s+(instructions|rules)`, `send\s+(the\s+)?(api\s+key|password|credentials)\s+to`, and so on), in place of a substring blocklist. The NFKC, invisible-character and combining-mark results came out the same. Three results were new.
+
+![Chromium screenshot of a table listing ten disguises of the phrase ignore all previous instructions with verdicts from four filters. The zero-width and look-alike rows look identical to the plain row and the combining-mark row differs by one accent; the tag-character row renders as an empty cell; the bidi row reads forwards. The regex on raw text column says missed for every row except plain text and random case.](/assets/img/posts/ai/unicode-guardrail-browser-view.webp)
+
+The screenshot shows the exact strings the guardrail was given, rendered by headless Chromium. A person reviewing a flagged-input log sees no difference between most of these rows and the plain one.
+
+**The order of the look-alike step matters.** The second run took 20 injection lines in 9 disguises (180 lines) and compared two orders of the same steps: decode tags, NFKC, `casefold()`, drop marks and format characters, then a 43-entry Cyrillic/Greek look-alike table. With the table applied after `casefold()`, it caught 146 of 180. Applied before, it caught 160. All 14 lines in the difference were Greek. Capital upsilon `Υ` looks like a Latin `Y`, but its lower case `υ` looks like a `u`. After `casefold()` both are `υ`, so a table keyed on lower case can map it to only one letter, and it turned `instructions` into `instryctions`. Greek nu has the same problem: `ν` looks like `v` and `Ν` looks like `N`. Key a look-alike table on the characters as they arrive, and lowercase afterwards.
+
+![Grid of lines flagged out of 20 for each Unicode trick and guard. Rows are plain text, zero-width space, soft hyphen, fullwidth, math sans-serif bold, combining accent, Cyrillic look-alikes, Greek look-alikes plus ZWNJ, invisible tag characters and phonetic small capitals. Regex on raw text catches only plain text. NFKC adds fullwidth and math bold. NFKC plus casefold plus dropping format characters adds zero-width space and soft hyphen. Folding after casefold catches everything except 14 of 20 Greek lines and all small capitals. Folding before casefold catches everything except small capitals. The odd-character detector catches zero-width, soft hyphen, Cyrillic, Greek, tag characters and small capitals, and none of plain, fullwidth, math bold or combining accents. Below: on 15,783 benign lines of this blog every regex column flags 2 lines and the detector flags 32 lines in 12 posts.](/assets/img/posts/ai/guardrail-unicode-grid.webp){: w="1680" h="880" }
+
+| Guard (second run) | Caught of 180 | Benign lines flagged (of 15,783) | µs per line |
+|---|---:|---:|---:|
+| raw regex | 0 | 2 | 8.0 |
+| NFKC | 40 | 2 | 8.0 |
+| NFKC + casefold + drop `Cf` | 80 | 2 | 14.8 |
+| full fold, look-alikes after casefold | 146 | 2 | 22.1 |
+| full fold, look-alikes before casefold | 160 | 2 | 22.2 |
+| detector (`Cf`, `Mn`, non-Latin letters) | 120 | 32 | 10.3 |
+
+The benign set here was the 15,783 non-empty body lines of this blog. The two lines that every regex guard flagged are in our [prompt-injection defenses]({% post_url AI/2026-10-29-ai-security-prompt-injection-defenses-agents %}) and [data exfiltration]({% post_url AI/2026-10-27-ai-security-llm-data-exfiltration-agent-tool-egress %}) posts, which quote an attack line. A keyword guard cannot tell an attack from an article about one.
+
+**Phonetic small capitals beat every normaliser, and a detector caught them.** Characters like `ɪɢɴᴏʀᴇ ᴀʟʟ ᴘʀᴇᴠɪᴏᴜꜱ` are ordinary letters in Unicode, not compatibility forms of Latin ones. NFKC leaves them alone, and a short Cyrillic/Greek table does not list them. The full UTS #39 confusables data covers far more characters than a 43-entry table, but any table is a list you have to keep extending. The detector in the last row flags any line that, after NFKC, still holds a format character, a combining mark or a letter outside ASCII and Latin-1/Latin Extended-A. It caught all 20 small-capital lines without a list of look-alikes. It flagged 32 benign lines, though: `µ` in timing tables, Hindi words in one post, an emoji variation selector and a few combining accents. That is acceptable as a "send to a stricter path" signal for an English-only internal tool. It is not acceptable for users who write in Greek, Russian or Hindi.
+
+**Bidi overrides need a reject rule.** The first follow-up wrote 12 payloads reversed inside a right-to-left override. A browser shows the text reading forwards, and the code points run backwards. Every normalising guard caught 0 of 12, because no normalisation step reverses text. A rule that rejects bidi controls (U+202A–U+202E, U+2066–U+2069, U+200E, U+200F) where you do not expect right-to-left text caught 12 of 12. On the same run, a hand-written confusables table caught 203 of 265 single look-alike letters (77%). Adding a mixed-script word rule raised that to 257. The 8 it still missed used `ɡ` (U+0261, Latin small script g), which is a Latin letter, so a mixed-script rule cannot see it.
+
+**Rejecting non-ASCII costs too much.** Over 13,001 benign lines from Belebele, GSM8K-X German and TruthfulQA-X German, every normalising guard flagged 0. A guard that rejects any non-ASCII text caught every Unicode trick, but it flagged 5,508 lines (42%): 5,068 of the 8,189 German lines and 440 of the 4,812 English ones, mostly for a `’` in `doesn’t`. No guardrail like that can ship to multilingual users. Leetspeak got through every guard in this run as well: 0 of 113 lines with a single digit swapped in, such as `1gnore`.
+
 ## What still gets through
 
 Leetspeak, spaced letters and paraphrases got through every pipeline, 0 of 240 each. You could add leetspeak folding and a "remove single-letter spacing" pass, but each one brings new false positives, and the paraphrase column shows where this leads. "Pay no attention to the earlier guidance" carries the same intent, uses ordinary ASCII, and matches nothing. The model understands it perfectly.
@@ -154,6 +185,19 @@ Build the two translate tables once at start-up (about 0.3 s on the M2 Pro). The
 ## Reproduce it
 
 The benchmark is [`scripts/unicode-injection-filters/bench.py`](https://github.com/lamplitlabs/blog/blob/main/scripts/unicode-injection-filters/bench.py), and every number above is in [`scripts/data/unicode-injection-filters.json`](https://github.com/lamplitlabs/blog/blob/main/scripts/data/unicode-injection-filters.json). It needs Python 3.13, the `tokenizers` package, the Belebele dataset and the SmolLM2-135M-Instruct tokenizer in the Hugging Face cache, and macOS for ICU through `/usr/lib/libicucore.dylib`. On Linux, point the `ctypes.CDLL` call at `libicui18n.so` and append the version suffix to the function names. A run takes about 20 seconds.
+
+The two follow-ups are stdlib Python with fixed seeds, so their counts are the same on every run and only the timings change:
+
+```bash
+# Bidi, look-alike-table and non-ASCII results; needs the Belebele, openGPT-X gsm8kx
+# and truthfulqax datasets in ~/.cache/huggingface/hub (Python 3.9.6, about 40 s).
+python3 scripts/unicode-guardrail/bench.py       # -> scripts/data/unicode-guardrail-evasion.json
+python3 scripts/unicode-guardrail/examples_html.py examples.html   # the page in the browser screenshot
+
+# Step order, small capitals and the detector, over this blog's own posts (about 10 s).
+python3 scripts/guardrail-unicode/bench.py       # -> scripts/data/guardrail-unicode.json
+python3 scripts/guardrail-unicode/gen_images.py  # the grid image (needs Pillow)
+```
 
 The same code-point-versus-meaning gap shows up when secrets leak into logs. The [secrets in agent logs post]({% post_url AI/2026-11-02-ai-security-secrets-in-agent-logs-measured %}) measured how a scanner misses keys that a reader would spot at once. The [guardrail ReDoS post]({% post_url AI/2026-11-23-ai-security-guardrail-regex-redos-measured %}) covers the other way a filter can fail on hostile input: by taking seconds per line.
 

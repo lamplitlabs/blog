@@ -63,13 +63,13 @@ out.flush()?;
 
 ## How we counted the system calls
 
-Wall time tells you that something is slow. A system-call count tells you why. On macOS, `strace` does not exist and `dtruss` needs root and SIP turned off. We used `syscount.c` instead: a 50-line C file built as a `.dylib`. It interposes `write`, `writev` and `read` through `DYLD_INSERT_LIBRARIES`, counts the calls and their bytes, and appends one line to a file at exit. This works on our own unsigned binaries without root. It does not work on system binaries such as `/bin/cat`, which SIP protects.
+Wall time tells you that something is slow. A system-call count tells you why. On macOS, `strace` does not exist and `dtruss` needs root and SIP turned off. We used `syscount.c.txt` instead: a 50-line C file built as a `.dylib`. It interposes `write`, `writev` and `read` through `DYLD_INSERT_LIBRARIES`, counts the calls and their bytes, and appends one line to a file at exit. This works on our own unsigned binaries without root. It does not work on system binaries such as `/bin/cat`, which SIP protects.
 
 ![Terminal panel titled syscount.dylib: write(2) calls per million lines, output of write-calls.tsv for the file sink. println 1,000,000 writes, eprintln 14,110,590, lock 1,000,000, bufwriter 16,743, bufwriter_64k 2,101, bufwriter_format 8,811, bufwriter_fd1 8,615, bufwriter_exit 16,742 writes; every variant wrote 70,536,967 bytes except bufwriter_exit with 70,536,604.](/assets/img/posts/performance/rust-stdout-line-buffered-bufwriter-write-calls.webp)
 
 The counts are the same for all three sinks (the full table is in `scripts/data/rust-buffered-io-m2pro.json`). Rust's choice of buffering does not depend on what stdout is connected to. The standard library docs for `std::io::stdout` describe the handle as line-buffered "when connected to a terminal". The measurement shows the same one-write-per-line behaviour for a file and a pipe too.
 
-C stdio is the reference here. `cprintf.c` prints the same bytes with `printf`. It costs 354 ns per line to a file, then 1,644 ns to a terminal, where libc switches to line buffering. To a terminal, C and `println!` are about equally slow. To a file, C is 5.7x faster than `println!` because libc buffers and Rust does not. We could not count `printf`'s system calls, because libc calls its own internal write and interposition does not see that. The timing and the kernel time (1.25 s to a terminal, 0.06 s to a file) show the same switch.
+C stdio is the reference here. `cprintf.c.txt` prints the same bytes with `printf`. It costs 354 ns per line to a file, then 1,644 ns to a terminal, where libc switches to line buffering. To a terminal, C and `println!` are about equally slow. To a file, C is 5.7x faster than `println!` because libc buffers and Rust does not. We could not count `printf`'s system calls, because libc calls its own internal write and interposition does not see that. The timing and the kernel time (1.25 s to a terminal, 0.06 s to a file) show the same switch.
 
 ## Where println! spends its time
 

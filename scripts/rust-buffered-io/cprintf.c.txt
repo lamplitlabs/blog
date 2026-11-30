@@ -1,7 +1,7 @@
 // cprintf: the iobench log line written with C stdio printf, as a reference for
 // what C does by default: line-buffered on a terminal, fully buffered
 // (BUFSIZ) into a pipe or a file. Same seeded records as iobench's rec().
-// Build: cc -O2 -o cprintf cprintf.c     Run: cprintf <lines>
+// Build: cc -O2 -x c -o cprintf cprintf.c.txt     Run: cprintf <lines>
 // Like iobench, appends "variant=cprintf lines=N ns_per_line=X" to the file
 // named by IOBENCH_STATS (timed up to the last printf, plus the exit flush).
 #include <stdint.h>

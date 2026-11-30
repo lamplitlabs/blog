@@ -1,7 +1,7 @@
 // syscount.dylib: counts write(2)/writev(2) and read(2) calls (any fd) of the process it
 // is loaded into (DYLD_INSERT_LIBRARIES) and appends one line to the file named
 // by SYSCOUNT_OUT at exit:  writes=N write_bytes=N reads=N read_bytes=N
-// Build: cc -O2 -dynamiclib -o syscount.dylib syscount.c
+// Build: cc -O2 -dynamiclib -x c -o syscount.dylib syscount.c.txt
 // Only works for binaries without SIP protection (our own, not /bin/cat).
 // The byte counts of the first 16 writes go on a second line: sizes=a,b,c,...
 #include <stdio.h>

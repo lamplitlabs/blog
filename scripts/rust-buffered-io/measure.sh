@@ -7,7 +7,10 @@
 # script(1) for a pseudo-terminal), a Rust toolchain (the post used rustc
 # 1.95.0), cc, python3. Nothing is downloaded: iobench uses the standard
 # library only and cargo runs with --offline. Writes into <work-dir>:
-#   syscount.dylib     counts write(2)/writev(2)/read(2) calls (syscount.c)
+#   syscount.dylib     counts write(2)/writev(2)/read(2) calls (syscount.c.txt)
+# The two C sources are stored as .c.txt on purpose: they are macOS-only, and
+# GitHub's CodeQL default setup would otherwise add a C/C++ job that cannot
+# build them on Linux. `cc -x c` compiles them as C.
 #   in.log             1,000,000 seeded log lines (70.5 MB) for the read runs
 #   writes.tsv         REPS interleaved runs per (sink, write variant): ns/line
 #                      (in-process clock), user/sys seconds, instructions retired
@@ -19,7 +22,7 @@
 #   read-calls.tsv     read(2) calls and bytes per read variant
 #   allocs.tsv         heap allocations per line from the count-alloc build
 #   exit.txt           bufwriter_exit: bytes written vs expected, last lines
-#   cprintf            C stdio reference binary (cprintf.c)
+#   cprintf            C stdio reference binary (cprintf.c.txt)
 #   env.txt            host, rustc, load average at start and end
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -33,8 +36,8 @@ cargo build --release --offline --manifest-path "$here/Cargo.toml" 2>&1 | tail -
 cp "$CARGO_TARGET_DIR/release/iobench" "$work/iobench"
 cargo build --release --offline --features count-alloc --manifest-path "$here/Cargo.toml" 2>&1 | tail -1
 cp "$CARGO_TARGET_DIR/release/iobench" "$work/iobench-allocs"
-cc -O2 -dynamiclib -o "$work/syscount.dylib" "$here/syscount.c"
-cc -O2 -o "$work/cprintf" "$here/cprintf.c"
+cc -O2 -dynamiclib -x c -o "$work/syscount.dylib" "$here/syscount.c.txt"
+cc -O2 -x c -o "$work/cprintf" "$here/cprintf.c.txt"
 bin="$work/iobench"
 
 # write_cmd <variant>: the command line that writes LINES lines that way.

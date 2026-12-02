@@ -1,0 +1,1802 @@
+{
+ "generated_from": "6af30a2",
+ "summary": {
+  "prs": 48,
+  "window_days": 26.7,
+  "first_merge": "2026-11-04T20:02:13+00:00",
+  "last_merge": "2026-12-01T13:19:24+00:00",
+  "kinds": {
+   "gate (tools/test.sh)": 7,
+   "new post": 27,
+   "post fix": 7,
+   "site/tooling fix": 7
+  },
+  "agents": 48,
+  "new_posts": 27,
+  "new_images": 131,
+  "agent_hours": {
+   "n": 42,
+   "median": 0.8,
+   "p90": 18.88,
+   "max": 167.89
+  },
+  "review_wait_hours": {
+   "n": 48,
+   "median": 2.1,
+   "p90": 78.06,
+   "max": 275.69
+  },
+  "lead_hours": {
+   "n": 42,
+   "median": 7.69,
+   "p90": 86.22,
+   "max": 277.11
+  },
+  "agent_hours_new_post": {
+   "n": 26,
+   "median": 1.23,
+   "p90": 7.32,
+   "max": 167.89
+  },
+  "commits_per_pr": {
+   "n": 48,
+   "median": 1.0,
+   "p90": 2,
+   "max": 5
+  },
+  "lines_added": {
+   "n": 48,
+   "median": 911.5,
+   "p90": 5473,
+   "max": 25228
+  },
+  "files": {
+   "n": 48,
+   "median": 8.5,
+   "p90": 27,
+   "max": 77
+  },
+  "gates_tip": {
+   "checked": 48,
+   "failed_prs": 44,
+   "failed_prs_excluding_rename": 16,
+   "failed_by_check": {
+    "check_header_aspect_ratio": 15,
+    "check_header_not_inline_body_image": 3,
+    "check_old_product_name": 44,
+    "check_post_slug_unique": 1
+   },
+   "seconds_per_tree": {
+    "n": 48,
+    "median": 16.55,
+    "p90": 24.9,
+    "max": 31.8
+   }
+  },
+  "gates_merge": {
+   "checked": 48,
+   "failed_prs": 44,
+   "failed_prs_excluding_rename": 15,
+   "failed_by_check": {
+    "check_header_aspect_ratio": 14,
+    "check_header_not_inline_body_image": 3,
+    "check_old_product_name": 44,
+    "check_post_slug_unique": 1
+   },
+   "seconds_per_tree": {
+    "n": 48,
+    "median": 13.6,
+    "p90": 29.2,
+    "max": 37.4
+   }
+  },
+  "own_rules": {
+   "checked": 48,
+   "red": 3,
+   "seconds_green_run": {
+    "n": 45,
+    "median": 35.4,
+    "p90": 40.3,
+    "max": 42.1
+   },
+   "red_windows": [
+    {
+     "red_from": "4be20b1",
+     "branch": "hive/fjord-90/job-20261125T234406Z-282f62",
+     "error": "ERROR: jekyll build emitted 1 'Conflict:' destination warning(s); one tag/category page silently overwrites another:",
+     "green_again": "f105686",
+     "fixed_by": "hive/chat-chat-20261127T041831-db8a5a",
+     "hours": 50.7
+    },
+    {
+     "red_from": "9655064",
+     "branch": "hive/fjord-92/job-20261126T111448Z-9685b7",
+     "error": "error: 3 line(s) still use the old product name 'Pulse' or an old post slug:",
+     "green_again": "ab105e2",
+     "fixed_by": "hive/cinder-93/job-20261126T151707Z-8d1d76",
+     "hours": 43.4
+    }
+   ]
+  },
+  "gate_growth": [
+   {
+    "sha": "e340878",
+    "at": "2026-11-03T11:19:38+05:30",
+    "author": "pulse",
+    "subject": "Squash repository history into a single commit",
+    "gates": 17,
+    "lines": 1221
+   },
+   {
+    "sha": "4c9cd23",
+    "at": "2026-11-03T11:22:28+05:30",
+    "author": "aurora",
+    "subject": "tools/test.sh: fail when a built page loads post.min.js without GLightbox",
+    "gates": 18,
+    "lines": 1268
+   },
+   {
+    "sha": "3c4189f",
+    "at": "2026-11-04T07:26:36+05:30",
+    "author": "tundra-5",
+    "subject": "tools/test.sh: alt-length gate skips inline code spans as well as fenced blocks",
+    "gates": 18,
+    "lines": 1307
+   },
+   {
+    "sha": "a560f7b",
+    "at": "2026-11-04T08:07:36+05:30",
+    "author": "borealis-6",
+    "subject": "tools/test.sh: body-image coverage and image-link scans skip fenced blocks and inline code spans",
+    "gates": 18,
+    "lines": 1322
+   },
+   {
+    "sha": "48e89e0",
+    "at": "2026-11-05T01:29:06+05:30",
+    "author": "quartz-10",
+    "subject": "Pad sandboxing-agent-tool-calls header to 40:21 so Chirpy's crop keeps the whole poster",
+    "gates": 18,
+    "lines": 1321
+   },
+   {
+    "sha": "547e199",
+    "at": "2026-11-05T13:40:55+05:30",
+    "author": "willow-15",
+    "subject": "Pad five AI-security/performance headers to 40:21 so Chirpy's crop keeps them whole",
+    "gates": 18,
+    "lines": 1316
+   },
+   {
+    "sha": "75c6c15",
+    "at": "2026-11-06T01:49:49+05:30",
+    "author": "meridian-19",
+    "subject": "tools/test.sh: fail when a post's header image is also embedded in its body",
+    "gates": 19,
+    "lines": 1467
+   },
+   {
+    "sha": "1d9bef0",
+    "at": "2026-11-06T08:43:39+05:30",
+    "author": "kestrel-21",
+    "subject": "Stop post-nav printing raw markdown 'another post tagged' link; escape <T> in link texts",
+    "gates": 20,
+    "lines": 1505
+   },
+   {
+    "sha": "f11e75c",
+    "at": "2026-11-08T13:34:51+05:30",
+    "author": "kestrel-34",
+    "subject": "Pad the data-curation post header to 40:21 so Chirpy stops cropping its sides",
+    "gates": 20,
+    "lines": 1504
+   },
+   {
+    "sha": "19a2b5e",
+    "at": "2026-11-22T07:16:38+01:00",
+    "author": "orbit-75",
+    "subject": "tools/test.sh: find mise outside PATH and pin a UTF-8 locale for bare-env runs",
+    "gates": 20,
+    "lines": 1530
+   },
+   {
+    "sha": "677703b",
+    "at": "2026-11-26T16:41:40+01:00",
+    "author": "cinder-93",
+    "subject": "Give the 2026-11-26 Unicode keyword-guard post its own slug; fail tools/test.sh on shared post slugs",
+    "gates": 21,
+    "lines": 1553
+   },
+   {
+    "sha": "c2644ae",
+    "at": "2026-11-27T10:29:30+01:00",
+    "author": "Manish Tiwari",
+    "subject": "Rename Pulse to Hive across the blog and link hivefleet.dev",
+    "gates": 21,
+    "lines": 1557
+   },
+   {
+    "sha": "37e1214",
+    "at": "2026-11-27T10:29:53+01:00",
+    "author": "Manish Tiwari",
+    "subject": "Show one own-product card per post, with no tracking",
+    "gates": 22,
+    "lines": 1659
+   },
+   {
+    "sha": "511cd5f",
+    "at": "2026-11-28T11:39:20+01:00",
+    "author": "yarrow-103",
+    "subject": "Merge hive/xenon-103/job-20261128T100408Z-559c10 onto hive/cinder-93/job-20261126T151707Z-8d1d76",
+    "gates": 23,
+    "lines": 1682
+   }
+  ]
+ },
+ "prs": [
+  {
+   "merge": "8b7ffd9",
+   "branch": "pulse/quartz-10/job-20261104T194820Z-4fdf5b",
+   "merged_at": "2026-11-04T20:02:13+00:00",
+   "commits": 1,
+   "authors": [
+    "quartz-10"
+   ],
+   "files": 3,
+   "lines_added": 1,
+   "lines_deleted": 2,
+   "kind": "gate (tools/test.sh)",
+   "new_posts": [],
+   "new_images": 1,
+   "test_sh_changed": true,
+   "agent_hours": 0.18,
+   "review_wait_hours": 0.05,
+   "lead_hours": 0.23,
+   "tip": "48e89e0",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_header_not_inline_body_image",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 17.3,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_header_not_inline_body_image",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.4,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 32.8,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "2d551f3",
+   "branch": "pulse/ripple-7/job-20261104T083204Z-404ffa",
+   "merged_at": "2026-11-05T01:31:55+00:00",
+   "commits": 1,
+   "authors": [
+    "ripple-7"
+   ],
+   "files": 12,
+   "lines_added": 1613,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-04-fine-tuning-evaluation-measured-llama-cpp.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": false,
+   "agent_hours": 3.7,
+   "review_wait_hours": 13.3,
+   "lead_hours": 17.0,
+   "tip": "cf55a1b",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_header_not_inline_body_image",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 19.2,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_header_not_inline_body_image",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.6,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 33.1,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "398f5d4",
+   "branch": "pulse/vesper-15/job-20261105T080454Z-15b025",
+   "merged_at": "2026-11-05T08:11:12+00:00",
+   "commits": 1,
+   "authors": [
+    "vesper-15"
+   ],
+   "files": 3,
+   "lines_added": 4,
+   "lines_deleted": 0,
+   "kind": "post fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 0.04,
+   "review_wait_hours": 0.07,
+   "lead_hours": 0.1,
+   "tip": "a4d905d",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_header_not_inline_body_image",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 19.8,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_header_not_inline_body_image",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.3,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.6,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "39ae889",
+   "branch": "pulse/willow-15/job-20261105T080454Z-c729ea",
+   "merged_at": "2026-11-05T08:13:22+00:00",
+   "commits": 1,
+   "authors": [
+    "willow-15"
+   ],
+   "files": 8,
+   "lines_added": 2,
+   "lines_deleted": 7,
+   "kind": "gate (tools/test.sh)",
+   "new_posts": [],
+   "new_images": 2,
+   "test_sh_changed": true,
+   "agent_hours": 0.1,
+   "review_wait_hours": 0.04,
+   "lead_hours": 0.14,
+   "tip": "547e199",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 13.8,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.9,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.0,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "eb5eeee",
+   "branch": "evolve/20261105T161506Z-tundra-18-2",
+   "merged_at": "2026-11-05T20:31:06+00:00",
+   "commits": 1,
+   "authors": [
+    "meridian-19"
+   ],
+   "files": 1,
+   "lines_added": 151,
+   "lines_deleted": 0,
+   "kind": "gate (tools/test.sh)",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": true,
+   "agent_hours": null,
+   "review_wait_hours": 0.19,
+   "lead_hours": null,
+   "tip": "75c6c15",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 16.0,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.9,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.6,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "94b22e2",
+   "branch": "pulse/cinder-21/job-20261106T023046Z-f9b881",
+   "merged_at": "2026-11-06T03:12:16+00:00",
+   "commits": 1,
+   "authors": [
+    "cinder-21"
+   ],
+   "files": 13,
+   "lines_added": 1777,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/Languages/2026-11-06-rust-error-handling-thiserror-vs-anyhow-measured.md"
+   ],
+   "new_images": 6,
+   "test_sh_changed": false,
+   "agent_hours": 0.66,
+   "review_wait_hours": 0.03,
+   "lead_hours": 0.69,
+   "tip": "352a034",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 16.4,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.7,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.7,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "7f46a96",
+   "branch": "pulse/task-TASK-079",
+   "merged_at": "2026-11-06T03:15:53+00:00",
+   "commits": 1,
+   "authors": [
+    "kestrel-21"
+   ],
+   "files": 14,
+   "lines_added": 56,
+   "lines_deleted": 14,
+   "kind": "gate (tools/test.sh)",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": true,
+   "agent_hours": null,
+   "review_wait_hours": 0.04,
+   "lead_hours": null,
+   "tip": "11f5ea0",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 13.7,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.4,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 33.6,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "badb55e",
+   "branch": "pulse/willow-22/job-20261106T091647Z-d4da1a",
+   "merged_at": "2026-11-06T10:43:18+00:00",
+   "commits": 1,
+   "authors": [
+    "willow-22"
+   ],
+   "files": 28,
+   "lines_added": 2674,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-06-ai-sdlc-ai-code-review-gates-ci-go-measured.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": false,
+   "agent_hours": 1.41,
+   "review_wait_hours": 0.04,
+   "lead_hours": 1.44,
+   "tip": "dd2d568",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 13.6,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.7,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.9,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "927ec96",
+   "branch": "pulse/fjord-25/job-20261106T164420Z-1b3b44",
+   "merged_at": "2026-11-06T17:11:28+00:00",
+   "commits": 1,
+   "authors": [
+    "fjord-25"
+   ],
+   "files": 11,
+   "lines_added": 1694,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/Performance/2026-11-06-rust-tokio-async-performance-pitfalls-measured.md"
+   ],
+   "new_images": 4,
+   "test_sh_changed": false,
+   "agent_hours": 0.42,
+   "review_wait_hours": 0.03,
+   "lead_hours": 0.45,
+   "tip": "bc4fd7e",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 26.3,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.7,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.6,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "95e7e17",
+   "branch": "pulse/granite-25/job-20261106T164420Z-d59675",
+   "merged_at": "2026-11-06T17:30:42+00:00",
+   "commits": 1,
+   "authors": [
+    "granite-25"
+   ],
+   "files": 77,
+   "lines_added": 7389,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-06-ai-sdlc-spec-to-pr-agents-what-to-gate.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": false,
+   "agent_hours": 0.74,
+   "review_wait_hours": 0.04,
+   "lead_hours": 0.77,
+   "tip": "f8b7f34",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 21.9,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.6,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.1,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "3542298",
+   "branch": "pulse/quartz-25/job-20261106T184625Z-8baf3d",
+   "merged_at": "2026-11-06T18:49:19+00:00",
+   "commits": 1,
+   "authors": [
+    "quartz-25"
+   ],
+   "files": 1,
+   "lines_added": 1,
+   "lines_deleted": 0,
+   "kind": "site/tooling fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 0.02,
+   "review_wait_hours": 0.02,
+   "lead_hours": 0.05,
+   "tip": "9056b4b",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 24.8,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.3,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.4,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "6b4376a",
+   "branch": "pulse/ripple-28/job-20261107T082111Z-5992c0",
+   "merged_at": "2026-11-07T09:46:18+00:00",
+   "commits": 1,
+   "authors": [
+    "ripple-28"
+   ],
+   "files": 15,
+   "lines_added": 2127,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-07-enterprise-ai-token-budgets-concurrency-measured.md"
+   ],
+   "new_images": 7,
+   "test_sh_changed": false,
+   "agent_hours": 1.38,
+   "review_wait_hours": 0.03,
+   "lead_hours": 1.42,
+   "tip": "26c2ef1",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 31.8,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.0,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 38.5,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "fff953b",
+   "branch": "pulse/aurora-30/job-20261107T160525Z-729b0c",
+   "merged_at": "2026-11-07T17:37:11+00:00",
+   "commits": 1,
+   "authors": [
+    "aurora-30"
+   ],
+   "files": 15,
+   "lines_added": 4666,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-07-ai-sdlc-agent-code-review-loop-measured.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": false,
+   "agent_hours": 1.45,
+   "review_wait_hours": 0.08,
+   "lead_hours": 1.53,
+   "tip": "3dcd6af",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 24.9,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.1,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 36.3,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "5370b88",
+   "branch": "pulse/delta-31/job-20261107T233741Z-2355a3",
+   "merged_at": "2026-11-08T07:02:21+00:00",
+   "commits": 1,
+   "authors": [
+    "delta-31"
+   ],
+   "files": 11,
+   "lines_added": 3622,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-08-fine-tuning-replay-data-forgetting-measured.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": false,
+   "agent_hours": 7.32,
+   "review_wait_hours": 0.09,
+   "lead_hours": 7.41,
+   "tip": "f4fc4cf",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 26.3,
+   "gates_merge_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.0,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 38.4,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "01d171f",
+   "branch": "pulse/kestrel-34/job-20261108T063746Z-c27721",
+   "merged_at": "2026-11-08T08:08:54+00:00",
+   "commits": 1,
+   "authors": [
+    "kestrel-34"
+   ],
+   "files": 2,
+   "lines_added": 0,
+   "lines_deleted": 1,
+   "kind": "gate (tools/test.sh)",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": true,
+   "agent_hours": 1.45,
+   "review_wait_hours": 0.07,
+   "lead_hours": 1.52,
+   "tip": "f11e75c",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 24.9,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.2,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.7,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "b9cdc1b",
+   "branch": "evolve/20261108T071838Z-ember-34-2",
+   "merged_at": "2026-11-08T14:37:08+00:00",
+   "commits": 1,
+   "authors": [
+    "lumen-34"
+   ],
+   "files": 1,
+   "lines_added": 6,
+   "lines_deleted": 1,
+   "kind": "post fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": null,
+   "review_wait_hours": 6.46,
+   "lead_hours": null,
+   "tip": "50a33a5",
+   "gates_tip_failed": [
+    "check_header_aspect_ratio",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 23.7,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 13.5,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 36.3,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "7cfdf0c",
+   "branch": "pulse/blog-lead/job-20261108T154903Z-906836",
+   "merged_at": "2026-11-08T15:55:08+00:00",
+   "commits": 1,
+   "authors": [
+    "blog-lead"
+   ],
+   "files": 4,
+   "lines_added": 0,
+   "lines_deleted": 0,
+   "kind": "site/tooling fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 0.03,
+   "review_wait_hours": 0.07,
+   "lead_hours": 0.1,
+   "tip": "ec38233",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 23.5,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.4,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.6,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "ab879e7",
+   "branch": "pulse/sable-40/job-20261109T124845Z-ad4b1d",
+   "merged_at": "2026-11-09T13:04:49+00:00",
+   "commits": 1,
+   "authors": [
+    "sable-40"
+   ],
+   "files": 1,
+   "lines_added": 12,
+   "lines_deleted": 2,
+   "kind": "post fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 0.14,
+   "review_wait_hours": 0.13,
+   "lead_hours": 0.27,
+   "tip": "37ae6d3",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 15.9,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.0,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.5,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "2d91100",
+   "branch": "evolve/20261108T080541Z-lumen-34-2",
+   "merged_at": "2026-11-09T16:31:35+00:00",
+   "commits": 1,
+   "authors": [
+    "meridian-35"
+   ],
+   "files": 1,
+   "lines_added": 18,
+   "lines_deleted": 3,
+   "kind": "post fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": null,
+   "review_wait_hours": 28.31,
+   "lead_hours": null,
+   "tip": "7380141",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 16.6,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.2,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.8,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "d82fc9d",
+   "branch": "evolve/20261109T163335Z-ripple-41",
+   "merged_at": "2026-11-10T00:04:08+00:00",
+   "commits": 1,
+   "authors": [
+    "juniper-42"
+   ],
+   "files": 4,
+   "lines_added": 3,
+   "lines_deleted": 3,
+   "kind": "post fix",
+   "new_posts": [],
+   "new_images": 3,
+   "test_sh_changed": false,
+   "agent_hours": null,
+   "review_wait_hours": 3.41,
+   "lead_hours": null,
+   "tip": "3399791",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 19.8,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 13.7,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.3,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "cbafe92",
+   "branch": "pulse/fjord-49/job-20261111T055206Z-7e0f19",
+   "merged_at": "2026-11-11T06:16:50+00:00",
+   "commits": 1,
+   "authors": [
+    "fjord-49"
+   ],
+   "files": 1,
+   "lines_added": 3,
+   "lines_deleted": 3,
+   "kind": "site/tooling fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 0.29,
+   "review_wait_hours": 0.12,
+   "lead_hours": 0.41,
+   "tip": "7e4945a",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 14.8,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.9,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.1,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "fcb2fb2",
+   "branch": "pulse/harbor-47/job-20261110T184813Z-a75e10",
+   "merged_at": "2026-11-11T06:18:58+00:00",
+   "commits": 1,
+   "authors": [
+    "harbor-47"
+   ],
+   "files": 1,
+   "lines_added": 7,
+   "lines_deleted": 0,
+   "kind": "site/tooling fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 11.49,
+   "review_wait_hours": 0.02,
+   "lead_hours": 11.51,
+   "tip": "30bd291",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 13.6,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 11.9,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.3,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "80622d5",
+   "branch": "pulse/meridian-48/job-20261111T004915Z-7b6c5e",
+   "merged_at": "2026-11-11T06:20:57+00:00",
+   "commits": 1,
+   "authors": [
+    "meridian-48"
+   ],
+   "files": 14,
+   "lines_added": 1495,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/Performance/2026-11-11-go-pgo-profile-guided-optimization-measured.md"
+   ],
+   "new_images": 6,
+   "test_sh_changed": false,
+   "agent_hours": 5.48,
+   "review_wait_hours": 0.05,
+   "lead_hours": 5.53,
+   "tip": "5fb3214",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 14.8,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.1,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.9,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "a734ded",
+   "branch": "pulse/delta-51/job-20261111T122132Z-eb5a57",
+   "merged_at": "2026-11-23T01:28:20+00:00",
+   "commits": 1,
+   "authors": [
+    "delta-51"
+   ],
+   "files": 13,
+   "lines_added": 2674,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-11-ai-sdlc-flaky-agent-prs-ci-retries-measured.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": false,
+   "agent_hours": 1.42,
+   "review_wait_hours": 275.69,
+   "lead_hours": 277.11,
+   "tip": "9388af1",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 14.6,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 13.9,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.3,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "6388307",
+   "branch": "pulse/quartz-53/job-20261114T040310Z-25bd39",
+   "merged_at": "2026-11-23T01:28:28+00:00",
+   "commits": 1,
+   "authors": [
+    "quartz-53"
+   ],
+   "files": 1,
+   "lines_added": 1,
+   "lines_deleted": 1,
+   "kind": "site/tooling fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 19.42,
+   "review_wait_hours": 194.0,
+   "lead_hours": 213.42,
+   "tip": "a4afc6b",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 14.1,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 12.8,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.8,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "524fa27",
+   "branch": "pulse/nimbus-54/job-20261116T030505Z-d78d84",
+   "merged_at": "2026-11-23T01:28:39+00:00",
+   "commits": 1,
+   "authors": [
+    "nimbus-54"
+   ],
+   "files": 0,
+   "lines_added": 0,
+   "lines_deleted": 0,
+   "kind": "site/tooling fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 3.53,
+   "review_wait_hours": 162.86,
+   "lead_hours": 166.39,
+   "tip": "56adb38",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 13.0,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 13.4,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.8,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "6246a93",
+   "branch": "pulse/willow-54/job-20261119T140505Z-9cb10b",
+   "merged_at": "2026-11-23T01:28:49+00:00",
+   "commits": 1,
+   "authors": [
+    "willow-54"
+   ],
+   "files": 0,
+   "lines_added": 0,
+   "lines_deleted": 0,
+   "kind": "site/tooling fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 0.08,
+   "review_wait_hours": 83.32,
+   "lead_hours": 83.4,
+   "tip": "9bf31d6",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 13.7,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 17.5,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 34.2,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "c60558c",
+   "branch": "hive/sable-56/job-20261112T193153Z-012bd6",
+   "merged_at": "2026-11-23T01:28:59+00:00",
+   "commits": 1,
+   "authors": [
+    "sable-56"
+   ],
+   "files": 9,
+   "lines_added": 5071,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-19-ai-security-agent-tool-call-permission-boundaries-measured.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": false,
+   "agent_hours": 167.89,
+   "review_wait_hours": 78.06,
+   "lead_hours": 245.95,
+   "tip": "57daab2",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 14.6,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 19.0,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 36.2,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "ef71ca6",
+   "branch": "hive/pallas-65/job-20261119T231619Z-188a7c",
+   "merged_at": "2026-11-23T01:29:10+00:00",
+   "commits": 1,
+   "authors": [
+    "pallas-65"
+   ],
+   "files": 17,
+   "lines_added": 3434,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-20-ai-security-tool-call-argument-parser-differentials-rust-serde-measured.md"
+   ],
+   "new_images": 6,
+   "test_sh_changed": false,
+   "agent_hours": 0.75,
+   "review_wait_hours": 73.47,
+   "lead_hours": 74.21,
+   "tip": "f584751",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 18.4,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 15.3,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.1,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "b0e1a9b",
+   "branch": "hive/yarrow-77/job-20261122T173155Z-fba854",
+   "merged_at": "2026-11-23T01:29:20+00:00",
+   "commits": 2,
+   "authors": [
+    "yarrow-77"
+   ],
+   "files": 11,
+   "lines_added": 5473,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-22-ai-sdlc-agent-written-tests-mutation-testing-go-measured.md"
+   ],
+   "new_images": 3,
+   "test_sh_changed": false,
+   "agent_hours": 1.77,
+   "review_wait_hours": 6.19,
+   "lead_hours": 7.96,
+   "tip": "b344e3d",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 15.4,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 16.8,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 36.9,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "b18d203",
+   "branch": "hive/orbit-75/job-20261120T151558Z-0ff1e3",
+   "merged_at": "2026-11-23T01:29:29+00:00",
+   "commits": 1,
+   "authors": [
+    "orbit-75"
+   ],
+   "files": 1,
+   "lines_added": 33,
+   "lines_deleted": 7,
+   "kind": "gate (tools/test.sh)",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": true,
+   "agent_hours": 39.01,
+   "review_wait_hours": 19.21,
+   "lead_hours": 58.23,
+   "tip": "9f0621a",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 16.9,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 26.6,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 35.2,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "e2adcc5",
+   "branch": "hive/orbit-78/job-20261122T233321Z-91d84b",
+   "merged_at": "2026-11-23T01:34:48+00:00",
+   "commits": 1,
+   "authors": [
+    "orbit-78"
+   ],
+   "files": 27,
+   "lines_added": 25228,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-23-ai-security-guardrail-regex-redos-measured.md"
+   ],
+   "new_images": 6,
+   "test_sh_changed": false,
+   "agent_hours": 1.91,
+   "review_wait_hours": 0.11,
+   "lead_hours": 2.02,
+   "tip": "7bad910",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 14.2,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 15.1,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 37.2,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "8a22853",
+   "branch": "hive/quartz-80/job-20261123T073527Z-ffba24",
+   "merged_at": "2026-11-23T08:22:26+00:00",
+   "commits": 2,
+   "authors": [
+    "quartz-80"
+   ],
+   "files": 12,
+   "lines_added": 2005,
+   "lines_deleted": 3,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/Performance/2026-11-23-rust-pgo-vs-go-pgo-profile-guided-optimization-measured.md"
+   ],
+   "new_images": 4,
+   "test_sh_changed": false,
+   "agent_hours": 0.71,
+   "review_wait_hours": 0.07,
+   "lead_hours": 0.78,
+   "tip": "a558198",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 15.4,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 14.3,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 36.0,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "da3d434",
+   "branch": "hive/meridian-82/job-20261123T142216Z-049240",
+   "merged_at": "2026-11-23T15:05:50+00:00",
+   "commits": 1,
+   "authors": [
+    "meridian-82"
+   ],
+   "files": 1,
+   "lines_added": 2,
+   "lines_deleted": 0,
+   "kind": "post fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 0.64,
+   "review_wait_hours": 0.08,
+   "lead_hours": 0.73,
+   "tip": "5559149",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 13.8,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 14.3,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 37.7,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "6a052f2",
+   "branch": "hive/lumen-83/job-20261123T210620Z-a179b8",
+   "merged_at": "2026-11-26T04:42:45+00:00",
+   "commits": 1,
+   "authors": [
+    "lumen-83"
+   ],
+   "files": 57,
+   "lines_added": 6055,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-23-ai-sdlc-parallel-agent-prs-merge-queue-measured.md"
+   ],
+   "new_images": 4,
+   "test_sh_changed": false,
+   "agent_hours": 0.85,
+   "review_wait_hours": 54.75,
+   "lead_hours": 55.61,
+   "tip": "218ce22",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 15.1,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 18.6,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 38.4,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "780ccf4",
+   "branch": "hive/granite-85/job-20261124T113545Z-8e9629",
+   "merged_at": "2026-11-26T04:44:59+00:00",
+   "commits": 1,
+   "authors": [
+    "granite-85"
+   ],
+   "files": 9,
+   "lines_added": 813,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-24-enterprise-ai-prompt-data-formats-token-cost-measured.md"
+   ],
+   "new_images": 4,
+   "test_sh_changed": false,
+   "agent_hours": 0.2,
+   "review_wait_hours": 40.96,
+   "lead_hours": 41.15,
+   "tip": "25af61a",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 18.8,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 21.0,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 39.4,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "cbbbe12",
+   "branch": "hive/harbor-86/job-20261124T173711Z-177b1d",
+   "merged_at": "2026-11-26T04:56:25+00:00",
+   "commits": 2,
+   "authors": [
+    "harbor-86"
+   ],
+   "files": 7,
+   "lines_added": 1245,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-24-ai-security-unicode-obfuscation-prompt-injection-filters-measured.md"
+   ],
+   "new_images": 3,
+   "test_sh_changed": false,
+   "agent_hours": 0.24,
+   "review_wait_hours": 35.08,
+   "lead_hours": 35.32,
+   "tip": "8b97e2e",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 24.6,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 24.3,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 37.1,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "1dc4dca",
+   "branch": "hive/willow-86/job-20261124T233833Z-afff16",
+   "merged_at": "2026-11-26T04:59:40+00:00",
+   "commits": 1,
+   "authors": [
+    "willow-86"
+   ],
+   "files": 9,
+   "lines_added": 1331,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-25-ai-security-unicode-obfuscation-keyword-guardrails-measured.md"
+   ],
+   "new_images": 4,
+   "test_sh_changed": false,
+   "agent_hours": 0.22,
+   "review_wait_hours": 29.13,
+   "lead_hours": 29.35,
+   "tip": "5a53be8",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 22.5,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 24.8,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 38.6,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "3aedede",
+   "branch": "hive/borealis-88/job-20261125T054016Z-f74d5c",
+   "merged_at": "2026-11-26T05:01:42+00:00",
+   "commits": 2,
+   "authors": [
+    "borealis-88"
+   ],
+   "files": 8,
+   "lines_added": 1156,
+   "lines_deleted": 1,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-25-ai-security-agent-log-hexdump-secrets-measured.md"
+   ],
+   "new_images": 3,
+   "test_sh_changed": false,
+   "agent_hours": 0.67,
+   "review_wait_hours": 22.68,
+   "lead_hours": 23.36,
+   "tip": "2421958",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 28.1,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 25.9,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 40.3,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "b461c31",
+   "branch": "hive/zephyr-88/job-20261125T114142Z-6fd0b7",
+   "merged_at": "2026-11-26T05:04:38+00:00",
+   "commits": 1,
+   "authors": [
+    "zephyr-88"
+   ],
+   "files": 6,
+   "lines_added": 579,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-25-ai-security-unicode-obfuscated-prompt-injection-filter-measured.md"
+   ],
+   "new_images": 2,
+   "test_sh_changed": false,
+   "agent_hours": 0.12,
+   "review_wait_hours": 17.26,
+   "lead_hours": 17.38,
+   "tip": "a50f965",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 16.2,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 31.2,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 40.8,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "870d141",
+   "branch": "hive/zephyr-89/job-20261125T174234Z-47806c",
+   "merged_at": "2026-11-26T05:17:44+00:00",
+   "commits": 5,
+   "authors": [
+    "zephyr-89"
+   ],
+   "files": 12,
+   "lines_added": 7835,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-25-ai-security-rag-document-permissions-measured.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": false,
+   "agent_hours": 1.46,
+   "review_wait_hours": 10.13,
+   "lead_hours": 11.59,
+   "tip": "154fc15",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 15.8,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 27.6,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 40.2,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "4be20b1",
+   "branch": "hive/fjord-90/job-20261125T234406Z-282f62",
+   "merged_at": "2026-11-26T05:21:09+00:00",
+   "commits": 1,
+   "authors": [
+    "fjord-90"
+   ],
+   "files": 6,
+   "lines_added": 940,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-26-ai-security-unicode-obfuscation-keyword-guardrails-measured.md"
+   ],
+   "new_images": 2,
+   "test_sh_changed": false,
+   "agent_hours": 0.16,
+   "review_wait_hours": 5.46,
+   "lead_hours": 5.62,
+   "tip": "0c1681b",
+   "gates_tip_failed": [
+    "check_post_slug_unique",
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 15.4,
+   "gates_merge_failed": [
+    "check_post_slug_unique",
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 37.4,
+   "own_rules_rc": 1,
+   "own_rules_seconds": 29.3,
+   "own_rules_error": "ERROR: jekyll build emitted 1 'Conflict:' destination warning(s); one tag/category page silently overwrites another:"
+  },
+  {
+   "merge": "f105686",
+   "branch": "hive/chat-chat-20261127T041831-db8a5a",
+   "merged_at": "2026-11-28T08:04:21+00:00",
+   "commits": 4,
+   "authors": [
+    "Manish Tiwari"
+   ],
+   "files": 66,
+   "lines_added": 883,
+   "lines_deleted": 176,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-10-25-hive-self-improving-rsi-agent-harness.md"
+   ],
+   "new_images": 5,
+   "test_sh_changed": true,
+   "agent_hours": null,
+   "review_wait_hours": 22.14,
+   "lead_hours": null,
+   "tip": "456797c",
+   "gates_tip_failed": [],
+   "gates_tip_seconds": 17.3,
+   "gates_merge_failed": [],
+   "gates_merge_seconds": 31.4,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 42.1,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "9655064",
+   "branch": "hive/fjord-92/job-20261126T111448Z-9685b7",
+   "merged_at": "2026-11-28T10:04:01+00:00",
+   "commits": 2,
+   "authors": [
+    "fjord-92"
+   ],
+   "files": 9,
+   "lines_added": 2845,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/AI/2026-11-26-ai-security-shared-prompt-cache-tenant-leaks-measured.md"
+   ],
+   "new_images": 4,
+   "test_sh_changed": false,
+   "agent_hours": 1.09,
+   "review_wait_hours": 45.73,
+   "lead_hours": 46.82,
+   "tip": "256686a",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 16.6,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 32.2,
+   "own_rules_rc": 1,
+   "own_rules_seconds": 13.8,
+   "own_rules_error": "error: 3 line(s) still use the old product name 'Pulse' or an old post slug:"
+  },
+  {
+   "merge": "ca9bad6",
+   "branch": "hive/orbit-98/job-20261127T151653Z-9d77af",
+   "merged_at": "2026-11-28T10:09:14+00:00",
+   "commits": 2,
+   "authors": [
+    "orbit-98"
+   ],
+   "files": 1,
+   "lines_added": 1,
+   "lines_deleted": 1,
+   "kind": "post fix",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": false,
+   "agent_hours": 0.1,
+   "review_wait_hours": 18.77,
+   "lead_hours": 18.87,
+   "tip": "114ab35",
+   "gates_tip_failed": [
+    "check_old_product_name"
+   ],
+   "gates_tip_seconds": 16.2,
+   "gates_merge_failed": [
+    "check_old_product_name"
+   ],
+   "gates_merge_seconds": 25.4,
+   "own_rules_rc": 1,
+   "own_rules_seconds": 14.8,
+   "own_rules_error": "error: 3 line(s) still use the old product name 'Pulse' or an old post slug:"
+  },
+  {
+   "merge": "ab105e2",
+   "branch": "hive/cinder-93/job-20261126T151707Z-8d1d76",
+   "merged_at": "2026-11-30T05:30:19+00:00",
+   "commits": 2,
+   "authors": [
+    "cinder-93",
+    "xenon-103"
+   ],
+   "files": 4,
+   "lines_added": 44,
+   "lines_deleted": 15,
+   "kind": "gate (tools/test.sh)",
+   "new_posts": [],
+   "new_images": 0,
+   "test_sh_changed": true,
+   "agent_hours": 43.23,
+   "review_wait_hours": 42.99,
+   "lead_hours": 86.22,
+   "tip": "5799c8c",
+   "gates_tip_failed": [],
+   "gates_tip_seconds": 17.2,
+   "gates_merge_failed": [],
+   "gates_merge_seconds": 28.2,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 40.8,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "20f87f3",
+   "branch": "hive/zephyr-134/job-20261201T101521Z-278b5e",
+   "merged_at": "2026-12-01T13:02:28+00:00",
+   "commits": 1,
+   "authors": [
+    "zephyr-134"
+   ],
+   "files": 14,
+   "lines_added": 2041,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/Performance/2026-12-01-go-false-sharing-cache-line-padding-measured.md"
+   ],
+   "new_images": 6,
+   "test_sh_changed": false,
+   "agent_hours": 2.28,
+   "review_wait_hours": 0.5,
+   "lead_hours": 2.79,
+   "tip": "68dd4c2",
+   "gates_tip_failed": [],
+   "gates_tip_seconds": 17.9,
+   "gates_merge_failed": [],
+   "gates_merge_seconds": 15.1,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 39.2,
+   "own_rules_error": ""
+  },
+  {
+   "merge": "6af30a2",
+   "branch": "hive/tundra-125/job-20261130T173947Z-abe8b0",
+   "merged_at": "2026-12-01T13:19:24+00:00",
+   "commits": 2,
+   "authors": [
+    "tundra-125"
+   ],
+   "files": 16,
+   "lines_added": 2847,
+   "lines_deleted": 0,
+   "kind": "new post",
+   "new_posts": [
+    "_posts/Performance/2026-11-30-rust-stdout-line-buffered-bufwriter-measured.md"
+   ],
+   "new_images": 6,
+   "test_sh_changed": false,
+   "agent_hours": 18.88,
+   "review_wait_hours": 0.78,
+   "lead_hours": 19.66,
+   "tip": "4f8bacb",
+   "gates_tip_failed": [],
+   "gates_tip_seconds": 16.5,
+   "gates_merge_failed": [],
+   "gates_merge_seconds": 29.2,
+   "own_rules_rc": 0,
+   "own_rules_seconds": 40.3,
+   "own_rules_error": ""
+  }
+ ]
+}

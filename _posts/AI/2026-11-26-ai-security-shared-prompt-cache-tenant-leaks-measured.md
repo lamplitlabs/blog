@@ -114,7 +114,7 @@ Every number above comes from [`scripts/data/prompt-cache-timing-leaks.json`](ht
 
 ## Where Hive fits
 
-Hive (<https://hivefleet.dev>), Lamplit Labs' open source multi-project self-improving automation product, is available now. It runs many agents for many projects against shared model servers, so "which tenant is this prefix for" is a question it has to answer for every request. The answer is the same as in this post: the tenant scope goes into the cache key, not into a hope that no one measures the latency. The [Hive introduction]({% post_url AI/2026-10-25-hive-self-improving-rsi-agent-harness %}) has more on what we are building.
+[Hive](https://hivefleet.dev/) is Lamplit Labs' open-source, self-improving (RSI) agent harness. It runs agents on the owner's own machine, and they call whichever model provider or local model server the owner chooses. When several projects point at one local llama.cpp, Ollama or vLLM server, their requests share that server's prompt cache, which is exactly the setup this post measures. The fix measured above applies there too: a per-project salt at the start of the prompt, rather than a hope that nobody times the responses. The [Hive introduction]({% post_url AI/2026-10-25-hive-self-improving-rsi-agent-harness %}) has more on how it works.
 
 ## Related posts
 
@@ -123,4 +123,4 @@ Hive (<https://hivefleet.dev>), Lamplit Labs' open source multi-project self-imp
 - [Enterprise AI: Token Budgets That Hold Under Concurrency - Measured on an LLM Gateway]({% post_url AI/2026-11-07-enterprise-ai-token-budgets-concurrency-measured %})
 - [Enterprise AI: Audit Logging and Policy Controls for an LLM Gateway]({% post_url AI/2026-10-23-enterprise-ai-llm-gateway-audit-logging-policy-controls %})
 - [AI Security: Secrets in Agent Logs, Measured - What gitleaks and Redaction Actually Catch]({% post_url AI/2026-11-02-ai-security-secrets-in-agent-logs-measured %})
-- [Hive: a self-improving (RSI) agent harness]({% post_url AI/2026-10-25-hive-self-improving-rsi-agent-harness %})
+- [Hive: Lamplit Labs' open-source, self-improving (RSI) agent harness]({% post_url AI/2026-10-25-hive-self-improving-rsi-agent-harness %})

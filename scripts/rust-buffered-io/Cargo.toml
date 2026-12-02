@@ -1,0 +1,16 @@
+[package]
+name = "iobench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Standard library only: `cargo build --release --offline` (see measure.sh).
+[dependencies]
+
+[features]
+# Counts heap allocations and prints them to stderr at exit (measure.sh builds
+# this as a second binary; timings come from the build without it).
+count-alloc = []
+
+[profile.release]
+debug = "line-tables-only"

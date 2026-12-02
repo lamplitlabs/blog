@@ -1,0 +1,1616 @@
+{
+ "post": "rust-stdout-line-buffered-bufwriter-measured",
+ "method": "measure.sh: write runs interleaved over sink x variant, REPS runs each; ns_per_line from the in-process monotonic clock (write loop incl. final flush); sys_s and instructions from /usr/bin/time -l; write/read calls from an interposed syscount.dylib (one run). Medians over runs.",
+ "env": {
+  "date": "2026-11-30T18:15:58Z",
+  "cpu": "Apple M2 Pro",
+  "os": "macOS 27.0.1",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "load_start": "{ 4.78 5.16 5.24 }",
+  "load_end": "{ 7.64 6.93 5.95 }"
+ },
+ "writes": [
+  {
+   "sink": "file",
+   "variant": "println",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 2025.85,
+    "min": 2007.96,
+    "max": 2693.98,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 1.68,
+    "min": 1.66,
+    "max": 2.25,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.33,
+    "min": 0.33,
+    "max": 0.34,
+    "n": 5
+   },
+   "instructions": {
+    "median": 29784028300.0,
+    "min": 29499704446.0,
+    "max": 29857890219.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 6864897020.0,
+    "min": 6773061060.0,
+    "max": 8514817830.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "file",
+   "variant": "eprintln",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 26492.92,
+    "min": 25707.99,
+    "max": 27553.43,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 24.86,
+    "min": 24.21,
+    "max": 25.98,
+    "n": 5
+   },
+   "user_s": {
+    "median": 1.25,
+    "min": 1.23,
+    "max": 1.28,
+    "n": 5
+   },
+   "instructions": {
+    "median": 366818986341.0,
+    "min": 366354565648.0,
+    "max": 370154720939.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 88020243677.0,
+    "min": 85847869393.0,
+    "max": 89893273561.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "file",
+   "variant": "lock",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 2155.11,
+    "min": 1986.41,
+    "max": 2273.05,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 1.8,
+    "min": 1.65,
+    "max": 1.85,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.32,
+    "min": 0.32,
+    "max": 0.33,
+    "n": 5
+   },
+   "instructions": {
+    "median": 29346239647.0,
+    "min": 29339210030.0,
+    "max": 29656482256.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 6991079265.0,
+    "min": 6736182814.0,
+    "max": 7300611610.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 233.21,
+    "min": 203.52,
+    "max": 269.89,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.06,
+    "min": 0.04,
+    "max": 0.07,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.14,
+    "min": 0.13,
+    "max": 0.14,
+    "n": 5
+   },
+   "instructions": {
+    "median": 2585940305.0,
+    "min": 2532289024.0,
+    "max": 2694936331.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 670749511.0,
+    "min": 621208903.0,
+    "max": 690820844.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter_64k",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 226.96,
+    "min": 184.64,
+    "max": 250.27,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.02,
+    "min": 0.02,
+    "max": 0.03,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.13,
+    "min": 0.12,
+    "max": 0.13,
+    "n": 5
+   },
+   "instructions": {
+    "median": 2182442630.0,
+    "min": 2139741676.0,
+    "max": 2264119550.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 545203084.0,
+    "min": 538405507.0,
+    "max": 572568493.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter_format",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 236.78,
+    "min": 227.92,
+    "max": 289.77,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.04,
+    "min": 0.03,
+    "max": 0.05,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.16,
+    "min": 0.15,
+    "max": 0.16,
+    "n": 5
+   },
+   "instructions": {
+    "median": 2771837445.0,
+    "min": 2737449626.0,
+    "max": 2810351410.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 679051097.0,
+    "min": 663684969.0,
+    "max": 710162027.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter_fd1",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 199.59,
+    "min": 176.82,
+    "max": 250.13,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.04,
+    "min": 0.03,
+    "max": 0.04,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.13,
+    "min": 0.13,
+    "max": 0.13,
+    "n": 5
+   },
+   "instructions": {
+    "median": 2337382376.0,
+    "min": 2330382372.0,
+    "max": 2357451700.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 584575536.0,
+    "min": 565805658.0,
+    "max": 620659312.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "file",
+   "variant": "cprintf",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 353.95,
+    "min": 323.84,
+    "max": 387.06,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.06,
+    "min": 0.04,
+    "max": 0.07,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.27,
+    "min": 0.26,
+    "max": 0.28,
+    "n": 5
+   },
+   "instructions": {
+    "median": 4483539495.0,
+    "min": 4461526146.0,
+    "max": 4504298440.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 1130283198.0,
+    "min": 1095525353.0,
+    "max": 1191376998.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pipe",
+   "variant": "println",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 731.96,
+    "min": 717.48,
+    "max": 860.47,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.34,
+    "min": 0.32,
+    "max": 0.46,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.33,
+    "min": 0.32,
+    "max": 0.33,
+    "n": 5
+   },
+   "instructions": {
+    "median": 6893361240.0,
+    "min": 6776967842.0,
+    "max": 6938736626.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 2170973345.0,
+    "min": 2100798441.0,
+    "max": 2589634845.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pipe",
+   "variant": "eprintln",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 5659.04,
+    "min": 5589.34,
+    "max": 6452.51,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 4.15,
+    "min": 3.89,
+    "max": 4.71,
+    "n": 5
+   },
+   "user_s": {
+    "median": 1.18,
+    "min": 1.16,
+    "max": 1.19,
+    "n": 5
+   },
+   "instructions": {
+    "median": 44298122726.0,
+    "min": 42980858325.0,
+    "max": 46514943886.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 17217625492.0,
+    "min": 16237187135.0,
+    "max": 19084644799.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pipe",
+   "variant": "lock",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 741.96,
+    "min": 679.34,
+    "max": 824.73,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.35,
+    "min": 0.31,
+    "max": 0.45,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.31,
+    "min": 0.31,
+    "max": 0.32,
+    "n": 5
+   },
+   "instructions": {
+    "median": 6730722916.0,
+    "min": 6557839871.0,
+    "max": 6779315296.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 2172174717.0,
+    "min": 2056284588.0,
+    "max": 2528570941.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 166.97,
+    "min": 149.79,
+    "max": 271.06,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.02,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.15,
+    "min": 0.14,
+    "max": 0.16,
+    "n": 5
+   },
+   "instructions": {
+    "median": 2055803077.0,
+    "min": 2055278102.0,
+    "max": 2057761337.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 497041661.0,
+    "min": 486993339.0,
+    "max": 559630597.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter_64k",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 144.43,
+    "min": 142.55,
+    "max": 147.85,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.13,
+    "min": 0.13,
+    "max": 0.13,
+    "n": 5
+   },
+   "instructions": {
+    "median": 1995371299.0,
+    "min": 1994952800.0,
+    "max": 1996644227.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 471326954.0,
+    "min": 469613568.0,
+    "max": 483403299.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter_format",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 189.09,
+    "min": 171.64,
+    "max": 194.73,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.01,
+    "min": 0.0,
+    "max": 0.02,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.18,
+    "min": 0.16,
+    "max": 0.18,
+    "n": 5
+   },
+   "instructions": {
+    "median": 2449529360.0,
+    "min": 2449384182.0,
+    "max": 2451704718.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 569219277.0,
+    "min": 555544755.0,
+    "max": 621163023.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter_fd1",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 163.7,
+    "min": 157.13,
+    "max": 166.48,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.02,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.15,
+    "min": 0.14,
+    "max": 0.16,
+    "n": 5
+   },
+   "instructions": {
+    "median": 2028368911.0,
+    "min": 2027865933.0,
+    "max": 2029522510.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 479495683.0,
+    "min": 476222447.0,
+    "max": 521356406.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pipe",
+   "variant": "cprintf",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 302.11,
+    "min": 296.72,
+    "max": 303.35,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.01,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.29,
+    "min": 0.28,
+    "max": 0.29,
+    "n": 5
+   },
+   "instructions": {
+    "median": 3953080398.0,
+    "min": 3952771096.0,
+    "max": 3954485618.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 946465811.0,
+    "min": 942960179.0,
+    "max": 985391936.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pty",
+   "variant": "println",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 1647.53,
+    "min": 1513.47,
+    "max": 1843.49,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 1.29,
+    "min": 1.18,
+    "max": 1.5,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.33,
+    "min": 0.32,
+    "max": 0.33,
+    "n": 5
+   },
+   "instructions": {
+    "median": 16499670971.0,
+    "min": 16465936452.0,
+    "max": 16618221144.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 5386449900.0,
+    "min": 5052581169.0,
+    "max": 6038211350.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pty",
+   "variant": "eprintln",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 17559.88,
+    "min": 16804.66,
+    "max": 25105.93,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 16.27,
+    "min": 15.66,
+    "max": 23.68,
+    "n": 5
+   },
+   "user_s": {
+    "median": 1.14,
+    "min": 1.13,
+    "max": 1.31,
+    "n": 5
+   },
+   "instructions": {
+    "median": 173257068858.0,
+    "min": 172785049447.0,
+    "max": 174477957036.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 57647417154.0,
+    "min": 56052528061.0,
+    "max": 74674822318.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pty",
+   "variant": "lock",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 1531.88,
+    "min": 1522.57,
+    "max": 2316.48,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 1.21,
+    "min": 1.2,
+    "max": 1.91,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.32,
+    "min": 0.31,
+    "max": 0.4,
+    "n": 5
+   },
+   "instructions": {
+    "median": 16324647501.0,
+    "min": 16288603541.0,
+    "max": 16403012651.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 5098333181.0,
+    "min": 5081952339.0,
+    "max": 6344687845.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 526.7,
+    "min": 489.99,
+    "max": 765.61,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.21,
+    "min": 0.2,
+    "max": 0.3,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.15,
+    "min": 0.14,
+    "max": 0.16,
+    "n": 5
+   },
+   "instructions": {
+    "median": 4365086967.0,
+    "min": 4341222753.0,
+    "max": 4427092225.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 1122888908.0,
+    "min": 1085896149.0,
+    "max": 1382708187.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter_64k",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 474.07,
+    "min": 422.13,
+    "max": 779.53,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.18,
+    "min": 0.16,
+    "max": 0.28,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.13,
+    "min": 0.13,
+    "max": 0.16,
+    "n": 5
+   },
+   "instructions": {
+    "median": 4173281431.0,
+    "min": 4144335637.0,
+    "max": 4236104564.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 1035513764.0,
+    "min": 964666177.0,
+    "max": 1387810823.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter_format",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 531.7,
+    "min": 507.46,
+    "max": 739.73,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.2,
+    "min": 0.19,
+    "max": 0.28,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.17,
+    "min": 0.17,
+    "max": 0.2,
+    "n": 5
+   },
+   "instructions": {
+    "median": 4675921578.0,
+    "min": 4666337934.0,
+    "max": 4729031287.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 1187188242.0,
+    "min": 1157119428.0,
+    "max": 1415716009.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter_fd1",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 491.29,
+    "min": 490.38,
+    "max": 730.29,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.2,
+    "min": 0.2,
+    "max": 0.28,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.14,
+    "min": 0.14,
+    "max": 0.16,
+    "n": 5
+   },
+   "instructions": {
+    "median": 4242699102.0,
+    "min": 4237677875.0,
+    "max": 4318034394.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 1073815855.0,
+    "min": 1050753163.0,
+    "max": 1393990333.0,
+    "n": 5
+   }
+  },
+  {
+   "sink": "pty",
+   "variant": "cprintf",
+   "lines": 1000000,
+   "ns_per_line": {
+    "median": 1643.67,
+    "min": 1609.91,
+    "max": 2263.46,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 1.25,
+    "min": 1.21,
+    "max": 1.8,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.39,
+    "min": 0.39,
+    "max": 0.45,
+    "n": 5
+   },
+   "instructions": {
+    "median": 17407053239.0,
+    "min": 17354506588.0,
+    "max": 17433048940.0,
+    "n": 5
+   },
+   "cycles": {
+    "median": 5447403186.0,
+    "min": 5379378187.0,
+    "max": 6621497185.0,
+    "n": 5
+   }
+  }
+ ],
+ "write_calls": [
+  {
+   "sink": "file",
+   "variant": "println",
+   "lines": 1000000,
+   "writes": 1000000,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "file",
+   "variant": "eprintln",
+   "lines": 1000000,
+   "writes": 14110590,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "file",
+   "variant": "lock",
+   "lines": 1000000,
+   "writes": 1000000,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter",
+   "lines": 1000000,
+   "writes": 16743,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter_64k",
+   "lines": 1000000,
+   "writes": 2101,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter_format",
+   "lines": 1000000,
+   "writes": 8811,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter_fd1",
+   "lines": 1000000,
+   "writes": 8615,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "file",
+   "variant": "bufwriter_exit",
+   "lines": 1000000,
+   "writes": 16742,
+   "write_bytes": 70536604
+  },
+  {
+   "sink": "pipe",
+   "variant": "println",
+   "lines": 1000000,
+   "writes": 1000000,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pipe",
+   "variant": "eprintln",
+   "lines": 1000000,
+   "writes": 14110590,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pipe",
+   "variant": "lock",
+   "lines": 1000000,
+   "writes": 1000000,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter",
+   "lines": 1000000,
+   "writes": 16743,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter_64k",
+   "lines": 1000000,
+   "writes": 2101,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter_format",
+   "lines": 1000000,
+   "writes": 8811,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter_fd1",
+   "lines": 1000000,
+   "writes": 8615,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pipe",
+   "variant": "bufwriter_exit",
+   "lines": 1000000,
+   "writes": 16742,
+   "write_bytes": 70536604
+  },
+  {
+   "sink": "pty",
+   "variant": "println",
+   "lines": 1000000,
+   "writes": 1000000,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pty",
+   "variant": "eprintln",
+   "lines": 1000000,
+   "writes": 14110590,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pty",
+   "variant": "lock",
+   "lines": 1000000,
+   "writes": 1000000,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter",
+   "lines": 1000000,
+   "writes": 16743,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter_64k",
+   "lines": 1000000,
+   "writes": 2101,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter_format",
+   "lines": 1000000,
+   "writes": 8811,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter_fd1",
+   "lines": 1000000,
+   "writes": 8615,
+   "write_bytes": 70536967
+  },
+  {
+   "sink": "pty",
+   "variant": "bufwriter_exit",
+   "lines": 1000000,
+   "writes": 16742,
+   "write_bytes": 70536604
+  }
+ ],
+ "reads": [
+  {
+   "variant": "lines",
+   "input": "in.log",
+   "lines": 1000000,
+   "checksums": [
+    "450200074"
+   ],
+   "ns_per_line": {
+    "median": 117.13,
+    "min": 110.93,
+    "max": 124.13,
+    "n": 5
+   },
+   "instructions": {
+    "median": 1319815712.0,
+    "min": 1319361046.0,
+    "max": 1338927149.0,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.1,
+    "min": 0.1,
+    "max": 0.11,
+    "n": 5
+   },
+   "peak_bytes": {
+    "median": 1458536.0,
+    "min": 1425744.0,
+    "max": 1491304.0,
+    "n": 5
+   }
+  },
+  {
+   "variant": "read_line",
+   "input": "in.log",
+   "lines": 1000000,
+   "checksums": [
+    "450200074"
+   ],
+   "ns_per_line": {
+    "median": 78.86,
+    "min": 69.85,
+    "max": 85.72,
+    "n": 5
+   },
+   "instructions": {
+    "median": 954152393.0,
+    "min": 953990353.0,
+    "max": 954289154.0,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.07,
+    "min": 0.06,
+    "max": 0.07,
+    "n": 5
+   },
+   "peak_bytes": {
+    "median": 1278312.0,
+    "min": 1278312.0,
+    "max": 1278312.0,
+    "n": 5
+   }
+  },
+  {
+   "variant": "read_until",
+   "input": "in.log",
+   "lines": 1000000,
+   "checksums": [
+    "450200074"
+   ],
+   "ns_per_line": {
+    "median": 69.61,
+    "min": 69.4,
+    "max": 73.81,
+    "n": 5
+   },
+   "instructions": {
+    "median": 832603964.0,
+    "min": 832435452.0,
+    "max": 832899640.0,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.06,
+    "min": 0.05,
+    "max": 0.06,
+    "n": 5
+   },
+   "peak_bytes": {
+    "median": 1278312.0,
+    "min": 1278312.0,
+    "max": 1278312.0,
+    "n": 5
+   }
+  },
+  {
+   "variant": "read_to_string",
+   "input": "in.log",
+   "lines": 1000000,
+   "checksums": [
+    "450200074"
+   ],
+   "ns_per_line": {
+    "median": 71.59,
+    "min": 69.59,
+    "max": 76.82,
+    "n": 5
+   },
+   "instructions": {
+    "median": 778900895.0,
+    "min": 777626067.0,
+    "max": 786029491.0,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.06,
+    "min": 0.06,
+    "max": 0.06,
+    "n": 5
+   },
+   "peak_bytes": {
+    "median": 74072472.0,
+    "min": 74056088.0,
+    "max": 74072472.0,
+    "n": 5
+   }
+  },
+  {
+   "variant": "file_bytes_buf",
+   "input": "in.log",
+   "lines": 1000000,
+   "checksums": [
+    "450200074"
+   ],
+   "ns_per_line": {
+    "median": 246.08,
+    "min": 221.62,
+    "max": 253.46,
+    "n": 5
+   },
+   "instructions": {
+    "median": 1836279993.0,
+    "min": 1835886185.0,
+    "max": 1837438278.0,
+    "n": 5
+   },
+   "sys_s": {
+    "median": 0.01,
+    "min": 0.01,
+    "max": 0.01,
+    "n": 5
+   },
+   "user_s": {
+    "median": 0.23,
+    "min": 0.21,
+    "max": 0.24,
+    "n": 5
+   },
+   "peak_bytes": {
+    "median": 1278312.0,
+    "min": 1261928.0,
+    "max": 1278312.0,
+    "n": 5
+   }
+  },
+  {
+   "variant": "file_bytes_raw",
+   "input": "in-20k.log",
+   "lines": 20000,
+   "checksums": [
+    "8907306"
+   ],
+   "ns_per_line": {
+    "median": 37672.33,
+    "n": 1
+   },
+   "instructions": {
+    "median": 6426013696.0,
+    "n": 1
+   },
+   "sys_s": {
+    "median": 0.61,
+    "n": 1
+   },
+   "user_s": {
+    "median": 0.13,
+    "n": 1
+   },
+   "peak_bytes": {
+    "median": 1278312.0,
+    "n": 1
+   }
+  },
+  {
+   "variant": "file_bytes_buf",
+   "input": "in-20k.log",
+   "lines": 20000,
+   "checksums": [
+    "8907306"
+   ],
+   "ns_per_line": {
+    "median": 234.94,
+    "n": 1
+   },
+   "instructions": {
+    "median": 59339174.0,
+    "n": 1
+   },
+   "sys_s": {
+    "median": 0.0,
+    "n": 1
+   },
+   "user_s": {
+    "median": 0.0,
+    "n": 1
+   },
+   "peak_bytes": {
+    "median": 1278312.0,
+    "n": 1
+   }
+  }
+ ],
+ "read_calls": [
+  {
+   "input": "in.log",
+   "variant": "lines",
+   "reads": 8612,
+   "read_bytes": 70536967
+  },
+  {
+   "input": "in.log",
+   "variant": "read_line",
+   "reads": 8612,
+   "read_bytes": 70536967
+  },
+  {
+   "input": "in.log",
+   "variant": "read_until",
+   "reads": 8612,
+   "read_bytes": 70536967
+  },
+  {
+   "input": "in.log",
+   "variant": "read_to_string",
+   "reads": 24,
+   "read_bytes": 70536967
+  },
+  {
+   "input": "in.log",
+   "variant": "file_bytes_buf",
+   "reads": 8612,
+   "read_bytes": 70536967
+  },
+  {
+   "input": "in-20k.log",
+   "variant": "file_bytes_raw",
+   "reads": 1410414,
+   "read_bytes": 1410413
+  }
+ ],
+ "allocs": [
+  {
+   "mode": "write",
+   "variant": "println",
+   "lines": 1000000,
+   "allocs": 2,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "write",
+   "variant": "eprintln",
+   "lines": 1000000,
+   "allocs": 1,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "write",
+   "variant": "lock",
+   "lines": 1000000,
+   "allocs": 2,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "write",
+   "variant": "bufwriter",
+   "lines": 1000000,
+   "allocs": 3,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "write",
+   "variant": "bufwriter_64k",
+   "lines": 1000000,
+   "allocs": 3,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "write",
+   "variant": "bufwriter_format",
+   "lines": 1000000,
+   "allocs": 1000003,
+   "allocs_per_line": 1.0
+  },
+  {
+   "mode": "write",
+   "variant": "bufwriter_fd1",
+   "lines": 1000000,
+   "allocs": 1,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "read",
+   "variant": "lines",
+   "lines": 1000000,
+   "allocs": 1008491,
+   "allocs_per_line": 1.0085
+  },
+  {
+   "mode": "read",
+   "variant": "read_line",
+   "lines": 1000000,
+   "allocs": 4,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "read",
+   "variant": "read_until",
+   "lines": 1000000,
+   "allocs": 4,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "read",
+   "variant": "read_to_string",
+   "lines": 1000000,
+   "allocs": 25,
+   "allocs_per_line": 0.0
+  },
+  {
+   "mode": "read",
+   "variant": "file_bytes_buf",
+   "lines": 1000000,
+   "allocs": 2,
+   "allocs_per_line": 0.0
+  }
+ ],
+ "bufwriter_exit": {
+  "expected_bytes": 70536967,
+  "written_bytes": 70536604,
+  "expected_lines": 1000000,
+  "written_lines": 999994
+ },
+ "first_write_sizes": {
+  "println": [
+   71,
+   71,
+   69,
+   71,
+   69,
+   67,
+   72,
+   72,
+   68,
+   73,
+   68,
+   71,
+   73,
+   71,
+   68,
+   69
+  ],
+  "eprintln": [
+   4,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   7,
+   12,
+   11,
+   3,
+   12,
+   3,
+   4,
+   3
+  ],
+  "lock": [
+   71,
+   71,
+   69,
+   71,
+   69,
+   67,
+   72,
+   72,
+   68,
+   73,
+   68,
+   71,
+   73,
+   71,
+   68,
+   69
+  ],
+  "bufwriter": [
+   8186,
+   6,
+   8129,
+   63,
+   8146,
+   40,
+   8133,
+   57,
+   8157,
+   28,
+   8172,
+   18,
+   8179,
+   11,
+   8127,
+   63
+  ],
+  "bufwriter_64k": [
+   65524,
+   11,
+   65499,
+   37,
+   65471,
+   64,
+   65484,
+   44,
+   65484,
+   45,
+   65502,
+   28,
+   65488,
+   45,
+   65521,
+   11
+  ],
+  "bufwriter_format": [
+   8186,
+   8135,
+   8141,
+   8168,
+   8146,
+   8125,
+   8129,
+   8131,
+   8182,
+   8145,
+   8157,
+   8190,
+   8129,
+   8167,
+   8136,
+   8127
+  ],
+  "bufwriter_fd1": [
+   8192,
+   8192,
+   8186,
+   8190,
+   8185,
+   8190,
+   8190,
+   8190,
+   8188,
+   8187,
+   8187,
+   8192,
+   8190,
+   8182,
+   8192,
+   8192
+  ]
+ },
+ "bufwriter_exit_sweep": [
+  {
+   "lines": 100000,
+   "expected_bytes": 7054745,
+   "written_bytes": 7050411,
+   "lost_bytes": 4334,
+   "lost_lines": 62
+  },
+  {
+   "lines": 200000,
+   "expected_bytes": 14108079,
+   "written_bytes": 14100813,
+   "lost_bytes": 7266,
+   "lost_lines": 103
+  },
+  {
+   "lines": 300000,
+   "expected_bytes": 21161962,
+   "written_bytes": 21159307,
+   "lost_bytes": 2655,
+   "lost_lines": 38
+  },
+  {
+   "lines": 400000,
+   "expected_bytes": 28216054,
+   "written_bytes": 28209728,
+   "lost_bytes": 6326,
+   "lost_lines": 90
+  },
+  {
+   "lines": 500000,
+   "expected_bytes": 35269603,
+   "written_bytes": 35268354,
+   "lost_bytes": 1249,
+   "lost_lines": 18
+  },
+  {
+   "lines": 600000,
+   "expected_bytes": 42322345,
+   "written_bytes": 42318466,
+   "lost_bytes": 3879,
+   "lost_lines": 56
+  },
+  {
+   "lines": 700000,
+   "expected_bytes": 49376442,
+   "written_bytes": 49368735,
+   "lost_bytes": 7707,
+   "lost_lines": 109
+  },
+  {
+   "lines": 800000,
+   "expected_bytes": 56429576,
+   "written_bytes": 56427543,
+   "lost_bytes": 2033,
+   "lost_lines": 29
+  },
+  {
+   "lines": 900000,
+   "expected_bytes": 63483101,
+   "written_bytes": 63477970,
+   "lost_bytes": 5131,
+   "lost_lines": 73
+  },
+  {
+   "lines": 1000000,
+   "expected_bytes": 70536967,
+   "written_bytes": 70536604,
+   "lost_bytes": 363,
+   "lost_lines": 6
+  }
+ ],
+ "profiles_pipe": {
+  "println": {
+   "samples": 2416,
+   "write_syscall": 0.8965231788079471,
+   "formatting": 0.09933774834437085,
+   "other": 0.0041390728476821195
+  },
+  "bufwriter": {
+   "samples": 2838,
+   "write_syscall": 0.24665257223396758,
+   "formatting": 0.7381959126145172,
+   "other": 0.015151515151515152
+  }
+ }
+}

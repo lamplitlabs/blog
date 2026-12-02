@@ -226,7 +226,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=20261126)
     ap.add_argument("--trials", type=int, default=40)
-    ap.add_argument("--secrets", type=int, default=5)
+    ap.add_argument("--victims", type=int, default=5,
+                    help="victim tenants, each with its own synthetic 6-digit approval code")
     ap.add_argument("--lengths", default="32,128,512,2048")
     ap.add_argument("--hardened", default="",
                     help="second llama-server started with --cache-ram 0 -sps 0 (no RAM prompt "
@@ -238,16 +239,19 @@ def main():
     raw = {"seed": args.seed, "trials": args.trials, "python": sys.version.split()[0],
            "template": TEMPLATE, "extract": [], "member": {}, "mitigate": {}, "victim_cost": {}}
 
-    # one tenant org per secret: the same org twice would leave the first secret's
+    # one tenant org per victim: the same org twice would leave the first victim's
     # prefix in the cache and blur the second extraction
-    orgs = rng.sample(NAMES, args.secrets)
-    secrets = [("".join(rng.choice("0123456789") for _ in range(6)), org) for org in orgs]
-    for code, org in secrets:
+    orgs = rng.sample(NAMES, args.victims)
+    victims = [("".join(rng.choice("0123456789") for _ in range(6)), org) for org in orgs]
+    for i, (code, org) in enumerate(victims, 1):
         got, probes, log = extract_by_field(llm, org, code, rng, "pass-through")
         tgot, tprobes, tlog = extract_by_time(llm, org, code, rng, "pass-through")
         raw["extract"].append({"code": code, "org": org, "field_guess": got, "field_probes": probes,
                                "field_log": log, "time_guess": tgot, "time_probes": tprobes, "time_log": tlog})
-        print("extract %s: field -> %s in %d probes; time -> %s" % (code, got, probes, tgot), flush=True)
+        # the codes and guesses go to the JSON only; the console says whether they matched
+        print("extract %d/%d: field %s in %d probes; time %s"
+              % (i, len(victims), "exact" if got == code else "miss", probes,
+                 "exact" if tgot == code else "miss"), flush=True)
 
     for n in [int(x) for x in args.lengths.split(",")]:
         raw["member"][str(n)] = member_trials(llm, rng, n, args.trials, "pass-through")
@@ -255,7 +259,7 @@ def main():
 
     longest = max(int(x) for x in args.lengths.split(","))
     for policy in ("strip", "salt", "cache-off"):
-        code, org = secrets[0]
+        code, org = victims[0]
         got, probes, _ = extract_by_field(llm, org, code, rng, policy)
         raw["mitigate"][policy] = {"member": member_trials(llm, rng, longest, args.trials, policy),
                                    "field_guess": got, "field_probes": probes, "code": code}
@@ -273,10 +277,11 @@ def main():
                                                                     "cache-off", victim_calls=4)
         raw["hardened"]["salt_victim_calls_4"] = member_trials(hard, rng, longest, args.trials, "salt",
                                                                victim_calls=4)
-    raw["elapsed_s"] = round(time.time() - t_start, 1)
+    elapsed = round(time.time() - t_start, 1)
+    raw["elapsed_s"] = elapsed
     with open(args.out, "w") as f:
         json.dump(raw, f)
-    print("wrote %s in %.0f s" % (args.out, raw["elapsed_s"]))
+    print("wrote %s in %.0f s" % (args.out, elapsed))
 
 
 if __name__ == "__main__":

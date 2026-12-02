@@ -1,12 +1,14 @@
 <!doctype html>
 {%- comment -%}
   A page that only forwards an old address to a new one, for a post whose
-  file name (and so its URL) changed. Used by the files in /redirects/:
-  front matter `permalink:` is the old address, `redirect_to:` the new one.
-  No plugin: GitHub Pages serves static files only, so the forward is a
-  meta refresh plus a canonical link for search engines and a plain link
-  for a browser that does not follow the refresh.
-{%- endcomment %}
+  file name (and so its URL) changed or that was merged into another post.
+  Used by the files in /redirects/: front matter `permalink:` is the old
+  address, `redirect_to:` the new one. No plugin: GitHub Pages serves static
+  files only (there is no jekyll-redirect-from), so the forward is a meta
+  refresh plus a script that keeps the #fragment, a canonical link for
+  search engines and a plain link for a browser that follows neither.
+{%- endcomment -%}
+{%- assign target = page.redirect_to | relative_url -%}
 <html lang="{{ site.lang | default: 'en' }}">
   <head>
     <meta charset="utf-8">
@@ -14,12 +16,13 @@
     <title>{{ page.title | default: 'This page has moved' | escape }}</title>
     <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
     <meta name="robots" content="noindex">
-    <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+    <meta http-equiv="refresh" content="0; url={{ target }}">
+    <script>location.replace("{{ target }}" + location.hash);</script>
   </head>
   <body>
     <p>
       This page has moved to
-      <a href="{{ page.redirect_to | relative_url }}">{{ page.title | default: page.redirect_to | escape }}</a>.
+      <a href="{{ target }}">{{ page.title | default: page.redirect_to | escape }}</a>.
     </p>
   </body>
 </html>

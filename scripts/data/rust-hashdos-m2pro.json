@@ -1,0 +1,2092 @@
+{
+ "env": {
+  "date": "2026-12-04T21:51:17Z",
+  "cpu": "Apple M2 Pro",
+  "os": "macOS 27.0.1",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "load_start": "{ 3.48 3.83 5.02 }",
+  "load_end": "{ 5.03 4.16 5.06 }"
+ },
+ "keys": [
+  "key=8652704222047563021  fx=0x0000000004000000 low16=0 tag=0x00  fxseed=0x236c558fdab63e19 low16=15897 tag=0x11",
+  "key=17305408444095126042 fx=0x0000000008000000 low16=0 tag=0x00  fxseed=0x236c558fdeb63e19 low16=15897 tag=0x11",
+  "key=7511368592433137447  fx=0x000000000c000000 low16=0 tag=0x00  fxseed=0x236c558fe2b63e19 low16=15897 tag=0x11",
+  "key=16164072814480700468 fx=0x0000000010000000 low16=0 tag=0x00  fxseed=0x236c558fe6b63e19 low16=15897 tag=0x11",
+  "key=6370032962818711873  fx=0x0000000014000000 low16=0 tag=0x00  fxseed=0x236c558feab63e19 low16=15897 tag=0x11",
+  "key=15022737184866274894 fx=0x0000000018000000 low16=0 tag=0x00  fxseed=0x236c558feeb63e19 low16=15897 tag=0x11",
+  "key=5228697333204286299  fx=0x000000001c000000 low16=0 tag=0x00  fxseed=0x236c558ff2b63e19 low16=15897 tag=0x11",
+  "key=13881401555251849320 fx=0x0000000020000000 low16=0 tag=0x00  fxseed=0x236c558ff6b63e19 low16=15897 tag=0x11"
+ ],
+ "cells": [
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 24.3,
+    "min": 23.8,
+    "max": 28.8,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.024,
+    "min": 0.024,
+    "max": 0.029,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 2.4,
+    "min": 2.1,
+    "max": 3.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 22.4,
+    "min": 21.6,
+    "max": 22.9,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.045,
+    "min": 0.043,
+    "max": 0.046,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 2.2,
+    "min": 2.0,
+    "max": 2.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 17.3,
+    "min": 16.4,
+    "max": 17.7,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.086,
+    "min": 0.082,
+    "max": 0.088,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.8,
+    "min": 3.4,
+    "max": 4.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 17.1,
+    "min": 16.4,
+    "max": 17.9,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.171,
+    "min": 0.164,
+    "max": 0.179,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.9,
+    "min": 3.2,
+    "max": 11.5,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 17.1,
+    "min": 16.1,
+    "max": 18.6,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.342,
+    "min": 0.323,
+    "max": 0.371,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.8,
+    "min": 3.2,
+    "max": 5.4,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 14.8,
+    "min": 14.5,
+    "max": 15.5,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.742,
+    "min": 0.723,
+    "max": 0.775,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 9.0,
+    "min": 8.7,
+    "max": 9.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 25.2,
+    "min": 23.7,
+    "max": 28.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.025,
+    "min": 0.024,
+    "max": 0.028,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 2.2,
+    "min": 2.0,
+    "max": 2.3,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 23.7,
+    "min": 23.0,
+    "max": 28.5,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.047,
+    "min": 0.046,
+    "max": 0.057,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 2.2,
+    "min": 1.9,
+    "max": 2.4,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 17.8,
+    "min": 16.6,
+    "max": 19.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.089,
+    "min": 0.083,
+    "max": 0.096,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.8,
+    "min": 3.3,
+    "max": 4.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 17.2,
+    "min": 16.4,
+    "max": 18.4,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.172,
+    "min": 0.164,
+    "max": 0.184,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.5,
+    "min": 3.2,
+    "max": 4.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 16.4,
+    "min": 15.5,
+    "max": 17.5,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.329,
+    "min": 0.31,
+    "max": 0.35,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.7,
+    "min": 3.5,
+    "max": 3.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 15.2,
+    "min": 14.6,
+    "max": 16.1,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.758,
+    "min": 0.729,
+    "max": 0.804,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 9.1,
+    "min": 8.6,
+    "max": 9.9,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 22.1,
+    "min": 20.2,
+    "max": 24.0,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.022,
+    "min": 0.02,
+    "max": 0.024,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 2.1,
+    "min": 1.8,
+    "max": 2.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 22.1,
+    "min": 21.4,
+    "max": 23.6,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.044,
+    "min": 0.043,
+    "max": 0.047,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 2.1,
+    "min": 2.1,
+    "max": 2.5,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 16.6,
+    "min": 15.2,
+    "max": 17.8,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.083,
+    "min": 0.076,
+    "max": 0.089,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.3,
+    "min": 3.1,
+    "max": 3.5,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 17.0,
+    "min": 15.5,
+    "max": 17.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.17,
+    "min": 0.155,
+    "max": 0.172,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.5,
+    "min": 3.0,
+    "max": 3.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 16.2,
+    "min": 14.8,
+    "max": 16.4,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.324,
+    "min": 0.296,
+    "max": 0.327,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.5,
+    "min": 3.1,
+    "max": 3.7,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 14.2,
+    "min": 13.4,
+    "max": 14.6,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.708,
+    "min": 0.671,
+    "max": 0.729,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8.1,
+    "min": 7.8,
+    "max": 9.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 26.3,
+    "min": 21.3,
+    "max": 33.3,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.026,
+    "min": 0.021,
+    "max": 0.033,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 2.1,
+    "min": 1.8,
+    "max": 2.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 21.6,
+    "min": 20.3,
+    "max": 22.3,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.043,
+    "min": 0.041,
+    "max": 0.045,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 2.2,
+    "min": 1.8,
+    "max": 2.4,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 16.3,
+    "min": 15.5,
+    "max": 17.0,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.082,
+    "min": 0.077,
+    "max": 0.085,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.4,
+    "min": 3.2,
+    "max": 3.6,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 17.0,
+    "min": 15.8,
+    "max": 18.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.17,
+    "min": 0.158,
+    "max": 0.182,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.4,
+    "min": 3.0,
+    "max": 3.6,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 16.2,
+    "min": 15.3,
+    "max": 16.7,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.324,
+    "min": 0.306,
+    "max": 0.334,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.2,
+    "min": 2.9,
+    "max": 3.6,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 14.1,
+    "min": 13.2,
+    "max": 14.8,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.705,
+    "min": 0.661,
+    "max": 0.742,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8.8,
+    "min": 7.6,
+    "max": 9.9,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 486.8,
+    "min": 479.8,
+    "max": 525.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.487,
+    "min": 0.48,
+    "max": 0.525,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 822.8,
+    "min": 799.3,
+    "max": 898.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 940.7,
+    "min": 927.4,
+    "max": 987.9,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 1.881,
+    "min": 1.855,
+    "max": 1.976,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 1611.5,
+    "min": 1595.5,
+    "max": 1815.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 2206.9,
+    "min": 2190.3,
+    "max": 2293.6,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 11.035,
+    "min": 10.951,
+    "max": 11.468,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 4063.5,
+    "min": 4032.8,
+    "max": 4190.1,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 4388.7,
+    "min": 4381.3,
+    "max": 4555.9,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 43.887,
+    "min": 43.813,
+    "max": 45.559,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8253.7,
+    "min": 8094.0,
+    "max": 8437.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 8987.4,
+    "min": 8884.3,
+    "max": 10156.9,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 179.747,
+    "min": 177.685,
+    "max": 203.137,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 16993.3,
+    "min": 16849.0,
+    "max": 18171.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 22901.0,
+    "min": 22867.3,
+    "max": 24154.1,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 1145.047,
+    "min": 1143.366,
+    "max": 1207.703,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 45084.9,
+    "min": 44553.7,
+    "max": 47039.3,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 24.1,
+    "min": 23.4,
+    "max": 28.0,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.024,
+    "min": 0.023,
+    "max": 0.028,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 1.8,
+    "min": 1.8,
+    "max": 1.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 20.7,
+    "min": 19.7,
+    "max": 22.8,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.041,
+    "min": 0.039,
+    "max": 0.046,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 1.8,
+    "min": 1.8,
+    "max": 1.9,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 16.3,
+    "min": 15.2,
+    "max": 18.3,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.082,
+    "min": 0.076,
+    "max": 0.091,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.2,
+    "min": 3.2,
+    "max": 4.3,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 15.4,
+    "min": 14.9,
+    "max": 22.4,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.154,
+    "min": 0.149,
+    "max": 0.224,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.2,
+    "min": 3.1,
+    "max": 3.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 15.5,
+    "min": 15.4,
+    "max": 16.5,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.31,
+    "min": 0.307,
+    "max": 0.331,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.4,
+    "min": 3.2,
+    "max": 3.5,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 13.8,
+    "min": 13.6,
+    "max": 14.9,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.688,
+    "min": 0.679,
+    "max": 0.744,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 7.6,
+    "min": 7.5,
+    "max": 8.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "crafted",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 478.2,
+    "min": 474.7,
+    "max": 508.0,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.478,
+    "min": 0.475,
+    "max": 0.508,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 829.8,
+    "min": 799.7,
+    "max": 886.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "crafted",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 939.0,
+    "min": 935.2,
+    "max": 973.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 1.878,
+    "min": 1.87,
+    "max": 1.946,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 1637.9,
+    "min": 1603.0,
+    "max": 1709.4,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "crafted",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 2219.6,
+    "min": 2206.8,
+    "max": 2336.4,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 11.098,
+    "min": 11.034,
+    "max": 11.682,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 4102.0,
+    "min": 4047.0,
+    "max": 4252.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "crafted",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 4414.6,
+    "min": 4394.8,
+    "max": 4614.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 44.146,
+    "min": 43.948,
+    "max": 46.142,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8223.8,
+    "min": 8068.2,
+    "max": 8598.7,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "crafted",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 9157.3,
+    "min": 9115.5,
+    "max": 9304.6,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 183.147,
+    "min": 182.309,
+    "max": 186.092,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 17558.0,
+    "min": 16915.2,
+    "max": 18096.5,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "crafted",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 25145.6,
+    "min": 24379.7,
+    "max": 25811.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 1257.279,
+    "min": 1218.984,
+    "max": 1290.562,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 50153.8,
+    "min": 48021.2,
+    "max": 51357.7,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "random",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 24.8,
+    "min": 21.5,
+    "max": 26.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.025,
+    "min": 0.021,
+    "max": 0.026,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 1.8,
+    "min": 1.7,
+    "max": 1.9,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "random",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 22.9,
+    "min": 20.8,
+    "max": 23.0,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.046,
+    "min": 0.042,
+    "max": 0.046,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 1.9,
+    "min": 1.9,
+    "max": 2.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "random",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 16.5,
+    "min": 15.9,
+    "max": 16.7,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.083,
+    "min": 0.08,
+    "max": 0.084,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.3,
+    "min": 3.2,
+    "max": 3.5,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "random",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 15.7,
+    "min": 15.2,
+    "max": 18.1,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.157,
+    "min": 0.152,
+    "max": 0.181,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.1,
+    "min": 3.0,
+    "max": 3.3,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "random",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 16.1,
+    "min": 15.0,
+    "max": 16.4,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.321,
+    "min": 0.301,
+    "max": 0.328,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 3.4,
+    "min": 3.3,
+    "max": 4.5,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "fxseed",
+   "keys": "random",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 14.2,
+    "min": 13.3,
+    "max": 14.7,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.709,
+    "min": 0.667,
+    "max": 0.733,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8.3,
+    "min": 7.6,
+    "max": 8.4,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 50.6,
+    "min": 38.5,
+    "max": 54.3,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.051,
+    "min": 0.038,
+    "max": 0.054,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8.6,
+    "min": 8.3,
+    "max": 9.3,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 44.8,
+    "min": 38.5,
+    "max": 54.4,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.09,
+    "min": 0.077,
+    "max": 0.109,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8.2,
+    "min": 8.0,
+    "max": 10.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 39.8,
+    "min": 32.2,
+    "max": 47.8,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.199,
+    "min": 0.161,
+    "max": 0.239,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 11.5,
+    "min": 10.7,
+    "max": 11.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 44.0,
+    "min": 39.3,
+    "max": 45.6,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.44,
+    "min": 0.393,
+    "max": 0.456,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 11.6,
+    "min": 10.9,
+    "max": 11.7,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 43.3,
+    "min": 40.8,
+    "max": 44.9,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.866,
+    "min": 0.817,
+    "max": 0.899,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 11.2,
+    "min": 10.6,
+    "max": 12.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 39.2,
+    "min": 35.1,
+    "max": 43.5,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 1.961,
+    "min": 1.756,
+    "max": 2.177,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 19.5,
+    "min": 18.9,
+    "max": 21.2,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 1000,
+   "insert_ns_per_key": {
+    "median": 52.4,
+    "min": 41.3,
+    "max": 56.2,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.052,
+    "min": 0.041,
+    "max": 0.056,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8.2,
+    "min": 8.2,
+    "max": 9.4,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 2000,
+   "insert_ns_per_key": {
+    "median": 41.1,
+    "min": 38.2,
+    "max": 50.5,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.082,
+    "min": 0.076,
+    "max": 0.101,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 8.5,
+    "min": 8.4,
+    "max": 11.1,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 5000,
+   "insert_ns_per_key": {
+    "median": 37.5,
+    "min": 32.8,
+    "max": 44.4,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.187,
+    "min": 0.164,
+    "max": 0.222,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 11.1,
+    "min": 10.8,
+    "max": 12.6,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 10000,
+   "insert_ns_per_key": {
+    "median": 41.1,
+    "min": 33.3,
+    "max": 45.8,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.411,
+    "min": 0.333,
+    "max": 0.458,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 11.2,
+    "min": 10.4,
+    "max": 12.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 20000,
+   "insert_ns_per_key": {
+    "median": 44.3,
+    "min": 36.4,
+    "max": 44.6,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 0.886,
+    "min": 0.727,
+    "max": 0.891,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 11.5,
+    "min": 10.9,
+    "max": 11.8,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "attack",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 50000,
+   "insert_ns_per_key": {
+    "median": 38.4,
+    "min": 37.0,
+    "max": 42.4,
+    "n": 5
+   },
+   "insert_ms": {
+    "median": 1.921,
+    "min": 1.849,
+    "max": 2.122,
+    "n": 5
+   },
+   "miss_lookup_ns": {
+    "median": 20.1,
+    "min": 19.2,
+    "max": 22.1,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "ahash",
+   "keys": "str",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 81.43,
+    "min": 78.09,
+    "max": 105.73,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 28.8,
+    "min": 28.42,
+    "max": 32.39,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "ahash",
+   "keys": "u64",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 24.91,
+    "min": 23.09,
+    "max": 26.32,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 9.3,
+    "min": 9.17,
+    "max": 11.41,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "foldhash",
+   "keys": "str",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 78.9,
+    "min": 73.01,
+    "max": 88.07,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 25.0,
+    "min": 24.85,
+    "max": 32.82,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "foldhash",
+   "keys": "u64",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 23.3,
+    "min": 22.65,
+    "max": 25.27,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 7.74,
+    "min": 7.61,
+    "max": 8.94,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "fx",
+   "keys": "str",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 73.1,
+    "min": 71.11,
+    "max": 85.6,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 25.0,
+    "min": 24.42,
+    "max": 30.06,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "fx",
+   "keys": "u64",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 22.76,
+    "min": 20.91,
+    "max": 24.38,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 6.89,
+    "min": 6.78,
+    "max": 8.06,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "fxseed",
+   "keys": "str",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 74.16,
+    "min": 71.31,
+    "max": 86.9,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 25.0,
+    "min": 24.71,
+    "max": 30.04,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "fxseed",
+   "keys": "u64",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 22.63,
+    "min": 21.93,
+    "max": 24.07,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 7.28,
+    "min": 7.19,
+    "max": 9.58,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "sip",
+   "keys": "str",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 119.79,
+    "min": 117.24,
+    "max": 151.22,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 48.53,
+    "min": 47.67,
+    "max": 63.28,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "benign",
+   "hasher": "sip",
+   "keys": "u64",
+   "n": 1000000,
+   "insert_ns_per_key": {
+    "median": 60.38,
+    "min": 52.98,
+    "max": 67.96,
+    "n": 5
+   },
+   "lookup_ns_per_key": {
+    "median": 28.03,
+    "min": 27.68,
+    "max": 32.56,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 10000,
+   "parse_ms": {
+    "median": 0.362,
+    "min": 0.356,
+    "max": 0.395,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 203990.0,
+    "min": 203990.0,
+    "max": 203990.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 50000,
+   "parse_ms": {
+    "median": 1.701,
+    "min": 1.677,
+    "max": 1.771,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 1019898.0,
+    "min": 1019898.0,
+    "max": 1019898.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "ahash",
+   "keys": "crafted",
+   "n": 100000,
+   "parse_ms": {
+    "median": 3.356,
+    "min": 3.317,
+    "max": 3.487,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 2039784.0,
+    "min": 2039784.0,
+    "max": 2039784.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 10000,
+   "parse_ms": {
+    "median": 0.38,
+    "min": 0.368,
+    "max": 0.403,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 204013.0,
+    "min": 204013.0,
+    "max": 204013.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 50000,
+   "parse_ms": {
+    "median": 1.756,
+    "min": 1.712,
+    "max": 1.829,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 1020000.0,
+    "min": 1020000.0,
+    "max": 1020000.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "ahash",
+   "keys": "random",
+   "n": 100000,
+   "parse_ms": {
+    "median": 3.587,
+    "min": 3.515,
+    "max": 3.736,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 2039762.0,
+    "min": 2039762.0,
+    "max": 2039762.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 10000,
+   "parse_ms": {
+    "median": 0.366,
+    "min": 0.35,
+    "max": 0.392,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 203990.0,
+    "min": 203990.0,
+    "max": 203990.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 50000,
+   "parse_ms": {
+    "median": 1.663,
+    "min": 1.631,
+    "max": 1.752,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 1019898.0,
+    "min": 1019898.0,
+    "max": 1019898.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "foldhash",
+   "keys": "crafted",
+   "n": 100000,
+   "parse_ms": {
+    "median": 3.287,
+    "min": 3.198,
+    "max": 3.423,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 2039784.0,
+    "min": 2039784.0,
+    "max": 2039784.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 10000,
+   "parse_ms": {
+    "median": 0.378,
+    "min": 0.368,
+    "max": 0.387,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 204013.0,
+    "min": 204013.0,
+    "max": 204013.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 50000,
+   "parse_ms": {
+    "median": 1.71,
+    "min": 1.661,
+    "max": 1.8,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 1020000.0,
+    "min": 1020000.0,
+    "max": 1020000.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "foldhash",
+   "keys": "random",
+   "n": 100000,
+   "parse_ms": {
+    "median": 3.55,
+    "min": 3.396,
+    "max": 3.603,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 2039762.0,
+    "min": 2039762.0,
+    "max": 2039762.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 10000,
+   "parse_ms": {
+    "median": 45.361,
+    "min": 43.934,
+    "max": 46.39,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 203990.0,
+    "min": 203990.0,
+    "max": 203990.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 50000,
+   "parse_ms": {
+    "median": 1173.583,
+    "min": 1143.037,
+    "max": 1228.627,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 1019898.0,
+    "min": 1019898.0,
+    "max": 1019898.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "fx",
+   "keys": "crafted",
+   "n": 100000,
+   "parse_ms": {
+    "median": 4999.384,
+    "min": 4925.778,
+    "max": 5144.374,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 2039784.0,
+    "min": 2039784.0,
+    "max": 2039784.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 10000,
+   "parse_ms": {
+    "median": 0.365,
+    "min": 0.362,
+    "max": 0.4,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 204013.0,
+    "min": 204013.0,
+    "max": 204013.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 50000,
+   "parse_ms": {
+    "median": 1.727,
+    "min": 1.675,
+    "max": 1.813,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 1020000.0,
+    "min": 1020000.0,
+    "max": 1020000.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "fx",
+   "keys": "random",
+   "n": 100000,
+   "parse_ms": {
+    "median": 3.493,
+    "min": 3.341,
+    "max": 3.596,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 2039762.0,
+    "min": 2039762.0,
+    "max": 2039762.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 10000,
+   "parse_ms": {
+    "median": 0.565,
+    "min": 0.511,
+    "max": 0.588,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 203990.0,
+    "min": 203990.0,
+    "max": 203990.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 50000,
+   "parse_ms": {
+    "median": 2.615,
+    "min": 2.472,
+    "max": 2.659,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 1019898.0,
+    "min": 1019898.0,
+    "max": 1019898.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "sip",
+   "keys": "crafted",
+   "n": 100000,
+   "parse_ms": {
+    "median": 5.128,
+    "min": 5.005,
+    "max": 5.246,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 2039784.0,
+    "min": 2039784.0,
+    "max": 2039784.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 10000,
+   "parse_ms": {
+    "median": 0.544,
+    "min": 0.53,
+    "max": 0.596,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 204013.0,
+    "min": 204013.0,
+    "max": 204013.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 50000,
+   "parse_ms": {
+    "median": 2.68,
+    "min": 2.439,
+    "max": 2.767,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 1020000.0,
+    "min": 1020000.0,
+    "max": 1020000.0,
+    "n": 5
+   }
+  },
+  {
+   "cmd": "json",
+   "hasher": "sip",
+   "keys": "random",
+   "n": 100000,
+   "parse_ms": {
+    "median": 5.231,
+    "min": 5.124,
+    "max": 5.315,
+    "n": 5
+   },
+   "body_bytes": {
+    "median": 2039762.0,
+    "min": 2039762.0,
+    "max": 2039762.0,
+    "n": 5
+   }
+  }
+ ],
+ "profile": {
+  "fx": {
+   "samples": 3062,
+   "leaf": {
+    "hashbrown::map::HashMap<K,V,S,A>::insert": 2867,
+    "hashbrown::raw::RawTable<T,A>::reserve_rehash": 195
+   }
+  },
+  "foldhash": {
+   "samples": 2919,
+   "leaf": {
+    "hashbrown::raw::RawTable<T,A>::reserve_rehash": 1645,
+    "hashbrown::map::HashMap<K,V,S,A>::insert": 1229,
+    "hashdos::main": 17,
+    "mach_absolute_time": 12
+   }
+  }
+ }
+}

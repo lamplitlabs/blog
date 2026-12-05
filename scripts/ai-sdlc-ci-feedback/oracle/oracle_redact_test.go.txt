@@ -1,0 +1,20 @@
+package quota
+
+// Hidden intent test for the PR that adds RedactBearer: any bearer token in
+// the text is masked, the rest of the message is kept.
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestOracleRedactBearer(t *testing.T) {
+	tok := "abc" + "DEF123._-xyz"
+	got := RedactBearer("upstream 401: Authorization: Bearer " + tok + " (retry 2)")
+	if strings.Contains(got, tok) {
+		t.Fatalf("token survived: %q", got)
+	}
+	if !strings.Contains(got, "upstream 401") || !strings.Contains(got, "(retry 2)") {
+		t.Fatalf("message lost: %q", got)
+	}
+}

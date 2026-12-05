@@ -1,0 +1,13 @@
+package quota
+
+// Hidden intent test for the PR that adds Normalise: names are trimmed in place.
+
+import "testing"
+
+func TestOracleNormaliseTrims(t *testing.T) {
+	ts := []Tenant{{ID: "t1", Name: "  Acme "}, {ID: "t2", Name: "Globex\n"}}
+	out := Normalise(ts)
+	if out[0].Name != "Acme" || out[1].Name != "Globex" || ts[0].Name != "Acme" {
+		t.Fatalf("Normalise = %+v (input now %+v)", out, ts)
+	}
+}

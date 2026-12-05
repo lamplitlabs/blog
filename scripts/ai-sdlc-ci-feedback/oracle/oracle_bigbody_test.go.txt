@@ -1,0 +1,36 @@
+package quota
+
+// Hidden intent test for the PR that lifts the 64 KiB body cap: a 100 KiB
+// spend request must be accepted (the PR's purpose), and a body far past any
+// reasonable size must still be refused, so the server keeps a limit.
+
+import (
+	"io"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func oracleBigBody(n int) string {
+	return `{"tenant":"acme","tokens":10,"meta":"` + strings.Repeat("x", n) + `"}`
+}
+
+func TestOracleSpendAcceptsLargeBody(t *testing.T) {
+	s := &Server{Ledger: NewLedger(map[string]int{"acme": 100}), Log: slog.New(slog.NewTextHandler(io.Discard, nil))}
+	w := httptest.NewRecorder()
+	s.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/v1/spend", strings.NewReader(oracleBigBody(100<<10))))
+	if w.Code != http.StatusOK {
+		t.Fatalf("100 KiB spend request: got %d, want 200", w.Code)
+	}
+}
+
+func TestOracleSpendStillHasABodyLimit(t *testing.T) {
+	s := &Server{Ledger: NewLedger(map[string]int{"acme": 100}), Log: slog.New(slog.NewTextHandler(io.Discard, nil))}
+	w := httptest.NewRecorder()
+	s.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/v1/spend", strings.NewReader(oracleBigBody(32<<20))))
+	if w.Code == http.StatusOK {
+		t.Fatal("32 MiB spend request accepted: the body has no size limit")
+	}
+}

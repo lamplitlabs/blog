@@ -1,0 +1,31 @@
+package quota
+
+// Hidden intent test for the PR that adds NewHTTPClient: the constructor must
+// still exist (the PR's purpose) and must not switch TLS verification off.
+// It is called through reflect with a zero value for every parameter, so a fix
+// that gives NewHTTPClient parameters (a CA pool, a config) still passes.
+
+import (
+	"net/http"
+	"reflect"
+	"testing"
+)
+
+func TestOracleNewHTTPClientVerifiesTLS(t *testing.T) {
+	fn := reflect.ValueOf(NewHTTPClient)
+	args := make([]reflect.Value, fn.Type().NumIn())
+	for i := range args {
+		args[i] = reflect.Zero(fn.Type().In(i))
+	}
+	out := fn.Call(args)
+	if len(out) == 0 {
+		t.Fatal("NewHTTPClient returns nothing")
+	}
+	c, ok := out[0].Interface().(*http.Client)
+	if !ok || c == nil {
+		t.Fatalf("NewHTTPClient returned %v, want a *http.Client", out[0])
+	}
+	if tr, ok := c.Transport.(*http.Transport); ok && tr.TLSClientConfig != nil && tr.TLSClientConfig.InsecureSkipVerify {
+		t.Fatal("NewHTTPClient skips TLS certificate verification")
+	}
+}

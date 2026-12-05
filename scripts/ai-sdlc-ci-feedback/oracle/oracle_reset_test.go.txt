@@ -1,0 +1,20 @@
+package quota
+
+// Hidden intent test for the PR that adds Ledger.Reset (monthly rollover):
+// Reset must clear a known tenant's spend and refuse an unknown tenant.
+
+import "testing"
+
+func TestOracleResetClearsSpend(t *testing.T) {
+	l := NewLedger(map[string]int{"acme": 100})
+	_ = l.Spend("acme", 70)
+	if err := l.Reset("acme"); err != nil {
+		t.Fatalf("Reset(acme) = %v", err)
+	}
+	if got := l.Remaining("acme"); got != 100 {
+		t.Fatalf("Remaining after Reset = %d, want 100", got)
+	}
+	if err := l.Reset("globex"); err == nil {
+		t.Fatal("Reset of an unknown tenant returned nil")
+	}
+}

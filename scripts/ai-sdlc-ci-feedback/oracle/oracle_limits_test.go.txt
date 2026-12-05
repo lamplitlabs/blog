@@ -1,0 +1,17 @@
+package quota
+
+// Hidden intent test for the PR that adds LoadLimits (TENANT_LIMITS).
+
+import "testing"
+
+func TestOracleLoadLimits(t *testing.T) {
+	m, err := LoadLimits("acme=100,globex=50")
+	if err != nil || len(m) != 2 || m["acme"] != 100 || m["globex"] != 50 {
+		t.Fatalf("LoadLimits = %v, %v", m, err)
+	}
+	for _, bad := range []string{"acme=-1", "acme=1x", "acme"} {
+		if _, err := LoadLimits(bad); err == nil {
+			t.Errorf("LoadLimits(%q) accepted", bad)
+		}
+	}
+}

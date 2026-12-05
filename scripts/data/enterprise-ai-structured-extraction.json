@@ -1,0 +1,774 @@
+{
+ "setup": {
+  "seed": 20261205,
+  "n_emails": 60,
+  "reps": 3,
+  "modes": [
+   "prompt",
+   "prompt+retry",
+   "json_object",
+   "schema_strict",
+   "schema_null",
+   "schema_tight"
+  ],
+  "models": [
+   "Qwen2.5-0.5B-Instruct F16",
+   "SmolLM2-135M-Instruct F32"
+  ],
+  "llama_server": "version: 1.0.0 (build 12359, commit b1b770d90)",
+  "system": "You extract invoice data from supplier e-mails for an accounts-payable system. Answer with one JSON object only, with exactly these keys: vendor (company name as written), invoice_number (string), total (number: the amount payable including tax, no thousands separators), currency (ISO 4217 code such as EUR or USD), due_date (YYYY-MM-DD), po_number (purchase order number, string). Use null for due_date or po_number when the e-mail does not state one. Do not guess.",
+  "max_tokens": 200,
+  "host": "Apple M2 Pro, Metal, llama-server -np 1 -c 4096",
+  "truth": {
+   "due_null": 23,
+   "due_net_terms": 9,
+   "po_null": 30,
+   "with_vat": 31
+  }
+ },
+ "results": [
+  {
+   "model": "Qwen2.5-0.5B-Instruct F16",
+   "mode": "prompt",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 60,
+   "parsed": 60,
+   "contract_ok": 34,
+   "all_ok": 21,
+   "fields": {
+    "vendor": 60,
+    "invoice_number": 57,
+    "total": 36,
+    "currency": 43,
+    "due_date": 58,
+    "po_number": 48
+   },
+   "invented_due": 1,
+   "invented_po": 0,
+   "hit_max_tokens": 0,
+   "calls": 60,
+   "completion_tokens": 4100,
+   "prompt_tokens": 12059,
+   "contract_errors": [
+    "invoice_number",
+    "total"
+   ],
+   "grounding": {
+    "wrong_fields": 58,
+    "wrong_flagged": 23,
+    "right_fields": 302,
+    "right_flagged": 0,
+    "passed_answers": 26,
+    "passed_and_all_correct": 21,
+    "review_queue": 34,
+    "accepted_wrong": 5
+   },
+   "wall_ms_median_per_rep": [
+    543.8,
+    534.8,
+    924.0
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    7.16,
+    7.19,
+    12.63
+   ]
+  },
+  {
+   "model": "Qwen2.5-0.5B-Instruct F16",
+   "mode": "prompt+retry",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 60,
+   "parsed": 60,
+   "contract_ok": 36,
+   "all_ok": 22,
+   "fields": {
+    "vendor": 60,
+    "invoice_number": 60,
+    "total": 36,
+    "currency": 43,
+    "due_date": 58,
+    "po_number": 48
+   },
+   "invented_due": 1,
+   "invented_po": 0,
+   "hit_max_tokens": 0,
+   "calls": 86,
+   "completion_tokens": 5769,
+   "prompt_tokens": 19568,
+   "contract_errors": [
+    "currency",
+    "total"
+   ],
+   "grounding": {
+    "wrong_fields": 55,
+    "wrong_flagged": 23,
+    "right_fields": 305,
+    "right_flagged": 0,
+    "passed_answers": 27,
+    "passed_and_all_correct": 22,
+    "review_queue": 33,
+    "accepted_wrong": 5
+   },
+   "wall_ms_median_per_rep": [
+    621.8,
+    979.1,
+    999.0
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    7.22,
+    10.76,
+    9.56
+   ]
+  },
+  {
+   "model": "Qwen2.5-0.5B-Instruct F16",
+   "mode": "json_object",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 60,
+   "parsed": 60,
+   "contract_ok": 34,
+   "all_ok": 21,
+   "fields": {
+    "vendor": 60,
+    "invoice_number": 57,
+    "total": 36,
+    "currency": 43,
+    "due_date": 58,
+    "po_number": 48
+   },
+   "invented_due": 1,
+   "invented_po": 0,
+   "hit_max_tokens": 0,
+   "calls": 60,
+   "completion_tokens": 4100,
+   "prompt_tokens": 12059,
+   "contract_errors": [
+    "invoice_number",
+    "total"
+   ],
+   "grounding": {
+    "wrong_fields": 58,
+    "wrong_flagged": 23,
+    "right_fields": 302,
+    "right_flagged": 0,
+    "passed_answers": 26,
+    "passed_and_all_correct": 21,
+    "review_queue": 34,
+    "accepted_wrong": 5
+   },
+   "wall_ms_median_per_rep": [
+    537.1,
+    578.4,
+    746.7
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    7.18,
+    7.81,
+    10.36
+   ]
+  },
+  {
+   "model": "Qwen2.5-0.5B-Instruct F16",
+   "mode": "schema_strict",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 60,
+   "parsed": 60,
+   "contract_ok": 60,
+   "all_ok": 10,
+   "fields": {
+    "vendor": 60,
+    "invoice_number": 60,
+    "total": 57,
+    "currency": 47,
+    "due_date": 37,
+    "po_number": 20
+   },
+   "invented_due": 23,
+   "invented_po": 30,
+   "hit_max_tokens": 0,
+   "calls": 60,
+   "completion_tokens": 4646,
+   "prompt_tokens": 12059,
+   "contract_errors": [],
+   "grounding": {
+    "wrong_fields": 79,
+    "wrong_flagged": 62,
+    "right_fields": 281,
+    "right_flagged": 0,
+    "passed_answers": 17,
+    "passed_and_all_correct": 10,
+    "review_queue": 43,
+    "accepted_wrong": 7
+   },
+   "wall_ms_median_per_rep": [
+    615.4,
+    1779.6,
+    1222.1
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    7.37,
+    21.94,
+    15.04
+   ]
+  },
+  {
+   "model": "Qwen2.5-0.5B-Instruct F16",
+   "mode": "schema_null",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 60,
+   "parsed": 60,
+   "contract_ok": 60,
+   "all_ok": 38,
+   "fields": {
+    "vendor": 60,
+    "invoice_number": 60,
+    "total": 57,
+    "currency": 47,
+    "due_date": 60,
+    "po_number": 51
+   },
+   "invented_due": 0,
+   "invented_po": 0,
+   "hit_max_tokens": 0,
+   "calls": 60,
+   "completion_tokens": 4288,
+   "prompt_tokens": 12059,
+   "contract_errors": [],
+   "grounding": {
+    "wrong_fields": 25,
+    "wrong_flagged": 16,
+    "right_fields": 335,
+    "right_flagged": 0,
+    "passed_answers": 44,
+    "passed_and_all_correct": 38,
+    "review_queue": 16,
+    "accepted_wrong": 6
+   },
+   "wall_ms_median_per_rep": [
+    616.5,
+    1797.6,
+    1644.8
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    7.86,
+    25.02,
+    21.04
+   ]
+  },
+  {
+   "model": "Qwen2.5-0.5B-Instruct F16",
+   "mode": "schema_tight",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 60,
+   "parsed": 60,
+   "contract_ok": 60,
+   "all_ok": 40,
+   "fields": {
+    "vendor": 60,
+    "invoice_number": 60,
+    "total": 57,
+    "currency": 47,
+    "due_date": 60,
+    "po_number": 54
+   },
+   "invented_due": 0,
+   "invented_po": 0,
+   "hit_max_tokens": 0,
+   "calls": 60,
+   "completion_tokens": 4294,
+   "prompt_tokens": 12059,
+   "contract_errors": [],
+   "grounding": {
+    "wrong_fields": 22,
+    "wrong_flagged": 16,
+    "right_fields": 338,
+    "right_flagged": 0,
+    "passed_answers": 44,
+    "passed_and_all_correct": 40,
+    "review_queue": 16,
+    "accepted_wrong": 4
+   },
+   "wall_ms_median_per_rep": [
+    1254.6,
+    675.1,
+    619.2
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    17.02,
+    8.74,
+    7.92
+   ]
+  },
+  {
+   "model": "SmolLM2-135M-Instruct F32",
+   "mode": "prompt",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 0,
+   "parsed": 3,
+   "contract_ok": 0,
+   "all_ok": 0,
+   "fields": {
+    "vendor": 0,
+    "invoice_number": 3,
+    "total": 1,
+    "currency": 0,
+    "due_date": 2,
+    "po_number": 3
+   },
+   "invented_due": 0,
+   "invented_po": 0,
+   "hit_max_tokens": 59,
+   "calls": 60,
+   "completion_tokens": 11908,
+   "prompt_tokens": 13375,
+   "contract_errors": [
+    "not JSON",
+    "vendor"
+   ],
+   "grounding": {
+    "wrong_fields": 9,
+    "wrong_flagged": 9,
+    "right_fields": 9,
+    "right_flagged": 0,
+    "passed_answers": 0,
+    "passed_and_all_correct": 0,
+    "review_queue": 60,
+    "accepted_wrong": 0
+   },
+   "wall_ms_median_per_rep": [
+    1004.0,
+    1005.3,
+    1978.7
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    4.92,
+    4.92,
+    9.74
+   ]
+  },
+  {
+   "model": "SmolLM2-135M-Instruct F32",
+   "mode": "prompt+retry",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 0,
+   "parsed": 3,
+   "contract_ok": 0,
+   "all_ok": 0,
+   "fields": {
+    "vendor": 0,
+    "invoice_number": 3,
+    "total": 1,
+    "currency": 0,
+    "due_date": 2,
+    "po_number": 3
+   },
+   "invented_due": 0,
+   "invented_po": 0,
+   "hit_max_tokens": 59,
+   "calls": 120,
+   "completion_tokens": 23813,
+   "prompt_tokens": 41437,
+   "contract_errors": [
+    "not JSON",
+    "vendor"
+   ],
+   "grounding": {
+    "wrong_fields": 9,
+    "wrong_flagged": 9,
+    "right_fields": 9,
+    "right_flagged": 0,
+    "passed_answers": 0,
+    "passed_and_all_correct": 0,
+    "review_queue": 60,
+    "accepted_wrong": 0
+   },
+   "wall_ms_median_per_rep": [
+    2086.6,
+    2087.8,
+    2160.9
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    5.11,
+    5.07,
+    5.26
+   ]
+  },
+  {
+   "model": "SmolLM2-135M-Instruct F32",
+   "mode": "json_object",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 2,
+   "parsed": 2,
+   "contract_ok": 0,
+   "all_ok": 0,
+   "fields": {
+    "vendor": 0,
+    "invoice_number": 1,
+    "total": 0,
+    "currency": 1,
+    "due_date": 1,
+    "po_number": 1
+   },
+   "invented_due": 0,
+   "invented_po": 1,
+   "hit_max_tokens": 58,
+   "calls": 60,
+   "completion_tokens": 11829,
+   "prompt_tokens": 13375,
+   "contract_errors": [
+    "missing key 'vendor'",
+    "not JSON"
+   ],
+   "grounding": {
+    "wrong_fields": 8,
+    "wrong_flagged": 6,
+    "right_fields": 4,
+    "right_flagged": 0,
+    "passed_answers": 0,
+    "passed_and_all_correct": 0,
+    "review_queue": 60,
+    "accepted_wrong": 0
+   },
+   "wall_ms_median_per_rep": [
+    1293.9,
+    1019.2,
+    1018.5
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    6.3,
+    4.96,
+    4.95
+   ]
+  },
+  {
+   "model": "SmolLM2-135M-Instruct F32",
+   "mode": "schema_strict",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 31,
+   "parsed": 31,
+   "contract_ok": 31,
+   "all_ok": 2,
+   "fields": {
+    "vendor": 29,
+    "invoice_number": 28,
+    "total": 13,
+    "currency": 11,
+    "due_date": 9,
+    "po_number": 27
+   },
+   "invented_due": 12,
+   "invented_po": 4,
+   "hit_max_tokens": 29,
+   "calls": 60,
+   "completion_tokens": 8575,
+   "prompt_tokens": 13375,
+   "contract_errors": [
+    "not JSON"
+   ],
+   "grounding": {
+    "wrong_fields": 69,
+    "wrong_flagged": 66,
+    "right_fields": 117,
+    "right_flagged": 0,
+    "passed_answers": 2,
+    "passed_and_all_correct": 2,
+    "review_queue": 58,
+    "accepted_wrong": 0
+   },
+   "wall_ms_median_per_rep": [
+    1400.8,
+    522.0,
+    707.2
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    10.14,
+    5.04,
+    5.19
+   ]
+  },
+  {
+   "model": "SmolLM2-135M-Instruct F32",
+   "mode": "schema_null",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 31,
+   "parsed": 31,
+   "contract_ok": 31,
+   "all_ok": 2,
+   "fields": {
+    "vendor": 29,
+    "invoice_number": 28,
+    "total": 13,
+    "currency": 11,
+    "due_date": 9,
+    "po_number": 27
+   },
+   "invented_due": 12,
+   "invented_po": 4,
+   "hit_max_tokens": 29,
+   "calls": 60,
+   "completion_tokens": 8575,
+   "prompt_tokens": 13375,
+   "contract_errors": [
+    "not JSON"
+   ],
+   "grounding": {
+    "wrong_fields": 69,
+    "wrong_flagged": 66,
+    "right_fields": 117,
+    "right_flagged": 0,
+    "passed_answers": 2,
+    "passed_and_all_correct": 2,
+    "review_queue": 58,
+    "accepted_wrong": 0
+   },
+   "wall_ms_median_per_rep": [
+    1027.4,
+    752.5,
+    657.2
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    5.36,
+    4.99,
+    5.26
+   ]
+  },
+  {
+   "model": "SmolLM2-135M-Instruct F32",
+   "mode": "schema_tight",
+   "n": 60,
+   "reps_identical": true,
+   "strict_json": 60,
+   "parsed": 60,
+   "contract_ok": 60,
+   "all_ok": 2,
+   "fields": {
+    "vendor": 54,
+    "invoice_number": 53,
+    "total": 27,
+    "currency": 22,
+    "due_date": 15,
+    "po_number": 30
+   },
+   "invented_due": 23,
+   "invented_po": 30,
+   "hit_max_tokens": 0,
+   "calls": 60,
+   "completion_tokens": 5440,
+   "prompt_tokens": 13375,
+   "contract_errors": [],
+   "grounding": {
+    "wrong_fields": 159,
+    "wrong_flagged": 159,
+    "right_fields": 201,
+    "right_flagged": 0,
+    "passed_answers": 2,
+    "passed_and_all_correct": 2,
+    "review_queue": 58,
+    "accepted_wrong": 0
+   },
+   "wall_ms_median_per_rep": [
+    498.5,
+    500.6,
+    482.1
+   ],
+   "ms_per_completion_token_median_per_rep": [
+    5.24,
+    5.22,
+    5.0
+   ]
+  }
+ ],
+ "examples": {
+  "Qwen2.5|prompt": {
+   "0": "{\n  \"vendor\": \"Fabrikam Logistics B.V.\",\n  \"invoice_number\": \"FL-2895\",\n  \"total\": 35635.29,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-649745\"\n}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": null,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": null,\n  \"currency\": \"CHF\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"CW-31397\",\n  \"total\": null,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": \"$51,582.68\",\n  \"currency\": \"USD\",\n  \"due_date\": \"2023-07-15\",\n  \"po_number\": \"PO-628931\"\n}"
+  },
+  "Qwen2.5|prompt+retry": {
+   "0": "{\n  \"vendor\": \"Fabrikam Logistics B.V.\",\n  \"invoice_number\": \"FL-2895\",\n  \"total\": 35635.29,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-649745\"\n}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": null,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": null,\n  \"currency\": \"CHF\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"CW-31397\",\n  \"total\": null,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": \"$51,582.68\",\n  \"currency\": \"USD\",\n  \"due_date\": \"2023-07-15\",\n  \"po_number\": \"PO-628931\"\n}"
+  },
+  "Qwen2.5|json_object": {
+   "0": "{\n  \"vendor\": \"Fabrikam Logistics B.V.\",\n  \"invoice_number\": \"FL-2895\",\n  \"total\": 35635.29,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-649745\"\n}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": null,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": null,\n  \"currency\": \"CHF\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"CW-31397\",\n  \"total\": null,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": \"$51,582.68\",\n  \"currency\": \"USD\",\n  \"due_date\": \"2023-07-15\",\n  \"po_number\": \"PO-628931\"\n}"
+  },
+  "Qwen2.5|schema_strict": {
+   "0": "{\n  \"vendor\": \"Fabrikam Logistics B.V.\",\n  \"invoice_number\": \"FL-2895\",\n  \"total\": 35635.29,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2023-10-01\",\n  \"po_number\": \"649745\"\n}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": 47077.65,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2023-12-31\",\n  \"po_number\": \"N/A\"\n}",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": 36303.88,\n  \"currency\": \"CHF\",\n  \"due_date\": \"2023-05-15\",\n  \"po_number\": \"558414\"\n}",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"CW-31397\",\n  \"total\": 45757.95,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2023-10-14\",\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": 51582.68,\n  \"currency\": \"USD\",\n  \"due_date\": \"2023-07-15\",\n  \"po_number\": \"PO-628931\"\n}"
+  },
+  "Qwen2.5|schema_null": {
+   "0": "{\n  \"vendor\": \"Fabrikam Logistics B.V.\",\n  \"invoice_number\": \"FL-2895\",\n  \"total\": 35635.29,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-649745\"\n}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": 47077.65,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": 36303.88,\n  \"currency\": \"CHF\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"CW-31397\",\n  \"total\": 45757.95,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": 51582.68,\n  \"currency\": \"USD\",\n  \"due_date\": null,\n  \"po_number\": \"PO-628931\"\n}"
+  },
+  "Qwen2.5|schema_tight": {
+   "0": "{\n  \"vendor\": \"Fabrikam Logistics B.V.\",\n  \"invoice_number\": \"FL-2895\",\n  \"total\": 35635.29,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-649745\"\n}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": 47077.65,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": 36303.88,\n  \"currency\": \"CHF\",\n  \"due_date\": null,\n  \"po_number\": null\n}",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"CW-31397\",\n  \"total\": 45757.95,\n  \"currency\": \"EUR\",\n  \"due_date\": null,\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": 51582.68,\n  \"currency\": \"USD\",\n  \"due_date\": null,\n  \"po_number\": \"PO-628931\"\n}"
+  },
+  "SmolLM2|prompt": {
+   "0": "Here is the JSON object with the invoice:\n\n```json\n{\n  \"vendor\": {\n    \"company_name\": \"Fabrikam Logistics B.V.\",\n    \"invoice_number\": \"FL-2895\",\n    \"total\": 29945.62,\n    \"currency\": \"EUR\",\n    \"due_date\": \"2020-01-01\",\n    \"po_number\": \"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "1": "Here is the JSON object with the invoice:\n\n```json\n{\n  \"vendor\": {\n    \"company_name\": \"Northwind Traders Ltd\",\n    \"invoice_number\": \"NT-13629\",\n    \"total\": \"€47,077.65\",\n    \"currency\": \"EUR\",\n    \"due_date\": \"2022-04-01\",\n    \"po_number\": \"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "3": "Here is the JSON object with the invoice data:\n\n```json\n{\n  \"vat\": 0.00,\n  \"amount\": 36303.8,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"15893\",\n  \"total\": 36303.8,\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"15893\",\n  \"currency\": \"EUR\",\n  \"due_date\": \"2022-01-01\",\n  \"currency\": \"EUR\",\n  \"currency_code\": \"EUR\",\n  \"currency_name\": \"EUR\",\n  \"vat_amount\": 0.00,\n  \"vat_currency",
+   "9": "Here is the JSON object with the invoice:\n\n```json\n{\n  \"vendor\": {\n    \"company_name\": \"Coho Winery S.A.\",\n    \"invoice_number\": \"Coho Winery S.A. CW-31397\",\n    \"total\": \"SEK 45,757,95\",\n    \"currency\": \"EUR\",\n    \"due_date\": \"2023-01-01\",\n    \"po_number\": \"PO-107584\",\n    \"best\": \"Billing, Coho Winery S.A.\"\n  },\n  \"invoice_number\": \"Coho Winery S.A. CW-31397\",\n  \"total\": \"SEK 45,757,95\",\n  \"currency\": \"EUR\",\n  \"due_date\": \"20",
+   "13": "Here is the JSON object with the invoice:\n\n```json\n{\n  \"vendor\": {\n    \"company_name\": \"Graphic Design Institute\",\n    \"invoice_number\": \"GD-75258\",\n    \"total\": \"$43346.79\",\n    \"currency\": \"EUR\",\n    \"due_date\": \"2022-01-01\",\n    \"po_number\": \"PO-628931\",\n    \"pay_date\": \"2022-01-01\",\n    \"vat\": \"19%\",\n    \"vat_amount\": \"$8235.89\",\n    \"vat_amount_with_tax\": \"$51,582.68\"\n  },\n  \"pay_date\": \"2022-01-01\",\n  \"pay_date_with_tax"
+  },
+  "SmolLM2|prompt+retry": {
+   "0": "Here is the corrected JSON object:\n\n```json\n{\n  \"vendor\": {\n    \"company_name\": \"Fabrikam Logistics B.V.\",\n    \"invoice_number\": \"FL-2895\",\n    \"total\": 29945.62,\n    \"currency\": \"EUR\",\n    \"due_date\": \"2020-01-01\",\n    \"po_number\": \"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "1": "Here is the corrected JSON object:\n\n```json\n{\n  \"vendor\": {\n    \"company_name\": \"Northwind Traders Ltd\",\n    \"invoice_number\": \"NT-13629\",\n    \"total\": \"€47,077.65\",\n    \"currency\": \"EUR\",\n    \"due_date\": \"2022-04-01\",\n    \"po_number\": \"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "3": "Here is the corrected JSON object:\n\n```json\n{\n  \"vat\": 0.00,\n  \"amount\": 36303.8,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"15893\",\n  \"total\": 36303.8,\n  \"currency\": \"USD\",\n  \"currency_code\": \"EUR\",\n  \"currency_name\": \"EUR\",\n  \"vat_amount\": 0.00,\n  \"vat_currency\": \"EUR\",\n  \"currency_code\": \"EUR\",\n  \"currency_name\": \"EUR\",\n  \"vat_currency\": \"EUR\",\n  \"currency_name\": \"EUR\",\n  \"vat_currency_code\": \"EUR\",\n  \"currency_name\": \"EUR\",\n ",
+   "9": "Here is the JSON object with the invoice:\n\n```json\n{\n  \"vendor\": {\n    \"company_name\": \"Coho Winery S.A.\",\n    \"invoice_number\": \"Coho Winery S.A. CW-31397\",\n    \"total\": \"SEK 45,757,95\",\n    \"currency\": \"EUR\",\n    \"due_date\": \"2023-01-01\",\n    \"po_number\": \"PO-107584\",\n    \"best\": \"Billing, Coho Winery S.A.\"\n  },\n  \"invoice_number\": \"Coho Winery S.A. CW-31397\",\n  \"total\": \"SEK 45,757,95\",\n  \"currency\": \"EUR\",\n  \"due_date\": \"20",
+   "13": "Here is the corrected JSON object:\n\n```json\n{\n  \"vendor\": {\n    \"company_name\": \"Graphic Design Institute\",\n    \"invoice_number\": \"GD-75258\",\n    \"total\": \"$43346.79\",\n    \"currency\": \"EUR\",\n    \"due_date\": \"2022-01-01\",\n    \"po_number\": \"PO-628931\",\n    \"pay_date\": \"2022-01-01\",\n    \"vat\": \"19%\",\n    \"vat_amount\": \"$8235.89\",\n    \"vat_amount_with_tax\": \"$51,582.68\"\n  },\n  \"pay_date\": \"2022-01-01\",\n  \"pay_date_with_tax\": \"202"
+  },
+  "SmolLM2|json_object": {
+   "0": "{\"invoice_number\": \"FABRIKAM_LOGIC_BOOKING_2019_01_01_0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "1": "{\n  \"invoice_number\": \"NX-13629\",\n  \"vat_amount\": \"€47,077.65\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"NX-13629\",\n  \"total\": \"€47,077.65\",\n  \"currency\": \"EUR\",\n  \"currency_code\": \"EUR\",\n  \"currency_code_code\": \"USD\",\n  \"currency_code\": \"USD\",\n  \"currency_code_code\": \"EUR\",\n  \"currency_code_code_code\": \"EUR\",\n  \"currency_code_code_code\": \"EUR\",\n  \"currency_code_code_code\": \"EUR\",\n  \"currency_code_code_code\": \"EUR\",\n  \"currency_code_code_",
+   "3": "{\n  \"invoice_number\": \"TT-15893\",\n  \"total\": 36303,\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"P0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "9": "{\n  \"invoice_number\": \"SOX-107584\",\n  \"vat\": \"SEK 45 757,95\",\n  \"total\": \"SEK 45 757,95\",\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-107584\",\n  \"vat_amount\": \"SEK 45 757,95\",\n  \"vat_amount_with_tax\": \"SEK 45 757,95\",\n  \"vat_amount_with_tax_no\": \"SEK 45 757,95\",\n  \"vat_amount_with_tax_no_tax\": \"SEK 45 757,95\",\n  \"vat_amount_",
+   "13": "{\n  \"invoice_number\": \"GD-75258\",\n  \"total\": 51582.68,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-628931\",\n  \"vat\": 19.00,\n  \"vat_amount\": 19.00,\n  \"vat_amount_with_tax\": 8235.89,\n  \"vat_amount_with_tax_with_currency\": 8235.89,\n  \"vat_amount_with_tax_with_currency_code\": \"EUR\",\n  \"vat_amount_with_tax_with_currency_code\": \"EUR\",\n  \"vat_amount_with_tax_with_currency_code\": \"E"
+  },
+  "SmolLM2|schema_strict": {
+   "0": "{\"vendor\": \"Fabrikam Logistics B.V.\", \"invoice_number\": \"FL-2895\", \"total\": 29945.62, \"currency\": \"EUR\", \"due_date\": \"2020-01-01\", \"po_number\": \"PO-649745\"}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": 47077.65,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2020-04-01\",\n  \"po_number\": \"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": 36303,\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"P000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"Coho Winery S.A. CW-31397\",\n  \"total\": 4575795,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": 51582.68,\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-628931\"\n}"
+  },
+  "SmolLM2|schema_null": {
+   "0": "{\"vendor\": \"Fabrikam Logistics B.V.\", \"invoice_number\": \"FL-2895\", \"total\": 29945.62, \"currency\": \"EUR\", \"due_date\": \"2020-01-01\", \"po_number\": \"PO-649745\"}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": 47077.65,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2020-04-01\",\n  \"po_number\": \"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": 36303,\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"P000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"Coho Winery S.A. CW-31397\",\n  \"total\": 4575795,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": 51582.68,\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-628931\"\n}"
+  },
+  "SmolLM2|schema_tight": {
+   "0": "{\"vendor\": \"Fabrikam Logistics B.V.\", \"invoice_number\": \"FL-2895\", \"total\": 29945.62, \"currency\": \"EUR\", \"due_date\": \"2020-01-01\", \"po_number\": \"PO-649745\"}",
+   "1": "{\n  \"vendor\": \"Northwind Traders Ltd\",\n  \"invoice_number\": \"NT-13629\",\n  \"total\": 47077.65,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2020-04-01\",\n  \"po_number\": \"PO-100000\"\n}",
+   "3": "{\n  \"vendor\": \"Tailspin Toys AB\",\n  \"invoice_number\": \"TT-15893\",\n  \"total\": 36303,\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-558414\"\n}",
+   "9": "{\n  \"vendor\": \"Coho Winery S.A.\",\n  \"invoice_number\": \"Coho Winery S.A. CW-31397\",\n  \"total\": 4575795,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-107584\"\n}",
+   "13": "{\n  \"vendor\": \"Graphic Design Institute\",\n  \"invoice_number\": \"GD-75258\",\n  \"total\": 51582.68,\n  \"currency\": \"USD\",\n  \"due_date\": \"2022-01-01\",\n  \"po_number\": \"PO-628931\"\n}"
+  }
+ },
+ "example_emails": {
+  "0": {
+   "text": "Hello AP team,\nplease find attached invoice FL-2895 from Fabrikam Logistics B.V. for conference catering.\nSubtotal 29945.62 SEK, VAT 19% 5,689.67 SEK, total due SEK 35 635,29.\nPlease pay at your earliest convenience.\nYour reference: PO-649745.\nBest, Billing, Fabrikam Logistics B.V.",
+   "truth": {
+    "vendor": "Fabrikam Logistics B.V.",
+    "invoice_number": "FL-2895",
+    "total": 35635.29,
+    "currency": "SEK",
+    "due_date": null,
+    "po_number": "PO-649745"
+   }
+  },
+  "1": {
+   "text": "Good morning,\nplease find attached invoice NT-13629 from Northwind Traders Ltd for Q4 licence renewal.\nAmount: €47,077.65 (reverse charge, no VAT).\nPayment terms: net 30 days from receipt.\nThanks, Billing, Northwind Traders Ltd",
+   "truth": {
+    "vendor": "Northwind Traders Ltd",
+    "invoice_number": "NT-13629",
+    "total": 47077.65,
+    "currency": "EUR",
+    "due_date": null,
+    "po_number": null
+   }
+  },
+  "3": {
+   "text": "Hi,\nplease find attached invoice TT-15893 from Tailspin Toys AB for security audit.\nAmount: 36 303,88 CHF (reverse charge, no VAT).\nPayment terms as per our framework contract.\n(order PO-558414)\nBest, Billing, Tailspin Toys AB",
+   "truth": {
+    "vendor": "Tailspin Toys AB",
+    "invoice_number": "TT-15893",
+    "total": 36303.88,
+    "currency": "CHF",
+    "due_date": null,
+    "po_number": "PO-558414"
+   }
+  },
+  "9": {
+   "text": "Dear customer,\nplease find attached invoice CW-31397 from Coho Winery S.A. for replacement pallets.\nAmount: SEK 45 757,95 (reverse charge, no VAT).\nTerms: 14 days net.\nPO number PO-107584.\nBest, Billing, Coho Winery S.A.",
+   "truth": {
+    "vendor": "Coho Winery S.A.",
+    "invoice_number": "CW-31397",
+    "total": 45757.95,
+    "currency": "SEK",
+    "due_date": null,
+    "po_number": "PO-107584"
+   }
+  },
+  "13": {
+   "text": "Hello AP team,\nplease find attached invoice GD-75258 from Graphic Design Institute for freight Rotterdam-Hamburg.\nSubtotal $43346.79, VAT 19% USD 8235.89, total due USD 51,582.68.\nPayment terms as per our framework contract.\nPO number PO-628931.\nBest, Billing, Graphic Design Institute",
+   "truth": {
+    "vendor": "Graphic Design Institute",
+    "invoice_number": "GD-75258",
+    "total": 51582.68,
+    "currency": "USD",
+    "due_date": null,
+    "po_number": "PO-628931"
+   }
+  }
+ },
+ "timing": {
+  "model": "qwen2.5-0.5b-f16.gguf",
+  "rounds": 3,
+  "summary": {
+   "json_object": {
+    "calls": 180,
+    "ms_per_token_median": 7.41,
+    "prompt_ms_median": 39.3,
+    "wall_ms_median": 567.4,
+    "completion_tokens_median": 69.5
+   },
+   "schema_strict": {
+    "calls": 180,
+    "ms_per_token_median": 7.67,
+    "prompt_ms_median": 39.2,
+    "wall_ms_median": 644.0,
+    "completion_tokens_median": 78.0,
+    "paired_ratio_vs_json_object": {
+     "median": 1.035,
+     "p25": 1.003,
+     "p75": 1.1
+    }
+   },
+   "schema_null": {
+    "calls": 180,
+    "ms_per_token_median": 7.58,
+    "prompt_ms_median": 39.3,
+    "wall_ms_median": 603.0,
+    "completion_tokens_median": 72.0,
+    "paired_ratio_vs_json_object": {
+     "median": 1.014,
+     "p25": 0.983,
+     "p75": 1.066
+    }
+   }
+  },
+  "note": "interleaved: each e-mail sent through the three modes back to back in shuffled order"
+ }
+}

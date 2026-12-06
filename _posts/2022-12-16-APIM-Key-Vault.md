@@ -9,10 +9,6 @@ author: manishtiwari25
 image:
   path: /assets/img/headers/apim-key-vault-named-value.webp
   alt: Azure portal screenshot of adding an APIM named value of type Key vault pointing at a Key Vault secret
-redirect_from:
-  - /securing-azure-apim-with-azure-key-vault-27bad7129e0d
-  - /securing-azure-apim-with-azure-key-vault-27bad7129e0d?source=user_profile---------0----------------------------
-  - /followers?source=---two_column_layout_sidebar----------------------------------
 ---
 
 Azure API Gateway is a fully managed service that enables developers to create, publish, maintain, monitor, and secure APIs. Azure Key Vault is a cloud-based service that provides secure storage of secrets, such as keys, passwords, and certificates. By connecting Azure API Gateway with Azure Key Vault, you can secure your APIs by storing and managing sensitive information, such as API keys and secrets, in a secure and centralized location.

@@ -43,7 +43,7 @@ One common use case for Logic Apps is automating the posting of updates from an 
 
   1. Add an RSS trigger, we will be using this [RSS connector](https://learn.microsoft.com/en-us/connectors/rss/)
   2. Fill in the values in the trigger, In the image below I have set the sync time daily you can change this according to your needs.
-     ![trigger rss](/assets/img/posts/automation/rss-trigger.webp "Fig 1. Trigger RSS"){: width="1198" height="528" }
+     ![Logic Apps RSS trigger 'When a feed item is published' with the feed URL https://blogs.bitesinbyte.com/feed.xml, PublishDate as the new-item property, and a check every 1 day](/assets/img/posts/automation/rss-trigger.webp "Fig 1. Trigger RSS"){: width="1198" height="528" }
 
 - ##### Action: Mastodon - Create a toot
 
@@ -70,7 +70,7 @@ One common use case for Logic Apps is automating the posting of updates from an 
   - Content-Type: application/x-www-form-urlencoded
   - Body: status=Your message goes here
 
-![mastodon-toot](/assets/img/posts/automation/mastodon-toot.webp "Fig 2. Mastodon Toot"){: width="1198" height="858" }
+![Logic Apps HTTP action 'Mastodon Toot': POST to the mastodon.social statuses API with access_token in the URI, a form-urlencoded Content-Type header, and a status body built from the RSS Feed title and Feed ID](/assets/img/posts/automation/mastodon-toot.webp "Fig 2. Mastodon Toot"){: width="1198" height="858" }
 
 - ##### Action: Twitter - Post a tweet (Only Works with X Enterprise)
 
@@ -111,7 +111,7 @@ One common use case for Logic Apps is automating the posting of updates from an 
 
   Once you've configured the workflow, save your Logic App and test it to ensure that new RSS feed items trigger posts on both Twitter and Mastodon.
 
-  ![logic-app](/assets/img/posts/automation/logicapp.webp "Fig 2. Logic App"){: width="2622" height="1138" }
+  ![Logic Apps designer showing the finished workflow: the RSS trigger 'When a feed item is published' branching into two parallel actions, Mastodon Toot and Post a tweet](/assets/img/posts/automation/logicapp.webp "Fig 2. Logic App"){: width="2622" height="1138" }
 
 ## Benefits of Automation:
 

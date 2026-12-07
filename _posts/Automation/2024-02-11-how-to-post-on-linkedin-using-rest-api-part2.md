@@ -23,7 +23,7 @@ Let's dive in!
 
 ## How does LinkedIn v2/posts Api work?
 
-![How API Works](/assets/img/posts/automation/linkedin-automation/api-flow.webp){: width="1258" height="194" }
+![Flow diagram of the LinkedIn Posts API in three steps, left to right: Fetch User Id, then Upload Image, then Create Post](/assets/img/posts/automation/linkedin-automation/api-flow.webp){: width="1258" height="194" }
 
 1.  #### Fetch Profile Information
 

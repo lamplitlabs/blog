@@ -9,12 +9,6 @@ author: manishtiwari25
 image:
   path: /assets/img/headers/azurite-github-actions.webp
   alt: GitHub Actions workflow run of the Build And Test job with the Azurite step and integration tests passing
-redirect_from:
-  - /media/e52ece39cd93224dd7fc1d9efa62f08a
-  - /azurite-github-actions-2a29953af13f?source=author_recirc-----a9c256fee353----4----------------------------
-  - /azurite-github-actions-2a29953af13f
-  - /azurite-github-actions-2a29953af13f?source=user_profile---------2----------------------------
-  - /azurite-github-actions-2a29953af13f?source=author_recirc-----a9c256fee353----3----------------------------
 ---
 
 Do you have any project where you want to run Integration Test cases on your build pipelines?

@@ -6,13 +6,6 @@ date: 2023-07-25 00:00:00 +0200
 categories: azure devops cloud
 tags: AzureAD AzureADB2C AzureEntra azure-devops
 author: manishtiwari25
-redirect_from:
-  - /blogPost/a474c427-52d8-4f7d-9f65-02822fced323/azure-b2c-custom-policies-deployment-azure-devops
-  - /blogPost/a474c427-52d8-4f7d-9f65-02822fced323
-  - /automate-azure-b2c-custom-policies-deployment-c6421f1baeb3?source=user_profile---------9----------------------------
-  - /automate-azure-b2c-custom-policies-deployment-c6421f1baeb3?source=author_recirc-----7148ce60b54b----2----------------------------
-  - /share?text=Azure B2C Custom Policies Deployment - Azure DevOps - Lamplit Labs https://blogs.lamplitlabs.com/posts/Azure_B2C_Custom_Policies_Deployment/
-  - /automate-azure-b2c-custom-policies-deployment-c6421f1baeb3?source=author_recirc-----7148ce60b54b----2----------------------------
 image:
   path: /assets/img/headers/azure-b2c-azure-devops.webp
   alt: "Diagram of Azure AD B2C custom policy deployment pipeline in Azure DevOps"

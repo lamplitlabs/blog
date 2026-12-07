@@ -6,9 +6,6 @@ date: 2023-03-25 00:00:00 +0100
 categories: coding cloud dotnet
 tags: dotnet csharp Firebase GCP
 author: manishtiwari25
-redirect_from:
-  - /blogPost/cb792a32-945b-4f21-b57d-81ab5fffeeda/gcp-authentication-without-json-file
-  - /blogPost/cb792a32-945b-4f21-b57d-81ab5fffeeda
 image:
   path: /assets/img/headers/gcp.webp
   alt: Google Cloud Platform header image illustrating GCP and Firebase authentication from .NET without a service account JSON file

@@ -6,10 +6,6 @@ date: 2023-04-21 00:00:00 +0200
 categories: d365 tools lamplit-tools
 tags: Metadata_Trimmer EDMX_trimmer d365fo
 author: manishtiwari25
-redirect_from:
-  - /blogPost/55744a66-88d9-4792-9131-6494d73f7bd0/d365-fo-edmx-odata-trimmer-online-make-your-metadata-smaller-online
-  - /blogPost/55744a66-88d9-4792-9131-6494d73f7bd0
-  - /share?text=D365 FO EDMX / OData trimmer online– Make your metadata smaller online - Lamplit Labs https://blogs.lamplitlabs.com/posts/D365_FO_EDMX_Trimmer
 image:
   path: /assets/img/headers/d365fo.webp
   alt: "Dynamics 365 Finance and Operations header image for the online EDMX / OData metadata trimmer tool"

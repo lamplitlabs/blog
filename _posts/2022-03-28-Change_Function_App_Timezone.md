@@ -9,12 +9,6 @@ author: manishtiwari25
 image:
   path: /assets/img/headers/function-app-website-time-zone.webp
   alt: Azure portal screenshot of a Function App Configuration blade with the WEBSITE_TIME_ZONE application setting highlighted
-redirect_from:
-  - /how-to-change-azure-function-app-time-zone-a9c256fee353?source=user_profile---------3----------------------------
-  - /how-to-change-azure-function-app-time-zone-a9c256fee353
-  - /how-to-change-azure-function-app-time-zone-a9c256fee353?source=post_internal_links---------0----------------------------
-  - /how-to-change-azure-function-app-time-zone-a9c256fee353?source=post_internal_links---------5----------------------------
-  - /how-to-change-azure-function-app-time-zone-a9c256fee353?source=author_recirc-----891e3866d81----2----------------------------
 ---
 
 Azure function app uses [NCronTab](https://github.com/atifaziz/NCrontab) library to interpret the CRON expression.

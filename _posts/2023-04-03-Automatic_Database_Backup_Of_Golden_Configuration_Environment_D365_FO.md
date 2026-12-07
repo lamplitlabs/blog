@@ -6,10 +6,6 @@ date: 2023-04-03 00:00:00 +0200
 categories: coding d365 cloud
 tags: d365fo powershell
 author: manishtiwari25
-redirect_from:
-  - /blogPost/828d9714-e7b0-4099-a694-b8dc9da76d4d/automatic-database-backup-of-golden-configuration-environment-d365-fo
-  - /blogPost/828d9714-e7b0-4099-a694-b8dc9da76d4d
-  - /share?text=Automatic Database Backup Of Golden Configuration Environment D365FO - Lamplit Labs https://blogs.lamplitlabs.com/posts/Automatic_Database_Backup_Of_Golden_Configuration_Environment_D365_FO/
 image:
   path: /assets/img/headers/d365fo.webp
   alt: Dynamics 365 Finance and Operations header image illustrating automated database backups of a golden configuration environment with Azure DevOps

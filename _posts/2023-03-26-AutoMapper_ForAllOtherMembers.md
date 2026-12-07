@@ -6,10 +6,6 @@ date: 2023-03-26 00:00:00 +0100
 categories: coding dotnet
 tags: dotnet csharp AutoMapper
 author: manishtiwari25
-redirect_from:
-  - /blogPost/9a27ad88-0d31-4618-b2d1-9555edbbaa80/automapper-forallothermembers
-  - /blogPost/9a27ad88-0d31-4618-b2d1-9555edbbaa80
-  - /share?text=AutoMapper ForAllOtherMembers - Lamplit Labs https://blogs.lamplitlabs.com/posts/AutoMapper_ForAllOtherMembers/
 image:
   path: /assets/img/headers/automapper.webp
   alt: "AutoMapper header image for the ForAllOtherMembers removal and migration post"

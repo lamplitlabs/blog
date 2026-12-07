@@ -9,10 +9,6 @@ author: manishtiwari25
 image:
   path: /assets/img/headers/dotnet/csharp-using-declaration.webp
   alt: Code screenshot comparing the classic C# using statement block with the C# 8 using declaration
-redirect_from:
-  - /should-we-move-to-c-8-using-declaration-891e3866d81?source=post_internal_links---------0----------------------------
-  - /should-we-move-to-c-8-using-declaration-891e3866d81?source=author_recirc-----a9c256fee353----4----------------------------
-  - /should-we-move-to-c-8-using-declaration-891e3866d81
 ---
 
 C# 8 officially got released on 23rd Sep 2019 and It has several new features.

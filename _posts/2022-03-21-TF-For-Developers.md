@@ -9,9 +9,6 @@ tags: terraform
 image:
   path: /assets/img/headers/terraform/terraform-for-developers.webp
   alt: Terminal screenshot of the four basic Terraform commands - init, plan, apply and import
-redirect_from:
-  - /terraform-for-developers-150ecff176fd
-  - /followers?source=user_profile-------------------------------------
 ---
 
 goal of this story is to get an idea what is terraform and how an backend software engineer can use it.

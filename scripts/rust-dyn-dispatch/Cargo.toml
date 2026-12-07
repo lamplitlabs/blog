@@ -1,0 +1,10 @@
+[package]
+name = "dyndispatch"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# No dependencies: std only, so `cargo build --offline` always works.
+
+[profile.release]
+debug = "line-tables-only"

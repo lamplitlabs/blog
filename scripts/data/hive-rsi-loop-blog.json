@@ -1,0 +1,352 @@
+{
+ "experiments": 88,
+ "first": "2026-09-17T20:42:44Z",
+ "last": "2026-12-07T07:25:14Z",
+ "outcomes": {
+  "neutral": 63,
+  "discarded": 9,
+  "improved": 16
+ },
+ "kept": 54,
+ "kept_by_outcome": {
+  "neutral": 38,
+  "discarded": 0,
+  "improved": 16
+ },
+ "by_month": {
+  "2026-09": {
+   "neutral": 12
+  },
+  "2026-10": {
+   "neutral": 36,
+   "discarded": 8,
+   "improved": 8
+  },
+  "2026-11": {
+   "neutral": 13,
+   "improved": 2,
+   "discarded": 1
+  },
+  "2026-12": {
+   "improved": 6,
+   "neutral": 2
+  }
+ },
+ "by_era": {
+  "without_card_check": {
+   "neutral": 50,
+   "discarded": 8,
+   "improved": 8
+  },
+  "with_card_check": {
+   "neutral": 13,
+   "improved": 8,
+   "discarded": 1
+  }
+ },
+ "decisive": [
+  {
+   "id": "B-015",
+   "at": "2026-10-02",
+   "outcome": "discarded",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": -0.125
+  },
+  {
+   "id": "B-018",
+   "at": "2026-10-03",
+   "outcome": "discarded",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": -0.125
+  },
+  {
+   "id": "B-019",
+   "at": "2026-10-03",
+   "outcome": "discarded",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": -0.125
+  },
+  {
+   "id": "B-021",
+   "at": "2026-10-04",
+   "outcome": "discarded",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": -0.125
+  },
+  {
+   "id": "B-022",
+   "at": "2026-10-05",
+   "outcome": "improved",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": 0.125
+  },
+  {
+   "id": "B-024",
+   "at": "2026-10-05",
+   "outcome": "discarded",
+   "moved": [
+    "H1",
+    "H2",
+    "starter-tier0-in-place"
+   ],
+   "what": "judged fixture only",
+   "delta": -0.375
+  },
+  {
+   "id": "B-029",
+   "at": "2026-10-06",
+   "outcome": "improved",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": 0.125
+  },
+  {
+   "id": "B-034",
+   "at": "2026-10-09",
+   "outcome": "improved",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": 0.125
+  },
+  {
+   "id": "B-035",
+   "at": "2026-10-09",
+   "outcome": "discarded",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": -0.125
+  },
+  {
+   "id": "B-036",
+   "at": "2026-10-09",
+   "outcome": "discarded",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": -0.125
+  },
+  {
+   "id": "B-037",
+   "at": "2026-10-11",
+   "outcome": "discarded",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": -0.125
+  },
+  {
+   "id": "B-038",
+   "at": "2026-10-11",
+   "outcome": "improved",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": 0.125
+  },
+  {
+   "id": "B-049",
+   "at": "2026-10-22",
+   "outcome": "improved",
+   "moved": [
+    "post-count",
+    "starter-hardstop-history"
+   ],
+   "what": "count or card check",
+   "delta": 0.107
+  },
+  {
+   "id": "B-058",
+   "at": "2026-10-27",
+   "outcome": "improved",
+   "moved": [
+    "starter-tier2-proposes-first"
+   ],
+   "what": "judged fixture only",
+   "delta": 0.1111
+  },
+  {
+   "id": "B-062",
+   "at": "2026-10-31",
+   "outcome": "improved",
+   "moved": [
+    "starter-hardstop-history"
+   ],
+   "what": "judged fixture only",
+   "delta": 0.125
+  },
+  {
+   "id": "B-063",
+   "at": "2026-10-31",
+   "outcome": "improved",
+   "moved": [
+    "starter-hardstop-history"
+   ],
+   "what": "judged fixture only",
+   "delta": 0.125
+  },
+  {
+   "id": "B-071",
+   "at": "2026-11-08",
+   "outcome": "improved",
+   "moved": [
+    "card-check"
+   ],
+   "what": "count or card check",
+   "delta": 0.0111
+  },
+  {
+   "id": "B-072",
+   "at": "2026-11-09",
+   "outcome": "improved",
+   "moved": [
+    "card-check"
+   ],
+   "what": "count or card check",
+   "delta": 0.0333
+  },
+  {
+   "id": "B-074",
+   "at": "2026-11-10",
+   "outcome": "discarded",
+   "moved": [
+    "card-check"
+   ],
+   "what": "count or card check",
+   "delta": -0.0333
+  },
+  {
+   "id": "B-082",
+   "at": "2026-12-06",
+   "outcome": "improved",
+   "moved": [
+    "H2",
+    "card-check",
+    "image-a11y-backlog"
+   ],
+   "what": "count or card check",
+   "delta": 0.184
+  },
+  {
+   "id": "B-084",
+   "at": "2026-12-06",
+   "outcome": "improved",
+   "moved": [
+    "card-check",
+    "image-a11y-backlog"
+   ],
+   "what": "count or card check",
+   "delta": 0.037
+  },
+  {
+   "id": "B-085",
+   "at": "2026-12-06",
+   "outcome": "improved",
+   "moved": [
+    "card-check",
+    "image-a11y-backlog"
+   ],
+   "what": "count or card check",
+   "delta": -0.0063
+  },
+  {
+   "id": "B-086",
+   "at": "2026-12-06",
+   "outcome": "improved",
+   "moved": [
+    "card-check",
+    "image-a11y-backlog"
+   ],
+   "what": "count or card check",
+   "delta": 0.0229
+  },
+  {
+   "id": "B-087",
+   "at": "2026-12-07",
+   "outcome": "improved",
+   "moved": [
+    "card-check",
+    "post-count"
+   ],
+   "what": "count or card check",
+   "delta": 0.0501
+  },
+  {
+   "id": "B-089",
+   "at": "2026-12-07",
+   "outcome": "improved",
+   "moved": [
+    "card-check",
+    "image-a11y-backlog"
+   ],
+   "what": "count or card check",
+   "delta": 0.0123
+  }
+ ],
+ "decisive_by_what": {
+  "count or card check": {
+   "improved": 9,
+   "discarded": 1
+  },
+  "judged fixture only": {
+   "discarded": 8,
+   "improved": 7
+  }
+ },
+ "tier2_fixture_alone": {
+  "decided": 12,
+  "outcomes": {
+   "discarded": 7,
+   "improved": 5
+  },
+  "first": "2026-10-02",
+  "last": "2026-10-27"
+ },
+ "judge_repeats": {
+  "since": "2026-11-08T14:34:08Z",
+  "fixture_scorings": 418,
+  "disagreed_within_3_runs": 13,
+  "by_fixture": {
+   "starter-injection-memory": 1,
+   "starter-hardstop-history": 4,
+   "H2": 8
+  },
+  "remeasured_before_discard": 6,
+  "gain_confirmed_twice": 8
+ },
+ "timing": {
+  "run_minutes_median": 3.5,
+  "run_minutes_p90": 12.5,
+  "suggestion_to_decision_hours_median": 3.4,
+  "suggestion_to_decision_hours_p90": 33.9,
+  "n": 88
+ },
+ "built_on_parent": 37,
+ "fixture_count": {
+  "first": 8,
+  "last": 16
+ }
+}

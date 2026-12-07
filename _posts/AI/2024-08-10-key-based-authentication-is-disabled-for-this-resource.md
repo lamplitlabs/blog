@@ -21,7 +21,7 @@ Make sure when accessing the AI service API do not use api keys instead try to u
 
 - Go to Azure AI service (In this case, I am using Azure Open AI Service), and go to Resource Management and select Identity
 
-  ![Compliance](/assets/img/posts/ai/key-based-authentication-is-disabled-for-this-resource.webp){: width="121" height="300" }
+  ![Azure OpenAI resource menu with a red arrow pointing to Identity under Resource Management](/assets/img/posts/ai/key-based-authentication-is-disabled-for-this-resource.webp){: width="121" height="300" }
 - Make sure you are in **System Assigned** Tab
 - If the status is **Off**, please change it to **On** and save the generated ID for future use.
 

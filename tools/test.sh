@@ -723,7 +723,6 @@ check_header_aspect_ratio() {
     _posts/AI/2026-10-12-token-counter-checking-prompt-size-and-context-window-fit.md
     _posts/AI/2026-10-19-enterprise-ai-use-case-intake-risk-tiers-governance.md
     _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md
-    _posts/AI/2026-10-23-enterprise-ai-retry-storm-burned-4m-tokens.md
     _posts/Automation/2024-02-09-auto-post-RSS-feed-to-twitter-and-mastodon-using-logicapps.md
     _posts/Automation/2024-02-11-auto-post-RSS-feed-to-social-media-using-github.md
     _posts/Automation/2024-02-11-how-to-post-on-linkedin-using-rest-api-part1.md

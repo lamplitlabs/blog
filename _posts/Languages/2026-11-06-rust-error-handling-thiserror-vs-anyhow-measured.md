@@ -97,7 +97,7 @@ The harness renders every error the way a log line would show it: anyhow with `{
 
 Before the numbers, here is what each version gives you for one bad line:
 
-![Terminal output of errbench show for the input line ts=17 with tokens=12x. thiserror Display prints only "line 17"; walking source() gives "line 17: field tokens is not a number: 12x: invalid digit found in string"; its Debug output is the nested struct AtLine { line: 17, source: BadNumber { field: tokens, value: 12x, ... } }. anyhow {:#} prints the same one-line chain, and {:?} prints "line 17" with a numbered "Caused by" list. The hybrid prints the same chain and downcast_ref::<ParseError>() returns BadNumber { field: tokens }, while the pure anyhow error's downcast_ref returns None.](/assets/img/posts/languages/rust-error-handling-show.webp)
+![Terminal output of errbench show for the input line ts=17 with tokens=12x. thiserror Display prints only "line 17"; walking source() gives "line 17: field tokens is not a number: 12x: invalid digit found in string"; its Debug output is the nested struct AtLine { line: 17, source: BadNumber { field: tokens, value: 12x, ... } }. anyhow {:#} prints the same one-line chain, and {:?} prints "line 17" with a numbered "Caused by" list. The hybrid prints the same chain and downcast_ref::&lt;ParseError&gt;() returns BadNumber { field: tokens }, while the pure anyhow error's downcast_ref returns None.](/assets/img/posts/languages/rust-error-handling-show.webp)
 
 Three things are worth noticing:
 

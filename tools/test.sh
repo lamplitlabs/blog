@@ -1416,6 +1416,67 @@ check_raw_markdown_links() {
   echo "raw-markdown-link-coverage: $count lines across $pages built post pages show '](/posts/' outside <pre>/<code> (rule: any >0 fails)"
 }
 
+# Fail when a post's title, description or body prose holds a bare generic
+# type such as Span<T>, Memory<T> or downcast_ref::<ParseError>() outside code.
+# Kramdown passes `<T>` through as an HTML tag, so the browser swallows it: the
+# post page, its <title>, the home and category cards and the related-post
+# cards all read "Span and Memory", and an image whose markdown alt holds one
+# is not rendered at all (the page shows the raw `![...](...)` text). Found on
+# 2026-12-09 in the Span<T> and thiserror/anyhow posts. Fix: write the
+# brackets as &lt; and &gt; (Span&lt;T&gt;), or put the type in a code span.
+# Scans front-matter title:/description: lines and the body outside fenced and
+# indented code, inline code spans, Liquid tags and HTML comments; any
+# `<name` whose name is not an HTML or SVG element counts.
+check_raw_generic_tags() {
+  local hits count
+  hits="$(for f in $_posts; do
+    awk "$_AWK_STRIP_CODE"'
+      BEGIN {
+        n = split("a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption center cite code col colgroup data datalist dd del desc details dfn dialog div dl dt em embed fieldset figcaption figure font footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p param picture pre progress q rp rt ruby s samp script search section select slot small source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var video wbr svg path g circle rect line polyline polygon ellipse text tspan defs use symbol stop image marker pattern mask clippath lineargradient radialgradient filter foreignobject", k, " ")
+        for (i = 1; i <= n; i++) known[k[i]] = 1
+      }
+      function scan(s, where,   t, name) {
+        while (match(s, /<\/?[A-Za-z][A-Za-z0-9]*[ \t>,\/[]/)) {
+          t = substr(s, RSTART, RLENGTH - 1); s = substr(s, RSTART + RLENGTH - 1)
+          name = tolower(t); sub(/^<\/?/, "", name)
+          if (!(name in known)) print FILENAME ":" FNR ": " where " holds " t "> (written as an HTML tag; the browser hides it)"
+        }
+      }
+      FNR == 1 { fm = 0; fence = 0; comment = 0; blank = 1 }
+      /^---[[:space:]]*$/ && fm < 2 { fm++; next }
+      fm == 1 { if ($0 ~ /^(title|description):/) scan($0, "front matter"); next }
+      fm != 2 { next }
+      /^[[:space:]]*(`{3,}|~{3,})/ { fence = !fence; next }
+      fence { next }
+      /\{%-?[[:space:]]*highlight/ { fence = 1; next }
+      /\{%-?[[:space:]]*endhighlight/ { fence = 0; next }
+      /^(    |\t)/ && blank { next }
+      { blank = ($0 ~ /^[[:space:]]*$/) }
+      {
+        s = $0
+        if (comment) { if (index(s, "-->")) { s = substr(s, index(s, "-->") + 3); comment = 0 } else next }
+        while (index(s, "<!--")) {
+          i = index(s, "<!--"); rest = substr(s, i + 4)
+          if (index(rest, "-->")) s = substr(s, 1, i - 1) " " substr(rest, index(rest, "-->") + 3)
+          else { s = substr(s, 1, i - 1); comment = 1 }
+        }
+        s = strip_code_spans(s)
+        gsub(/\{%[^%]*%\}|\{\{[^}]*\}\}/, " ", s)
+        scan(s, "body")
+      }
+    ' "$f"
+  done)"
+  count=0
+  [[ -n $hits ]] && count="$(printf '%s\n' "$hits" | grep -c .)"
+  echo "raw-generic-tags: $count bare <Name> generic(s) outside code in post titles, descriptions and bodies (rule: write Span&lt;T&gt; or use a code span; a bare <T> is eaten by the browser)"
+  if ((count > 0)); then
+    echo "error: $count bare generic type(s) such as Span<T> are written as HTML tags, so readers see \"Span\" and an image alt holding one is not rendered:" >&2
+    printf '%s\n' "$hits" | sed 's/^/       /' >&2
+    echo "       Write the brackets as &lt; and &gt; (Span&lt;T&gt;) or put the type in backticks." >&2
+    exit 1
+  fi
+}
+
 # The product these posts used to call "Pulse" (coming soon) shipped as Hive,
 # https://hivefleet.dev, and on 2026-11-27 every mention was renamed: 162 in 45
 # files (157 of them in 41 posts), the two posts about it included (their old
@@ -1566,6 +1627,7 @@ main() {
   check_forward_links
   check_today_not_future
   check_old_product_name
+  check_raw_generic_tags
 
   # clean up
   if [[ -d $SITE_DIR ]]; then

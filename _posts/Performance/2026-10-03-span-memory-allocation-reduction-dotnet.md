@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Cutting .NET Allocations with Span<T> and Memory<T>: Before/After BenchmarkDotNet Numbers"
+title: "Cutting .NET Allocations with Span&lt;T&gt; and Memory&lt;T&gt;: Before/After BenchmarkDotNet Numbers"
 date: 2026-10-03 00:00:00 +0200
 categories: performance dotnet
 tags: dotnet csharp performance benchmarkdotnet span memory gc
 author: manishtiwari25
-description: "Reduce GC pressure in .NET hot paths with Span<T>, stackalloc and Memory<T>. Three realistic before/after examples with BenchmarkDotNet allocation tables."
+description: "Reduce GC pressure in .NET hot paths with Span&lt;T&gt;, stackalloc and Memory&lt;T&gt;. Three before/after examples with BenchmarkDotNet allocation tables."
 image:
   path: /assets/img/headers/performance/span-memory-allocation-reduction.webp
   alt: "Bar chart comparing allocated bytes per call: string.Split with Substring at 2728 bytes versus Span<char> parsing at 0 bytes"
@@ -15,9 +15,9 @@ Most .NET performance work I do in enterprise codebases is not about clever algo
 
 This post walks through three patterns I see constantly (parsing a delimited line, building a cache key, and copying chunks out of a buffer), shows the allocating version and the span version side by side, and measures both with [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet). All numbers are from .NET 8 on an Apple M2; your absolute times will differ, but the *allocation* columns are what matter and those are deterministic.
 
-![Bar chart comparing allocated bytes per call for string.Split with Substring versus Span<char> parsing](/assets/img/headers/performance/span-memory-allocation-reduction.webp){: width="1200" height="630" }
+![Bar chart comparing allocated bytes per call for string.Split with Substring versus Span&lt;char&gt; parsing](/assets/img/headers/performance/span-memory-allocation-reduction.webp){: width="1200" height="630" }
 
-## Span<T> versus Memory<T> in one paragraph
+## Span&lt;T&gt; versus Memory&lt;T&gt; in one paragraph
 
 - `Span<T>` is a `ref struct`: a pointer plus a length that can only live on the stack. It can wrap an array, a slice of an array, `stackalloc` memory, or unmanaged memory, and slicing it never allocates. Because it is stack-only you cannot store it in a field, capture it in a lambda, or use it across an `await`.
 - `Memory<T>` is the heap-friendly sibling. It is a normal struct that can be stored in fields and passed to `async` methods. When you need to actually read or write, you call `.Span` to get a `Span<T>` for the duration of the synchronous work.

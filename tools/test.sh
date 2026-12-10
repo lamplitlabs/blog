@@ -631,6 +631,55 @@ check_body_image_alt_length() {
   fi
 }
 
+# Report inline body images that carry no width and height. Without them the
+# browser reserves no space for a lazy-loaded image, so the page grows as each
+# picture arrives: a reader who follows a table-of-contents link (or a shared
+# #anchor) lands on the heading, then watches it slide off screen. Measured on
+# 2026-12-10 at 1440x900 with images 700 ms slow: #takeaways in the Rust
+# profiling guide (6 unsized images) ended 1495 px down the viewport; with
+# width/height on the same images it stayed at 32 px. Kramdown takes the size
+# as an IAL right after the image: ![alt](path){: width="1200" height="630" }
+# (Chirpy also accepts w= and h=). Posts dated after BODY_IMAGE_SIZE_GATE_CUTOFF
+# fail on any unsized body image; older posts are counted, not failed.
+report_body_image_dimensions() {
+  local BODY_IMAGE_SIZE_GATE_CUTOFF="2026-12-10"
+  local scan
+  scan="$(for f in $_posts; do
+    awk -v file="$f" -v cutoff="$BODY_IMAGE_SIZE_GATE_CUTOFF" "$_AWK_STRIP_CODE"'
+      FNR == 1 { fm = 0; fence = 0 }
+      /^---[[:space:]]*$/ && fm < 2 { fm++; next }
+      fm != 2 { next }
+      /^[[:space:]]*(`{3,}|~{3,})/ { fence = !fence; next }
+      fence { next }
+      {
+        s = strip_code_spans($0)
+        while (match(s, /!\[[^]]*\]\([^)]*\)/)) {
+          s = substr(s, RSTART + RLENGTH)
+          ial = ""
+          if (match(s, /^\{:[^}]*\}/)) ial = substr(s, 1, RLENGTH)
+          if (ial ~ /[[:space:]](width|w)=/ && ial ~ /[[:space:]](height|h)=/) continue
+          base = file; sub(/.*\//, "", base)
+          gate = (substr(base, 1, 10) > cutoff) ? "GATED" : "counted"
+          print gate "\t" file ":" FNR
+        }
+      }
+    ' "$f"
+  done)"
+  local images=0 posts=0 gated=""
+  if [[ -n $scan ]]; then
+    images="$(printf '%s\n' "$scan" | grep -c .)"
+    posts="$(printf '%s\n' "$scan" | cut -f2 | sed 's/:[0-9]*$//' | sort -u | grep -c .)"
+    gated="$(printf '%s\n' "$scan" | awk -F '\t' '$1 == "GATED" { print $2 }')"
+  fi
+  echo "body-image-dimensions: $posts/$_posts_total posts have inline body images without width and height, $images image(s) in all (rule: posts dated after $BODY_IMAGE_SIZE_GATE_CUTOFF fail on any; older posts are counted)"
+  if [[ -n $gated ]]; then
+    echo "error: $(printf '%s\n' "$gated" | grep -c .) inline body image(s) in post(s) dated after $BODY_IMAGE_SIZE_GATE_CUTOFF have no width and height, so the page jumps as they load and #anchor links land in the wrong place:" >&2
+    printf '       %s\n' $gated >&2
+    echo "       Add the image's pixel size right after it: ![alt](path){: width=\"1200\" height=\"630\" }" >&2
+    exit 1
+  fi
+}
+
 # Fail when a post references an image that does not exist in the repo. Covers
 # every Markdown image `![...](path)` in the body and every front-matter `image:`
 # path (inline `image: /x.webp` or a nested `path:` key under `image:`). Paths
@@ -1623,6 +1672,7 @@ main() {
   report_alt_coverage
   report_body_image_coverage
   check_body_image_alt_length
+  report_body_image_dimensions
   check_related_link_resolution
   check_forward_links
   check_today_not_future

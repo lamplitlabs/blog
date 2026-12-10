@@ -20,7 +20,7 @@ Rework rate = agent PRs where a reviewer requested a change that the instruction
 
 We measured 212 agent PRs in the six weeks before the rewrite and 240 after, same repository, same four reviewers. Nothing else about the pipeline described in [the end-to-end Copilot agents post](/posts/ai-sdlc-with-copilot-agents/) changed in that window.
 
-![Bar chart comparing agent PR rework rate per instruction rule before and after the rewrite: build and test command 38% to 9%, test placement 44% to 12%, naming and style 52% to 31%, scope limits 47% to 14%, forbidden paths 29% to 6%](/assets/img/posts/ai/ai-sdlc-agents-md-rework-rate-by-rule.webp)
+![Bar chart comparing agent PR rework rate per instruction rule before and after the rewrite: build and test command 38% to 9%, test placement 44% to 12%, naming and style 52% to 31%, scope limits 47% to 14%, forbidden paths 29% to 6%](/assets/img/posts/ai/ai-sdlc-agents-md-rework-rate-by-rule.webp){: width="1400" height="900" }
 _Rework rate per rule category. Four of the five categories dropped by two thirds or more; naming and style barely moved._
 
 ## The five rule types

@@ -1,0 +1,462 @@
+{
+ "window": [
+  "2026-11-09",
+  "2026-12-10"
+ ],
+ "runs": 891,
+ "days": 31,
+ "tokens": 415422374,
+ "prompt_tokens": 408336920,
+ "completion_tokens": 7085454,
+ "model_calls": 7613,
+ "runs_without_tokens": 5,
+ "hours": 49.9,
+ "prompt_share": 0.9829,
+ "models": {
+  "claude-sonnet-5.5": 771,
+  "claude-opus-5.5": 115
+ },
+ "by_kind": {
+  "improve": {
+   "runs": 61,
+   "tokens": 284975432,
+   "share": 0.686,
+   "hours": 29.21,
+   "median_tokens_per_run": 2273681,
+   "model_calls": 4069,
+   "prompt_tokens_per_call": 68562,
+   "commits": 75
+  },
+  "experiment": {
+   "runs": 27,
+   "tokens": 28866824,
+   "share": 0.0695,
+   "hours": 7.85,
+   "median_tokens_per_run": 588801,
+   "model_calls": 545,
+   "prompt_tokens_per_call": 52375,
+   "commits": 22
+  },
+  "task": {
+   "runs": 24,
+   "tokens": 12204028,
+   "share": 0.0294,
+   "hours": 5.26,
+   "median_tokens_per_run": 461211,
+   "model_calls": 329,
+   "prompt_tokens_per_call": 36542,
+   "commits": 82
+  },
+  "lead": {
+   "runs": 104,
+   "tokens": 23620186,
+   "share": 0.0569,
+   "hours": 3.19,
+   "median_tokens_per_run": 86579,
+   "model_calls": 546,
+   "prompt_tokens_per_call": 42647,
+   "commits": 10
+  },
+  "review": {
+   "runs": 585,
+   "tokens": 58490060,
+   "share": 0.1408,
+   "hours": 3.44,
+   "median_tokens_per_run": 94629,
+   "model_calls": 1870,
+   "prompt_tokens_per_call": 31173,
+   "commits": 0
+  },
+  "reflect": {
+   "runs": 62,
+   "tokens": 5500825,
+   "share": 0.0132,
+   "hours": 0.81,
+   "median_tokens_per_run": 69143,
+   "model_calls": 186,
+   "prompt_tokens_per_call": 29344,
+   "commits": 5
+  },
+  "ballot": {
+   "runs": 28,
+   "tokens": 1765019,
+   "share": 0.0042,
+   "hours": 0.17,
+   "median_tokens_per_run": 61347,
+   "model_calls": 68,
+   "prompt_tokens_per_call": 25761,
+   "commits": 0
+  }
+ },
+ "merged_prs": 71,
+ "tokens_in_merged_jobs": 300307732,
+ "share_in_merged_jobs": 0.7229,
+ "post_carried_by_stacked_prs": [
+  94,
+  95,
+  97,
+  99
+ ],
+ "per_merged_pr": {
+  "post": {
+   "n": 30,
+   "median": 8250277,
+   "p10": 2346239,
+   "p90": 12782615,
+   "max": 43003551
+  },
+  "other": {
+   "n": 41,
+   "median": 504801,
+   "p10": 177112,
+   "p90": 1624042,
+   "max": 7985350
+  },
+  "post_tokens_sorted": [
+   336065,
+   480505,
+   2273681,
+   2346239,
+   2741403,
+   3024549,
+   3563141,
+   5291628,
+   5509220,
+   7180296,
+   7181254,
+   7258663,
+   7269023,
+   7810709,
+   8029387,
+   8471168,
+   8894444,
+   9027046,
+   9450700,
+   9825058,
+   9901250,
+   9954340,
+   10270684,
+   10910221,
+   11555359,
+   11712760,
+   12185169,
+   12782615,
+   14643318,
+   43003551
+  ],
+  "other_tokens_sorted": [
+   119039,
+   129832,
+   143863,
+   150461,
+   177112,
+   181741,
+   204330,
+   207408,
+   237785,
+   261550,
+   325237,
+   348486,
+   359848,
+   367120,
+   397632,
+   420888,
+   427117,
+   428040,
+   461211,
+   477934,
+   504801,
+   518948,
+   534902,
+   626551,
+   631548,
+   682706,
+   711636,
+   755751,
+   757106,
+   780724,
+   858830,
+   863135,
+   915419,
+   935021,
+   1127983,
+   1486496,
+   1624042,
+   2411184,
+   2638645,
+   4246874,
+   7985350
+  ]
+ },
+ "build_tokens_not_merged": {
+  "done/nothing-to-do": 2614835,
+  "done/done": 18171676,
+  "failed/done": 7342279,
+  "failed/blocked": 4194000
+ },
+ "build_tokens_not_merged_total": 32322790,
+ "review": {
+  "runs": 585,
+  "tokens": 58490060,
+  "prs_reviewed": 64,
+  "runs_per_pr": {
+   "2": 11,
+   "1": 50,
+   "4": 2,
+   "505": 1
+  },
+  "loop_pr": 96,
+  "loop_runs": 505,
+  "loop_tokens": 47757753,
+  "loop_share_of_review": 0.8165,
+  "loop_share_of_all": 0.115,
+  "loop_first": "2026-12-02T04:28:36Z",
+  "loop_last": "2026-12-02T15:24:51Z",
+  "loop_hours": 2.49,
+  "normal_runs": 80,
+  "normal_median_tokens": 132173,
+  "normal_tokens": 10732307
+ },
+ "improve_by_run_length": [
+  {
+   "calls": [
+    1,
+    20
+   ],
+   "runs": 22,
+   "median_tokens_per_call": 32626,
+   "median_tokens_per_run": 342275
+  },
+  {
+   "calls": [
+    20,
+    50
+   ],
+   "runs": 11,
+   "median_tokens_per_call": 47368,
+   "median_tokens_per_run": 1624042
+  },
+  {
+   "calls": [
+    50,
+    100
+   ],
+   "runs": 12,
+   "median_tokens_per_call": 76714,
+   "median_tokens_per_run": 6464977
+  },
+  {
+   "calls": [
+    100,
+    200
+   ],
+   "runs": 13,
+   "median_tokens_per_call": 88208,
+   "median_tokens_per_run": 9825058
+  },
+  {
+   "calls": [
+    200,
+    10000
+   ],
+   "runs": 3,
+   "median_tokens_per_call": 56709,
+   "median_tokens_per_run": 12782615
+  }
+ ],
+ "improve_calls": {
+  "median": 42,
+  "max": 547,
+  "over_60": 27
+ },
+ "daily": {
+  "2026-11-09": {
+   "reflect": 180490,
+   "lead": 269879,
+   "improve": 1637447,
+   "review": 496461,
+   "task": 604457,
+   "ballot": 131178,
+   "experiment": 2125232
+  },
+  "2026-11-10": {
+   "review": 124039,
+   "reflect": 141453,
+   "experiment": 123216,
+   "lead": 346571,
+   "improve": 8340607,
+   "ballot": 175566
+  },
+  "2026-11-11": {
+   "reflect": 45726,
+   "lead": 266993,
+   "improve": 15334278,
+   "task": 261550,
+   "review": 735283
+  },
+  "2026-11-12": {
+   "reflect": 45584,
+   "lead": 81552
+  },
+  "2026-11-14": {
+   "task": 237785
+  },
+  "2026-11-16": {
+   "task": 119039
+  },
+  "2026-11-19": {
+   "task": 143863,
+   "lead": 275040,
+   "improve": 17529347,
+   "reflect": 45262,
+   "experiment": 417557
+  },
+  "2026-11-20": {
+   "reflect": 68290,
+   "lead": 0
+  },
+  "2026-11-21": {
+   "lead": 0
+  },
+  "2026-11-22": {
+   "lead": 316423,
+   "task": 461211,
+   "experiment": 2067856,
+   "reflect": 378186,
+   "improve": 24337974,
+   "ballot": 134382
+  },
+  "2026-11-23": {
+   "reflect": 69488,
+   "review": 998303,
+   "lead": 236398,
+   "improve": 21342495,
+   "ballot": 43874
+  },
+  "2026-11-24": {
+   "reflect": 69052,
+   "lead": 400161,
+   "improve": 13700789
+  },
+  "2026-11-25": {
+   "reflect": 46464,
+   "ballot": 180341,
+   "lead": 377805,
+   "improve": 21676353
+  },
+  "2026-11-26": {
+   "reflect": 97030,
+   "review": 914164,
+   "lead": 137860,
+   "improve": 8204044,
+   "ballot": 135605,
+   "task": 863135
+  },
+  "2026-11-27": {
+   "reflect": 252410,
+   "lead": 1115576,
+   "task": 3127379,
+   "review": 114987,
+   "experiment": 2120368,
+   "improve": 1484824
+  },
+  "2026-11-28": {
+   "lead": 845575,
+   "reflect": 393518,
+   "ballot": 116944,
+   "improve": 5749659,
+   "review": 450554,
+   "task": 1410284
+  },
+  "2026-11-29": {
+   "reflect": 208663,
+   "lead": 584888,
+   "task": 506709
+  },
+  "2026-11-30": {
+   "reflect": 274477,
+   "lead": 424223,
+   "review": 317973,
+   "improve": 12185169,
+   "task": 326890
+  },
+  "2026-12-01": {
+   "reflect": 105031,
+   "lead": 321625,
+   "improve": 7180296,
+   "review": 237318
+  },
+  "2026-12-02": {
+   "reflect": 215919,
+   "lead": 481377,
+   "improve": 18564502,
+   "review": 50748101,
+   "ballot": 86879,
+   "task": 3727678
+  },
+  "2026-12-03": {
+   "reflect": 195960,
+   "lead": 657137
+  },
+  "2026-12-04": {
+   "reflect": 194700,
+   "lead": 380314,
+   "improve": 21996781,
+   "review": 446897
+  },
+  "2026-12-05": {
+   "reflect": 163793,
+   "lead": 282764,
+   "improve": 52454251,
+   "review": 359696,
+   "ballot": 183575
+  },
+  "2026-12-06": {
+   "reflect": 807882,
+   "lead": 3678943,
+   "improve": 8471168,
+   "review": 741732,
+   "ballot": 383938,
+   "experiment": 18212434
+  },
+  "2026-12-07": {
+   "review": 1136211,
+   "experiment": 2870815,
+   "reflect": 807163,
+   "lead": 4897279,
+   "improve": 18706546
+  },
+  "2026-12-08": {
+   "reflect": 524081,
+   "lead": 2496320,
+   "improve": 6078902,
+   "review": 518729,
+   "experiment": 929346,
+   "task": 414048,
+   "ballot": 192737
+  },
+  "2026-12-09": {
+   "reflect": 170203,
+   "lead": 4745483,
+   "review": 149612
+  }
+ },
+ "daily_review_runs": {
+  "2026-11-09": 5,
+  "2026-11-10": 1,
+  "2026-11-11": 6,
+  "2026-11-23": 8,
+  "2026-11-26": 8,
+  "2026-11-27": 1,
+  "2026-11-28": 4,
+  "2026-11-30": 2,
+  "2026-12-01": 2,
+  "2026-12-02": 526,
+  "2026-12-04": 3,
+  "2026-12-05": 2,
+  "2026-12-06": 5,
+  "2026-12-07": 7,
+  "2026-12-08": 4,
+  "2026-12-09": 1
+ }
+}

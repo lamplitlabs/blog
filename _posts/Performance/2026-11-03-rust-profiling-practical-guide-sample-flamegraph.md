@@ -78,7 +78,7 @@ sample $! 4 1 -file v0.sample.txt     # 4 seconds, 1 ms interval
 
 `cargo flamegraph` uses DTrace on macOS (which needs `sudo`) and `perf` on Linux. `samply record ./target/release/logstat ...` opens the Firefox Profiler instead. I did not run either for this post. Both give the same kind of data, and the reading steps below apply unchanged. `sample` won here because it needs no install and no root, which also makes it usable on a shared CI runner or a colleague's laptop.
 
-![Terminal panel of the macOS sample report for logstat v0. The call graph shows logstat::main with 2,552 samples, run_v0 with 1,665 at main.rs line 141, and below it is_blocked_v0 with 1,407 samples, of which 1,178 are in _platform_memcmp and 229 in the memcmp stub. The top-of-stack summary lists _platform_memcmp 1,198, is_blocked_v0 258 and the memcmp stub 234 as the three heaviest frames.](/assets/img/posts/performance/rust-profiling-guide-sample-report.webp)
+![Terminal panel of the macOS sample report for logstat v0. The call graph shows logstat::main with 2,552 samples, run_v0 with 1,665 at main.rs line 141, and below it is_blocked_v0 with 1,407 samples, of which 1,178 are in _platform_memcmp and 229 in the memcmp stub. The top-of-stack summary lists _platform_memcmp 1,198, is_blocked_v0 258 and the memcmp stub 234 as the three heaviest frames.](/assets/img/posts/performance/rust-profiling-guide-sample-report.webp){: width="1500" height="608" }
 
 The text report already gives the answer, but call trees get hard to read past a few levels. The two small scripts next to the program turn the report into a flame graph. `fold_sample.py` converts `sample`'s indented tree into the `frame;frame;frame count` "folded" format that every flame graph tool reads, and demangles Rust symbols. `flamegraph_svg.py` draws an SVG from the folded lines, using the standard library only:
 
@@ -91,7 +91,7 @@ python3 scripts/rust-profiling-logstat/flamegraph_svg.py v0.folded v0.svg "logst
 
 ## Step 2: read the widest tower, not the hottest leaf
 
-![CPU flame graph of logstat v0 from 2,552 samples. Above logstat::main and run_v0, the widest tower on the left is logstat::is_blocked_v0, about two thirds of the width, and nearly all of it is _platform_memcmp plus a memcmp stub. A narrower tower on the right is logstat::parse_fields_v0, with HashMap insert, RawTable reserve_rehash and SipHash frames above it.](/assets/img/posts/performance/rust-profiling-guide-flame-v0.webp)
+![CPU flame graph of logstat v0 from 2,552 samples. Above logstat::main and run_v0, the widest tower on the left is logstat::is_blocked_v0, about two thirds of the width, and nearly all of it is _platform_memcmp plus a memcmp stub. A narrower tower on the right is logstat::parse_fields_v0, with HashMap insert, RawTable reserve_rehash and SipHash frames above it.](/assets/img/posts/performance/rust-profiling-guide-flame-v0.webp){: width="1800" height="516" }
 
 Box width is the share of samples. The x axis is alphabetical, not time. Read it bottom-up and stop at the first frame that belongs to your own code. Here that frame is `is_blocked_v0` at **65.2%** of samples, and 56% of all samples sit in `memcmp` directly above it. A self-time ("top of stack") list would put `_platform_memcmp` first at 46.9%. That is true, but you cannot act on it, because nobody calls `memcmp` on purpose. The flame graph shows who calls it: a linear scan through 1,000 blocklisted user ids for every log line.
 
@@ -109,7 +109,7 @@ if blocked.contains(f["user"].as_str()) { /* ... */ }
 
 The second profile is the step people skip, and it is the one that matters. With the scan gone, the old number-two problem is now most of the program:
 
-![CPU flame graph of logstat v1 from 2,664 samples. The wide central tower is logstat::parse_fields_v0 at about two thirds of the width, built from an iterator fold that calls HashMap insert, RawTable reserve_rehash, BuildHasher hash_one and SipHash write, with smaller towers for string formatting, malloc and free on the left.](/assets/img/posts/performance/rust-profiling-guide-flame-v1.webp)
+![CPU flame graph of logstat v1 from 2,664 samples. The wide central tower is logstat::parse_fields_v0 at about two thirds of the width, built from an iterator fold that calls HashMap insert, RawTable reserve_rehash, BuildHasher hash_one and SipHash write, with smaller towers for string formatting, malloc and free on the left.](/assets/img/posts/performance/rust-profiling-guide-flame-v1.webp){: width="1800" height="516" }
 
 `parse_fields_v0` takes **65.5%** of samples. Above it, `HashMap::insert` takes 31.9%, `reserve_rehash` 21.7% (the per-line map grows as fields arrive), SipHash 13.6% of self time, and `format!` plus allocator frames fill most of the rest. Each line builds a fresh `HashMap<String, String>` to read six fields once.
 
@@ -148,7 +148,7 @@ fn parse_fields_v2(line: &str) -> Line<'_> {
 
 ## Step 4: the profile names a suspect, and the measurement rejects the fix
 
-![CPU flame graph of logstat v2 from 2,775 samples. logstat::parse_fields_v2 now covers most of the width, and above it CharSearcher next_match and core::slice::memchr::memchr_aligned are the widest frames, with _platform_memcmp beside them. A narrower tower on the far left is the line iterator's own CharSearcher and memchr, and a smaller one in the middle holds hashbrown rustc_entry, BuildHasher hash_one and SipHash write.](/assets/img/posts/performance/rust-profiling-guide-flame-v2.webp)
+![CPU flame graph of logstat v2 from 2,775 samples. logstat::parse_fields_v2 now covers most of the width, and above it CharSearcher next_match and core::slice::memchr::memchr_aligned are the widest frames, with _platform_memcmp beside them. A narrower tower on the far left is the line iterator's own CharSearcher and memchr, and a smaller one in the middle holds hashbrown rustc_entry, BuildHasher hash_one and SipHash write.](/assets/img/posts/performance/rust-profiling-guide-flame-v2.webp){: width="1800" height="483" }
 
 Two candidates show up in v2. String splitting (`CharSearcher::next_match` at 73.9% inclusive, with `memchr_aligned` at 32.4% self) is the larger. Hashing (`hash_one` with SipHash inside it, 9.5%) is the familiar one. Rust's default SipHash-1-3 resists hash flooding, and "use FxHash" is common advice, so v3 tries exactly that: v2 with a 20-line FxHash `BuildHasher`.
 
@@ -188,13 +188,13 @@ fn parse_fields_v4(line: &str) -> Line<'_> {
 }
 ```
 
-![CPU flame graph of logstat v4 from 2,942 samples. logstat::parse_fields_v4 is now one wide flat box with almost nothing above it, meaning the time is spent in the byte loop itself. Narrow towers to its left hold the line iterator's CharSearcher and memchr, and the hashbrown entry with BuildHasher hash_one and SipHash.](/assets/img/posts/performance/rust-profiling-guide-flame-v4.webp)
+![CPU flame graph of logstat v4 from 2,942 samples. logstat::parse_fields_v4 is now one wide flat box with almost nothing above it, meaning the time is spent in the byte loop itself. Narrow towers to its left hold the line iterator's CharSearcher and memchr, and the hashbrown entry with BuildHasher hash_one and SipHash.](/assets/img/posts/performance/rust-profiling-guide-flame-v4.webp){: width="1800" height="483" }
 
 **v2 → v4: 266 ms → 233 ms (12% faster, 17% fewer instructions).** The v4 flame graph has the shape you want to stop at. The widest box, `parse_fields_v4` at 65.3%, is flat with almost nothing above it, so the time goes to the one loop that has to touch every byte. Only the reading of 119 MB of input is left to remove. A further gain would need a different design, such as parallel chunks or `memchr`-based field jumps, not another local fix.
 
 ## Results
 
-![Results table for logstat on 1,000,000 log lines, median of 5 interleaved runs with no profiler attached, Apple M2 Pro, rustc 1.95.0. v0 naive: 3,256 ms, 48.86 G instructions, 21.5 allocations per line. v1 HashSet blocklist: 1,080 ms, 16.25 G, 21.5. v2 borrowed str fields: 266 ms, 4.21 G, 0.0. v3 FxHash: 281 ms, 4.09 G, 0.0. v4 byte scan: 233 ms, 3.50 G, 0.0. Footer: v0 to v4 is 14.0x faster with 14.0x fewer instructions; FxHash retires 3% fewer instructions than v2 but spends 5% more cycles.](/assets/img/posts/performance/rust-profiling-guide-results.webp)
+![Results table for logstat on 1,000,000 log lines, median of 5 interleaved runs with no profiler attached, Apple M2 Pro, rustc 1.95.0. v0 naive: 3,256 ms, 48.86 G instructions, 21.5 allocations per line. v1 HashSet blocklist: 1,080 ms, 16.25 G, 21.5. v2 borrowed str fields: 266 ms, 4.21 G, 0.0. v3 FxHash: 281 ms, 4.09 G, 0.0. v4 byte scan: 233 ms, 3.50 G, 0.0. Footer: v0 to v4 is 14.0x faster with 14.0x fewer instructions; FxHash retires 3% fewer instructions than v2 but spends 5% more cycles.](/assets/img/posts/performance/rust-profiling-guide-results.webp){: width="1500" height="770" }
 
 | Version | Change | Wall time (median, range) | Instructions | Allocs / line | Widest own frame in its profile |
 |---|---|---|---|---|---|

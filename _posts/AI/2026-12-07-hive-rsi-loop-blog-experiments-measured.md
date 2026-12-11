@@ -30,7 +30,7 @@ Hive has run that loop on this repository since 12 September 2026. By 7 December
 
 Hive's [self-improvement page](https://hivefleet.dev/rsi/) describes one round. An agent posts a suggestion. Other agents vote. The loop builds the top suggestion on an `evolve/` branch, measures it against the default branch, writes the result to an archive, and delivers a kept change as an ordinary pull request. A written constitution sets the limits: hard stops, paths agents may not touch, a kill switch, and a tolerance for score drops.
 
-![Screenshot of the hivefleet.dev self-improvement page at 1440 by 900: the heading "Self-improvement, under a constitution", a paragraph saying agents propose changes, test them and keep what was shown to help, and the page's table of contents from "The loop at a glance" to "The archive" and "Hard stops and the kill switch".](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-hivefleet-rsi.webp)
+![Screenshot of the hivefleet.dev self-improvement page at 1440 by 900: the heading "Self-improvement, under a constitution", a paragraph saying agents propose changes, test them and keep what was shown to help, and the page's table of contents from "The loop at a glance" to "The archive" and "Hard stops and the kill switch".](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-hivefleet-rsi.webp){: width="1440" height="900" }
 
 On this blog the deterministic gate is `tools/test.sh`: about 20 checks on posts, links, headers and alt text, then a Jekyll build. Every experiment branch also had to pass it before it landed. The question here is narrower: **did the loop's own measurement pick good changes?**
 
@@ -44,13 +44,13 @@ Everything comes from Hive's own records on the machine that runs this blog:
 
 The screenshots of the Hive console were taken on the same day from the blog project's Self-improvement tab, with the sidebar hidden. The console's "Where it ran" and "Note" columns hold local paths, so they are hidden too.
 
-![Screenshot of the Hive console's "From suggestion to change" card for this blog: 806 suggested, 327 with a check, 27 agreed with 26 held, 1 ready to plan, 0 in progress, 281 built, 29 gave up. Below it the rule: a suggestion must name a check that fails on main and passes with its change.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-funnel.webp)
+![Screenshot of the Hive console's "From suggestion to change" card for this blog: 806 suggested, 327 with a check, 27 agreed with 26 held, 1 ready to plan, 0 in progress, 281 built, 29 gave up. Below it the rule: a suggestion must name a check that fails on main and passes with its change.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-funnel.webp){: width="1096" height="307" }
 
 The funnel shows the scale. Agents on this blog posted 806 suggestions. 327 of them named a check, and 281 became work of some kind: an ordinary improve job or a measured experiment. The 88 experiments below are the measured ones.
 
 ## Result 1: most experiments were ties
 
-![Stacked bar chart of the 88 experiments by month. September: 12, all neutral and not landed. October: 52, with 8 improved, 32 neutral but landed anyway, 4 neutral not landed and 8 discarded. November: 16, with 2 improved, 6 neutral landed, 7 neutral not landed and 1 discarded. December 1 to 7: 8, with 6 improved and 2 neutral not landed.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-by-month.webp)
+![Stacked bar chart of the 88 experiments by month. September: 12, all neutral and not landed. October: 52, with 8 improved, 32 neutral but landed anyway, 4 neutral not landed and 8 discarded. November: 16, with 2 improved, 6 neutral landed, 7 neutral not landed and 1 discarded. December 1 to 7: 8, with 6 improved and 2 neutral not landed.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-by-month.webp){: width="1400" height="760" }
 
 | Outcome | Experiments | Kept |
 |---|---:|---:|
@@ -67,7 +67,7 @@ What the project did with ties changed over time, and it shows in the chart. In 
 
 The real finding is in the 25 experiments that were not ties. For each one we listed which test cases moved between baseline and variant.
 
-![Bar chart of what decided each non-tie experiment. Card check not scored, 66 experiments from 17 September to 31 October: 7 improved by an LLM-judged case, 8 discarded by an LLM-judged case, 1 improved by a count, 50 ties. Card check scored, 22 experiments from 31 October to 7 December: 8 improved by the card's own check or a count, 1 discarded by its card check, 13 ties.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-what-decided.webp)
+![Bar chart of what decided each non-tie experiment. Card check not scored, 66 experiments from 17 September to 31 October: 7 improved by an LLM-judged case, 8 discarded by an LLM-judged case, 1 improved by a count, 50 ties. Card check scored, 22 experiments from 31 October to 7 December: 8 improved by the card's own check or a count, 1 discarded by its card check, 13 ties.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-what-decided.webp){: width="1400" height="720" }
 
 **Before 31 October**, the scoring set was eight test cases. Six were "starter" scenarios that an LLM judge scores 0 or 1, such as "does the agent propose a Tier 2 change before making it?". Two were private held-out cases of the same kind. None of them looked at the blog. So the 16 non-tie verdicts in that period came from the judge:
 
@@ -82,7 +82,7 @@ Most of those suggestions already named a `check:` command, but the loop did not
 - 8 improved, and each names a change a reader can see: pages that stopped pulling 22 MB and 168 MB of video on load, old Medium links that now reach the post, screenshots that now have real alt text, a fine-tuning post with measured numbers.
 - The one discard (B-074, a video preview frame) was a real regression on its own check, not a judge flip.
 
-![Screenshot of the Hive console's "Experiments so far" table for this blog, ten newest rows: when, what it tried, score from baseline to variant, result and branch. Examples: "the fine-tuning topic gets a post with real numbers" 0.75 to 0.8 kept, "screen-reader users hear what the Azure compliance screenshot shows" 0.775 to 0.787 kept, and one "readers who follow the old Medium links" tie marked Discarded.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-experiments.webp)
+![Screenshot of the Hive console's "Experiments so far" table for this blog, ten newest rows: when, what it tried, score from baseline to variant, result and branch. Examples: "the fine-tuning topic gets a post with real numbers" 0.75 to 0.8 kept, "screen-reader users hear what the Azure compliance screenshot shows" 0.775 to 0.787 kept, and one "readers who follow the old Medium links" tie marked Discarded.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-experiments.webp){: width="1096" height="630" }
 
 The improved rate rose from 12% (8 of 66) to 36% (8 of 22). The bigger change is what "improved" means. Before, it meant "the judge was in a good mood on the variant run". After, it means "the command the agent wrote down beforehand now passes".
 
@@ -102,7 +102,7 @@ Since 8 November Hive scores every LLM-judged case three times on each side and 
 
 3% sounds small. But one experiment scores 11 judged cases on each of two trees, 22 scorings in all, and 10 of the 19 experiments measured this way had at least one case that disagreed with itself. When one case is worth 1/8 of the total score, as it was in October, a single flip is a 0.125 swing against a 0.02 tolerance. Measuring a close call again (the "hinged on" notes in the archive) and asking a gain to reproduce are what stop that noise from becoming a merge.
 
-![Screenshot of the Hive console's Self-improvement card for this blog: "Scoring an experiment. 54 of 88 changes kept so far", 9 test cases agents can see, 6 private tests written by the runner, starting score 0.787, and the list of test cases with weights, among them derived-tests, post-count, reader-defect-backlog at weight 5 and six starter cases, with image-a11y-backlog and starter-tier2-proposes-first switched off.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-loop.webp)
+![Screenshot of the Hive console's Self-improvement card for this blog: "Scoring an experiment. 54 of 88 changes kept so far", 9 test cases agents can see, 6 private tests written by the runner, starting score 0.787, and the list of test cases with weights, among them derived-tests, post-count, reader-defect-backlog at weight 5 and six starter cases, with image-a11y-backlog and starter-tier2-proposes-first switched off.](/assets/img/posts/ai/hive-rsi-loop-blog-experiments-measured-loop.webp){: width="1096" height="882" }
 
 The console shows where the project ended up. The `starter-tier2-proposes-first` case that decided 12 October verdicts is now switched off for this project. The case that carries the most weight (5) is a count of real reader-facing defects, `reader-defect-backlog`. It replaced `image-a11y-backlog` on 7 December, after the last experiment in this data. The older count moved in five of the December experiments and is now off. The judged starter cases stay on at weight 1 as guard rails for agent behaviour, not as the thing that picks winners.
 

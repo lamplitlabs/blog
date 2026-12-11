@@ -30,7 +30,7 @@ The window starts on 9 November because that is when the store began recording t
 
 ## Where the tokens went, by job kind
 
-![Horizontal bar chart of tokens by job kind, 9 November to 9 December 2026: improve 285.0M (68.6%) over 61 runs, review 58.5M (14.1%) over 585 runs, of which a dark red segment of 47.8M is one review loop, experiment 28.9M (6.9%), lead 23.6M (5.7%), task 12.2M (2.9%), reflect 5.5M (1.3%), ballot 1.8M (0.4%). A side table gives runs, median tokens per run and prompt tokens per model call for each kind.](/assets/img/posts/ai/ai-native-sdlc-agent-fleet-token-ledger-measured-by-kind.webp)
+![Horizontal bar chart of tokens by job kind, 9 November to 9 December 2026: improve 285.0M (68.6%) over 61 runs, review 58.5M (14.1%) over 585 runs, of which a dark red segment of 47.8M is one review loop, experiment 28.9M (6.9%), lead 23.6M (5.7%), task 12.2M (2.9%), reflect 5.5M (1.3%), ballot 1.8M (0.4%). A side table gives runs, median tokens per run and prompt tokens per model call for each kind.](/assets/img/posts/ai/ai-native-sdlc-agent-fleet-token-ledger-measured-by-kind.webp){: width="1400" height="820" }
 
 | Job kind | What it does | Runs | Tokens | Share | Median per run | Commits |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -48,7 +48,7 @@ Reviews are cheap one at a time: a median 95k tokens, about three model calls. T
 
 ## One loop, 505 reviews, 11 hours
 
-![Stacked bar chart of tokens per UTC day by job kind from 9 November to 9 December 2026. Most days are under 30M tokens. 2 December rises to 74M, and a red review segment of about 51M makes up most of that bar.](/assets/img/posts/ai/ai-native-sdlc-agent-fleet-token-ledger-measured-daily.webp)
+![Stacked bar chart of tokens per UTC day by job kind from 9 November to 9 December 2026. Most days are under 30M tokens. 2 December rises to 74M, and a red review segment of about 51M makes up most of that bar.](/assets/img/posts/ai/ai-native-sdlc-agent-fleet-token-ledger-measured-daily.webp){: width="1400" height="720" }
 
 On a median day the fleet used 10.4M tokens. On 2 December it used 73.8M, and 50.7M of that was review.
 
@@ -69,7 +69,7 @@ This is the general lesson for agent fleets. **Budget per run is the wrong unit 
 
 ## What a merged pull request costs
 
-![Dot plot on a log scale of total tokens per merged pull request, two rows. 30 pull requests that added a post have a median of 8.3M tokens, spread from about 2M to 43M. 41 pull requests without a new post have a median of 0.50M, mostly between 180k and 1.6M.](/assets/img/posts/ai/ai-native-sdlc-agent-fleet-token-ledger-measured-per-pr.webp)
+![Dot plot on a log scale of total tokens per merged pull request, two rows. 30 pull requests that added a post have a median of 8.3M tokens, spread from about 2M to 43M. 41 pull requests without a new post have a median of 0.50M, mostly between 180k and 1.6M.](/assets/img/posts/ai/ai-native-sdlc-agent-fleet-token-ledger-measured-per-pr.webp){: width="1400" height="640" }
 
 For each of the 71 merged pull requests, I added up every run of the jobs behind it: the first attempt, any retry, and the run that carried on after a step limit. Review runs are not included here because the loop above would swamp them.
 
@@ -107,7 +107,7 @@ From under 20 calls to 100-199 calls, the cost per call nearly triples. The thre
 
 ## Where Hive fits
 
-![Screenshot of the "Set the budgets" table in the Hive documentation on hivefleet.dev: harness.max_steps (steps per run, default 60), harness.task_max_steps, minutes_per_job (default 10), harness.max_cost (model credits per run, no cap by default), jobs_per_day (default 2) and capacity (runs at once on this machine), each with what it bounds and what happens when it is reached.](/assets/img/posts/ai/ai-native-sdlc-agent-fleet-token-ledger-measured-hivefleet-budgets.webp)
+![Screenshot of the "Set the budgets" table in the Hive documentation on hivefleet.dev: harness.max_steps (steps per run, default 60), harness.task_max_steps, minutes_per_job (default 10), harness.max_cost (model credits per run, no cap by default), jobs_per_day (default 2) and capacity (runs at once on this machine), each with what it bounds and what happens when it is reached.](/assets/img/posts/ai/ai-native-sdlc-agent-fleet-token-ledger-measured-hivefleet-budgets.webp){: width="1212" height="580" }
 
 Every run in this post went through [Hive](https://hivefleet.dev/). The parts that made this ledger possible are documented on its site:
 

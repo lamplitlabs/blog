@@ -768,7 +768,6 @@ check_header_aspect_ratio() {
     _posts/AI/2026-10-12-prompt-template-editor-and-prompt-diff-versioning-prompts-like-code.md
     _posts/AI/2026-10-12-structured-output-validator-catching-schema-drift-before-it-reaches-your-code.md
     _posts/AI/2026-10-12-text-chunker-for-rag-previewing-chunk-boundaries-before-you-embed.md
-    _posts/AI/2026-10-12-tiktoken-playground-seeing-where-your-prompt-actually-splits.md
     _posts/AI/2026-10-12-token-counter-checking-prompt-size-and-context-window-fit.md
     _posts/AI/2026-10-19-enterprise-ai-use-case-intake-risk-tiers-governance.md
     _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md

@@ -14,7 +14,7 @@ After the [shadow-AI inventory](/posts/enterprise-ai-shadow-ai-llm-usage-registe
 
 This post is the fix: a short intake form, a scoring rule that puts each use case into one of three tiers, and a fixed control list per tier. The design goal is that the tier is **computed, not negotiated**, and that Tier 1 needs no human approval at all.
 
-![Flow from intake form to auto-score to tier controls to review to register entry, with a scoring table (personal data +3, external users +2, no human in the loop +3, legal or financial effect +4, new RAG data source +1) and tier thresholds 0-2, 3-6, 7 or more](/assets/img/posts/ai/enterprise-ai-use-case-intake-risk-tier-flow.webp)
+![Flow from intake form to auto-score to tier controls to review to register entry, with a scoring table (personal data +3, external users +2, no human in the loop +3, legal or financial effect +4, new RAG data source +1) and tier thresholds 0-2, 3-6, 7 or more](/assets/img/posts/ai/enterprise-ai-use-case-intake-risk-tier-flow.webp){: width="1400" height="720" }
 _The intake pipeline. The scoring table is an excerpt; the real file has twelve questions._
 
 ## Why one review queue fails

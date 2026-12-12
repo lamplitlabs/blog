@@ -76,11 +76,11 @@ The `map[string]string` self-keying is doing the interning: the key *is* the can
 
 Same harness as the Rust post: 60-second windows at fixed concurrency on one NUMA node, p99 of the full extract call, plus a `pprof` alloc-space profile. Go 1.23, `GOGC=100` (the default) for both builds.
 
-![Line chart of p99 extraction latency versus request rate for both Go builds](/assets/img/posts/languages/go-sync-pool-string-interning-p99-extraction.webp)
+![Line chart of p99 extraction latency versus request rate for both Go builds](/assets/img/posts/languages/go-sync-pool-string-interning-p99-extraction.webp){: width="1200" height="675" }
 
 The shape is the tell. The allocating build (amber) is *fine* at low rate - 20.9 ms p99 at 50 req/s - and then the GC cycle starts landing inside requests: 55.2 ms at 1 000 req/s, 110.4 ms at 5 000 req/s, with the two sawtooth steps being back-to-back GC cycles on the same window. The pooled-and-interned build (teal) starts at 19.8 ms and climbs smoothly to 36.1 ms, no sawtooth, because the GC simply has less work: a mark phase that scans half the heap garbage takes half the time.
 
-![Bar chart of allocations per extraction for both Go builds](/assets/img/posts/languages/go-sync-pool-string-interning-allocs-per-extraction.webp)
+![Bar chart of allocations per extraction for both Go builds](/assets/img/posts/languages/go-sync-pool-string-interning-allocs-per-extraction.webp){: width="1200" height="675" }
 
 The mechanism in one chart: 2 138 allocations per extraction drop to 124 (-94%), and the 137 KB of per-request heap drops to 9 KB. The surviving 124 are the strings that are genuinely new - OOV surface forms and the response body - which is the same "pay only for what is actually novel" point the Rust post landed on.
 

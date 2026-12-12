@@ -28,7 +28,7 @@ It is a reference, not a live feed. The figures are the publicly documented defa
 
 The controls at the top are the whole interface. The provider dropdown narrows the table to one vendor, the sort selector orders by context window, max output, name or provider, and the search box matches on model name. The provider chips under the controls do the same filtering with one click.
 
-![Screenshot of the Model Context Window Chart controls: a Provider dropdown set to All, a Sort By dropdown set to Context Window, a Search models text field, a 26 models counter and six provider chips for OpenAI, Anthropic, Google, Meta, Mistral and DeepSeek](/assets/img/posts/ai/model-context-window-chart-filters.webp)
+![Screenshot of the Model Context Window Chart controls: a Provider dropdown set to All, a Sort By dropdown set to Context Window, a Search models text field, a 26 models counter and six provider chips for OpenAI, Anthropic, Google, Meta, Mistral and DeepSeek](/assets/img/posts/ai/model-context-window-chart-filters.webp){: width="880" height="256" }
 
 Clicking a row copies that model's details to the clipboard as text, which is a small thing that saves retyping "200K context, 64K output" into a ticket or an architecture note.
 
@@ -36,7 +36,7 @@ Clicking a row copies that model's details to the clipboard as text, which is a 
 
 Sorted by context window with no filter, the table opens with the four Gemini entries at 1M to 2M tokens, then a block of 200K models from OpenAI's o-series and Anthropic's Claude 3 to 4 range, then the 128K to 131K band where GPT-4o, the Llama 3 family, DeepSeek V3 and R1 and Mistral Large sit, and finally the older 64K, 32K and 8.2K models at the bottom.
 
-![Screenshot of the Model Context Window Chart comparison table sorted by context window, listing Gemini 1.5 Pro at 2M, Gemini 2.5 Pro at 1M, o1 and o3 at 200K, the Claude 4 and 3.5 models at 200K, Llama 3.1 and DeepSeek at 131.1K, GPT-4o at 128K and GPT-4 at 8.2K, each with a relative-size bar and knowledge cutoff](/assets/img/posts/ai/model-context-window-chart-table.webp)
+![Screenshot of the Model Context Window Chart comparison table sorted by context window, listing Gemini 1.5 Pro at 2M, Gemini 2.5 Pro at 1M, o1 and o3 at 200K, the Claude 4 and 3.5 models at 200K, Llama 3.1 and DeepSeek at 131.1K, GPT-4o at 128K and GPT-4 at 8.2K, each with a relative-size bar and knowledge cutoff](/assets/img/posts/ai/model-context-window-chart-table.webp){: width="880" height="836" }
 
 Two things jump out once the numbers are side by side rather than on separate vendor pages:
 
@@ -47,7 +47,7 @@ Two things jump out once the numbers are side by side rather than on separate ve
 
 The section under the table is the part worth bookmarking. It converts the common window sizes to approximate words and pages at the usual 0.75 words per token and 500 words per page.
 
-![Screenshot of the Tokens to Pages Reference panel listing 8.2K tokens as about 6.1K words or 12 pages, 32K as 24K words or 48 pages, 128K as 96K words or 192 pages, 200K as 150K words or 300 pages, 1M as 750K words or 1,500 pages and 2M as 1.5M words or 3,000 pages](/assets/img/posts/ai/model-context-window-chart-tokens-to-pages.webp)
+![Screenshot of the Tokens to Pages Reference panel listing 8.2K tokens as about 6.1K words or 12 pages, 32K as 24K words or 48 pages, 128K as 96K words or 192 pages, 200K as 150K words or 300 pages, 1M as 750K words or 1,500 pages and 2M as 1.5M words or 3,000 pages](/assets/img/posts/ai/model-context-window-chart-tokens-to-pages.webp){: width="880" height="190" }
 
 That table is what turns a token budget into a sentence a product owner can follow: a 128K model reads roughly a 190-page document in one call, a 200K model about a 300-page one, and a 1M model about 1,500 pages. The ratio is for English prose; as the Tiktoken post shows, source code tokenizes at roughly two characters per token and CJK or Arabic text can approach one, so for a codebase or a multilingual corpus halve the page estimate before you promise anything.
 

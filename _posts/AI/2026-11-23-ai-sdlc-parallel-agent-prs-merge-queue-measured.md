@@ -50,7 +50,7 @@ Everything ran locally on an Apple M2 Pro with Go 1.27.4 and git 2.54. The scrip
 
 `matrix.py` builds a scratch repository with one branch per PR. For every ordered pair it merges PR *a* into main, merges PR *b* on top, and runs CI on the result: 132 merges per arm.
 
-![Two 12 by 12 grids of the agent PRs merged in pairs, colour coded. Arm A with default AGENTS.md: 40 pairs conflict in git, 7 merge cleanly but do not compile, 19 are green. Arm B with merge-friendly rules: 13 conflict, 10 do not compile, 4 compile but fail tests, 39 are green. T08 is green with 10 of 11 PRs; T01, T03 and T09 cause most breakages](/assets/img/posts/ai/ai-sdlc-parallel-agent-prs-merge-queue-pair-matrix.webp)
+![Two 12 by 12 grids of the agent PRs merged in pairs, colour coded. Arm A with default AGENTS.md: 40 pairs conflict in git, 7 merge cleanly but do not compile, 19 are green. Arm B with merge-friendly rules: 13 conflict, 10 do not compile, 4 compile but fail tests, 39 are green. T08 is green with 10 of 11 PRs; T01, T03 and T09 cause most breakages](/assets/img/posts/ai/ai-sdlc-parallel-agent-prs-merge-queue-pair-matrix.webp){: width="1510" height="1010" }
 
 Every pair gave the same result in both orders, so there are 66 distinct pairs per arm:
 
@@ -65,7 +65,7 @@ Three things stand out.
 
 **1. A green PR plus a green PR is not a green main.** In 7 pairs in arm A, git merged both PRs without a conflict and the result did not build. Most of them come from the two tickets that changed a signature. Here is T01 (`Spend` now returns `(int, error)`) merged with T02 (a new `Refund` test that calls `err := l.Spend(...)`):
 
-![Terminal recording of two clean merges that break main. Arm A: merging T01 then T02 auto-merges four files with no conflict, gofmt is clean, then go vet fails with ledger_test.go:126: assignment mismatch: 1 variable but l.Spend returns 2 values. Arm B: merging T11 then T06 is clean and vets clean, then go test -race fails TestHandlerInvalidSpendStays400 (got 200, want 400) and TestHandlerZeroSpendUnknownTenant (got 404, want 400)](/assets/img/posts/ai/ai-sdlc-parallel-agent-prs-merge-queue-terminal.webp)
+![Terminal recording of two clean merges that break main. Arm A: merging T01 then T02 auto-merges four files with no conflict, gofmt is clean, then go vet fails with ledger_test.go:126: assignment mismatch: 1 variable but l.Spend returns 2 values. Arm B: merging T11 then T06 is clean and vets clean, then go test -race fails TestHandlerInvalidSpendStays400 (got 200, want 400) and TestHandlerZeroSpendUnknownTenant (got 404, want 400)](/assets/img/posts/ai/ai-sdlc-parallel-agent-prs-merge-queue-terminal.webp){: width="1500" height="1278" }
 
 T03 caused a quieter one. It removed `ErrOverBudget`, which made the `errors` import in `ledger.go` unused, so the agent deleted the import. T02, T06 and T09 each added a new `errors.New` sentinel to `ledger.go`, below the import block. Git merged the hunks cleanly, and the result fails with `undefined: errors`. Neither diff is wrong on its own. Only the merged tree is.
 
@@ -84,7 +84,7 @@ The pair matrix shows what can break. Whether it reaches main depends on the mer
 
 A PR that conflicts, or whose merged tree is red where the policy tests it, goes back to its agent. I count how many PRs land in one pass, how many red commits reach main, and how many CI runs it took.
 
-![Table of four merge policies over 100 orders, for both arms. No up-to-date rule: 3.41 and 5.97 PRs landed, 138 and 372 red commits on main (40% and 62% of commits). Require up to date: 2.66 and 4.14 landed, 0 red, 29.7 and 39.6 CI runs per order. Merge queue one at a time: 2.66 and 4.14 landed, 0 red, 15.7 and 19.1 CI runs. Merge queue four at once: 2.60 and 4.03 landed, 0 red, 16.1 and 20.9 CI runs in about half the rounds](/assets/img/posts/ai/ai-sdlc-parallel-agent-prs-merge-queue-policies.webp)
+![Table of four merge policies over 100 orders, for both arms. No up-to-date rule: 3.41 and 5.97 PRs landed, 138 and 372 red commits on main (40% and 62% of commits). Require up to date: 2.66 and 4.14 landed, 0 red, 29.7 and 39.6 CI runs per order. Merge queue one at a time: 2.66 and 4.14 landed, 0 red, 15.7 and 19.1 CI runs. Merge queue four at once: 2.60 and 4.03 landed, 0 red, 16.1 and 20.9 CI runs in about half the rounds](/assets/img/posts/ai/ai-sdlc-parallel-agent-prs-merge-queue-policies.webp){: width="1500" height="766" }
 
 | Policy (mean per order) | PRs landed A / B | red commits on main A / B | CI runs A / B | CI rounds A / B |
 |---|---|---|---|---|

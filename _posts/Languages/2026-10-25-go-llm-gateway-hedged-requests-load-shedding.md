@@ -190,7 +190,7 @@ The middleware is ten lines: admit on the lane for the request's priority class,
 
 I reran the same harness as part one - 200 concurrent chat sessions, 40 minutes, provider error rate ramping to 85%, plus a new second phase where one region stays healthy but slows to a 9-second floor while batch traffic floods the gateway to 140% of pod capacity.
 
-![Latency chart of the Go LLM gateway replay comparing two resilience configurations over 40 minutes: with only the circuit breaker and retry budget the p99 latency line climbs to 12.4 seconds when a region slows at minute 10 and all traffic sheds at 503 during the overload phase at minute 25; with hedged requests plus adaptive concurrency lanes the p99 stays flat at 3.1 seconds through the slowdown and only the low-priority batch lane sheds during overload, while wasted tokens on duplicate hedges stay under 1 percent](/assets/img/posts/languages/go-llm-gateway-hedging-latency-chart.webp)
+![Latency chart of the Go LLM gateway replay comparing two resilience configurations over 40 minutes: with only the circuit breaker and retry budget the p99 latency line climbs to 12.4 seconds when a region slows at minute 10 and all traffic sheds at 503 during the overload phase at minute 25; with hedged requests plus adaptive concurrency lanes the p99 stays flat at 3.1 seconds through the slowdown and only the low-priority batch lane sheds during overload, while wasted tokens on duplicate hedges stay under 1 percent](/assets/img/posts/languages/go-llm-gateway-hedging-latency-chart.webp){: width="1160" height="640" }
 
 The numbers at the end of the replay:
 

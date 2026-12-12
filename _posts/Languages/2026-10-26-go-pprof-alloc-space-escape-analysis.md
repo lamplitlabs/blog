@@ -50,7 +50,7 @@ Then open it. The flag that matters is `-sample_index=alloc_space`, which counts
 
 ## Reading `top`
 
-![Terminal output of go tool pprof with -sample_index=alloc_space showing the top functions: 2.87 gigabytes total allocated in a one-second burst, with 2.42 gigabytes (84 percent) inside main.parseLineSlow itself and 460 megabytes inside strings.genSplit called from strings.Split.](/assets/img/posts/languages/go-pprof-alloc-space-top-slow.webp)
+![Terminal output of go tool pprof with -sample_index=alloc_space showing the top functions: 2.87 gigabytes total allocated in a one-second burst, with 2.42 gigabytes (84 percent) inside main.parseLineSlow itself and 460 megabytes inside strings.genSplit called from strings.Split.](/assets/img/posts/languages/go-pprof-alloc-space-top-slow.webp){: width="1500" height="504" }
 
 Three columns do all the work:
 
@@ -62,7 +62,7 @@ Before opening `-list`, we already know: the split machinery (`strings.genSplit`
 
 ## Reading `-list`: the one line
 
-![Terminal output of go tool pprof -list=parseLineSlow with per-line allocation annotations: the line 'out += msg + semicolon' inside the loop accounts for 2.42 gigabytes while strings.Split accounts for 460 megabytes, with a note that one line of source produced 84 percent of all garbage.](/assets/img/posts/languages/go-pprof-alloc-space-list-hot-line.webp)
+![Terminal output of go tool pprof -list=parseLineSlow with per-line allocation annotations: the line 'out += msg + semicolon' inside the loop accounts for 2.42 gigabytes while strings.Split accounts for 460 megabytes, with a note that one line of source produced 84 percent of all garbage.](/assets/img/posts/languages/go-pprof-alloc-space-list-hot-line.webp){: width="1500" height="664" }
 
 This is the view that ends arguments. Line 20 — `out += msg + ";"` — allocates 2.42 GB on its own. Why so much for three short concatenations per line? Because string concatenation copies. Each `+=` allocates a brand-new string of the full length so far and copies everything into it; the intermediate results are dead immediately. With `msg` around 90 bytes and three iterations, the loop allocates roughly 90 + 180 + 270 bytes plus the temporary from `msg + ";"` on every line — times six million lines.
 
@@ -88,7 +88,7 @@ Two changes, one principle: **sub-slices share memory; concatenation copies.**
 
 Same profile command on the fixed binary:
 
-![Terminal output of go tool pprof -top for the zero-copy parser showing total allocation of 513 kilobytes, all of it runtime thread bookkeeping, with none attributed to the parser — and a note that the entire run now allocates less than one megabyte.](/assets/img/posts/languages/go-pprof-alloc-space-top-fast-zero-copy.webp)
+![Terminal output of go tool pprof -top for the zero-copy parser showing total allocation of 513 kilobytes, all of it runtime thread bookkeeping, with none attributed to the parser — and a note that the entire run now allocates less than one megabyte.](/assets/img/posts/languages/go-pprof-alloc-space-top-fast-zero-copy.webp){: width="1500" height="504" }
 
 2.87 GB → 513 kB. The only rows left are runtime bookkeeping (spawning a kernel thread for the profile writer); `parseLineFast` doesn't appear at all, because it doesn't allocate. Wall-clock time on the same machine went from ~0.97 s to ~0.08 s for the six-million-line run — a 12x speedup that came entirely from not feeding the garbage collector.
 

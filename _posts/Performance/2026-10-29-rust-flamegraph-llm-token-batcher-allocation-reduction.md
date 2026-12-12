@@ -43,7 +43,7 @@ cargo flamegraph --bench batcher -- --profile-time 30
 
 `cargo flamegraph` builds the bench with debug symbols, runs it under `perf record` at 99 Hz for 30 seconds, and renders an interactive SVG. Reading bottom-up on the hottest stacks, three frames stood out: `batcher::batch_tokens` at 92% of samples (expected, it is the loop), `tokenizer::encode` at 58% (expected), and `malloc`/`free` reached through `String::push_str` at **34%** (not expected). Over a third of the CPU was servicing the allocator.
 
-![Flamegraph comparison of a Rust LLM token batcher before and after switching from String to SmallVec: before, malloc and free frames called from String::push_str cover 34% of samples and p99 batch latency is 2.31 ms; after, allocation frames shrink to 6%, encode dominates at 80%, and p99 batch latency falls to 1.87 ms](/assets/img/posts/performance/rust-flamegraph-llm-token-batcher-allocation-reduction-flamegraph.webp)
+![Flamegraph comparison of a Rust LLM token batcher before and after switching from String to SmallVec: before, malloc and free frames called from String::push_str cover 34% of samples and p99 batch latency is 2.31 ms; after, allocation frames shrink to 6%, encode dominates at 80%, and p99 batch latency falls to 1.87 ms](/assets/img/posts/performance/rust-flamegraph-llm-token-batcher-allocation-reduction-flamegraph.webp){: width="1200" height="675" }
 
 *Same 60-second profile window, release build, 8 threads: allocation frames collapse from 34% to 6% of samples once records stop hitting the heap.*
 

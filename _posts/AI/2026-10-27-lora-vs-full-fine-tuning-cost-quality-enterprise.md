@@ -20,7 +20,7 @@ When a team decides a base model is not enough, the default answer used to be fu
 
 **QLoRA** goes one step further: the frozen base weights are stored in 4-bit NormalFloat (NF4) quantization and only dequantized during the forward pass. The base model now takes about a quarter of its bf16 footprint, and a 13B model trains in roughly 30 GB - a single A100 40GB or a high-end workstation card.
 
-![Grouped bar chart comparing GPU memory for a 13B model: full fine-tuning at 168 GB needing multiple A100s, LoRA at 62 GB fitting one A100 80GB, and QLoRA at 30 GB fitting a single A100 40GB.]({{ '/assets/img/headers/ai/lora-vs-full-fine-tuning-cost-quality-enterprise.webp' | relative_url }})
+![Grouped bar chart comparing GPU memory for a 13B model: full fine-tuning at 168 GB needing multiple A100s, LoRA at 62 GB fitting one A100 80GB, and QLoRA at 30 GB fitting a single A100 40GB.]({{ '/assets/img/headers/ai/lora-vs-full-fine-tuning-cost-quality-enterprise.webp' | relative_url }}){: width="2400" height="1260" }
 
 *The memory picture in one glance: full fine-tuning at ~168 GB, LoRA at ~62 GB, QLoRA at ~30 GB for the same 13B model.*
 
@@ -36,7 +36,7 @@ The header chart shows the practical consequence: full fine-tuning is a multi-GP
 
 Memory maps almost directly to money because it decides how many GPUs you rent and how scarce those GPUs are.
 
-![Horizontal bar chart of illustrative cost per training epoch on 10k samples for a 13B model: full fine-tuning about 13.2 USD on three on-demand A100 80GB GPUs, LoRA about 4.4 USD on one A100 80GB, and QLoRA about 2.6 USD on one A100 40GB.]({{ '/assets/img/posts/ai/lora-vs-full-fine-tuning-cost-per-epoch.webp' | relative_url }})
+![Horizontal bar chart of illustrative cost per training epoch on 10k samples for a 13B model: full fine-tuning about 13.2 USD on three on-demand A100 80GB GPUs, LoRA about 4.4 USD on one A100 80GB, and QLoRA about 2.6 USD on one A100 40GB.]({{ '/assets/img/posts/ai/lora-vs-full-fine-tuning-cost-per-epoch.webp' | relative_url }}){: width="2400" height="1280" }
 
 With on-demand 2026 cloud pricing (~$2.20/hr per A100 80GB, ~$1.10/hr per A100 40GB), one epoch over 10k samples of 2k tokens costs roughly:
 
@@ -52,7 +52,7 @@ Two caveats keep the comparison honest. First, QLoRA's 4-bit base is slightly sl
 
 Cost only matters if the model still passes your gates. The consistent pattern across the LoRA and QLoRA papers and subsequent reproductions: adapters match full fine-tuning on narrow, format-heavy tasks and trail it on tasks that need new knowledge or a global shift in the model's behavior.
 
-![Horizontal diverging bar chart of eval-score gap versus full fine-tuning in percentage points for a 13B model under identical gates: style conformance LoRA minus 0.1 and QLoRA minus 0.4; classification LoRA minus 0.2 and QLoRA minus 0.6; long-form domain writing LoRA minus 1.1 and QLoRA minus 1.9; internal QA LoRA minus 0.8 and QLoRA minus 1.4; knowledge-heavy QA LoRA minus 1.6 and QLoRA minus 2.7.]({{ '/assets/img/posts/ai/lora-vs-full-fine-tuning-eval-deltas.webp' | relative_url }})
+![Horizontal diverging bar chart of eval-score gap versus full fine-tuning in percentage points for a 13B model under identical gates: style conformance LoRA minus 0.1 and QLoRA minus 0.4; classification LoRA minus 0.2 and QLoRA minus 0.6; long-form domain writing LoRA minus 1.1 and QLoRA minus 1.9; internal QA LoRA minus 0.8 and QLoRA minus 1.4; knowledge-heavy QA LoRA minus 1.6 and QLoRA minus 2.7.]({{ '/assets/img/posts/ai/lora-vs-full-fine-tuning-eval-deltas.webp' | relative_url }}){: width="2400" height="1280" }
 
 Reading the deltas:
 

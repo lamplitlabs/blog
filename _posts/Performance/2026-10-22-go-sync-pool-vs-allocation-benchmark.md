@@ -37,7 +37,7 @@ BenchmarkBufferAlloc-12              5436844    225.1 ns/op    1008 B/op    5 al
 BenchmarkBufferPool-12              23908620     50.10 ns/op      0 B/op    0 allocs/op
 ```
 
-![Terminal screenshot of go test benchmark output comparing sync.Pool against per-request allocation](/assets/img/posts/performance/go-sync-pool-vs-allocation-benchmark-bench-output.webp)
+![Terminal screenshot of go test benchmark output comparing sync.Pool against per-request allocation](/assets/img/posts/performance/go-sync-pool-vs-allocation-benchmark-bench-output.webp){: width="1570" height="736" }
 
 ## What the numbers say
 

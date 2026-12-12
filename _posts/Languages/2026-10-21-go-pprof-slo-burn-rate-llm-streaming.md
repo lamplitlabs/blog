@@ -30,7 +30,7 @@ I pulled the parser out of the gateway into a standalone binary so we could meas
 $ ./slo-burn-demo
 ```
 
-![Terminal output of slo-burn-demo showing baseline p50 of 293 ms and p99 of 579 ms with a burn rate of 10.0x budget and status PAGE, while the fixed parser runs at p50 of 103 µs and p99 of 579 µs with a burn rate of 0.0x budget and status OK](/assets/img/posts/languages/go-slo-burn-pprof-run.webp)
+![Terminal output of slo-burn-demo showing baseline p50 of 293 ms and p99 of 579 ms with a burn rate of 10.0x budget and status PAGE, while the fixed parser runs at p50 of 103 µs and p99 of 579 µs with a burn rate of 0.0x budget and status OK](/assets/img/posts/languages/go-slo-burn-pprof-run.webp){: width="684" height="190" }
 
 The baseline breaches the SLO on 1 % of streams — ten times the budget — while the fixed parser never comes close. The interesting part is *why*, and that is where pprof earns its keep.
 
@@ -43,7 +43,7 @@ $ ./slo-burn-demo -profile-only -workers=1 -memprofile=baseline.pprof
 $ go tool pprof -top -sample_index=alloc_space ./slo-burn-demo baseline.pprof
 ```
 
-![pprof alloc_space output for the baseline parser showing main.parseStreamBaseline accounting for 245.57 GB flat, 99.85% of the 245.93 GB total allocated in 25 seconds](/assets/img/posts/languages/go-slo-burn-pprof-baseline-alloc.webp)
+![pprof alloc_space output for the baseline parser showing main.parseStreamBaseline accounting for 245.57 GB flat, 99.85% of the 245.93 GB total allocated in 25 seconds](/assets/img/posts/languages/go-slo-burn-pprof-baseline-alloc.webp){: width="729" height="256" }
 
 **245.93 GB in 25 seconds.** On one worker. The flat column points at a single function, `main.parseStreamBaseline`, which is 99.85 % of all allocation in the process. That is not a leak — that is a fire hose.
 
@@ -97,7 +97,7 @@ func parseStreamFixed(events []string) string {
 
 Same 25 s profile, same traffic:
 
-![pprof alloc_space output for the fixed parser showing main.parseStreamFixed accounting for 83.42 GB flat and 96.54 GB cumulative, with strings.Builder.grow responsible for 12.64 GB, a 61% reduction in total allocation](/assets/img/posts/languages/go-slo-burn-pprof-fixed-alloc.webp)
+![pprof alloc_space output for the fixed parser showing main.parseStreamFixed accounting for 83.42 GB flat and 96.54 GB cumulative, with strings.Builder.grow responsible for 12.64 GB, a 61% reduction in total allocation](/assets/img/posts/languages/go-slo-burn-pprof-fixed-alloc.webp){: width="702" height="256" }
 
 Total allocation drops from 245.93 GB to 96.54 GB. The remaining 83 GB is the synthetic event generation itself (the `synthEvents` helper that stands in for the network read), not the parser — the parser's own share is the 12.64 GB inside `strings.Builder.grow`, which is the pre-sized buffer doing exactly one job.
 

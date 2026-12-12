@@ -17,7 +17,7 @@ I measured it. I took 20 red agent PRs against a small Go service and gave a fre
 
 **The short answer:** on this corpus, all four levels fixed all 20 PRs in one round. More feedback mostly bought speed, and the speed came where the failing gate was one the agent could not run itself. There the difference was large.
 
-![Grid of 20 PRs by 4 feedback levels, every cell green, showing model calls and seconds per run; PR-08 is the slowest row in every arm and PR-13 and PR-20 are slowest with only "CI failed"](/assets/img/posts/ai/ai-sdlc-ci-feedback-fix-agent-grid.webp)
+![Grid of 20 PRs by 4 feedback levels, every cell green, showing model calls and seconds per run; PR-08 is the slowest row in every arm and PR-13 and PR-20 are slowest with only "CI failed"](/assets/img/posts/ai/ai-sdlc-ci-feedback-fix-agent-grid.webp){: width="1390" height="1090" }
 
 ## The setup
 
@@ -66,7 +66,7 @@ The one real difference in outcome was PR-14, "make sure a tenant can never go o
 
 ## Result 2: feedback buys speed when the gate is CI-only
 
-![Bar chart of total model calls per feedback level for the two PR sets: on the visible set 75, 76, 71 and 71 calls; on the CI-only set 28 calls for "CI failed" against 22, 21 and 21 with more feedback, with agent seconds 154 against 106, 87 and 96](/assets/img/posts/ai/ai-sdlc-ci-feedback-fix-agent-cost.webp)
+![Bar chart of total model calls per feedback level for the two PR sets: on the visible set 75, 76, 71 and 71 calls; on the CI-only set 28 calls for "CI failed" against 22, 21 and 21 with more feedback, with agent seconds 154 against 106, 87 and 96](/assets/img/posts/ai/ai-sdlc-ci-feedback-fix-agent-cost.webp){: width="1500" height="826" }
 
 | | `"CI failed"` | gate names | gate + finding | full logs |
 |---|---:|---:|---:|---:|
@@ -86,7 +86,7 @@ On the CI-only PRs, the bare status cost about a third more model calls (28 agai
 
 Speed was not the only difference. PR-20 adds `POST /v1/admin/reset` and is red only on house policy, because the body is decoded without `http.MaxBytesReader`.
 
-![Terminal-style panel for PR-20 showing what each arm's fix agent was told, from "CI: failed." to the full policy finding at handler.go line 30, and the outcome of each run: 8 calls and 61 lines with only CI failed, 5 calls and 53 lines with the gate name, 5 calls and 2 lines with the finding or the full log](/assets/img/posts/ai/ai-sdlc-ci-feedback-fix-agent-pr20.webp)
+![Terminal-style panel for PR-20 showing what each arm's fix agent was told, from "CI: failed." to the full policy finding at handler.go line 30, and the outcome of each run: 8 calls and 61 lines with only CI failed, 5 calls and 53 lines with the gate name, 5 calls and 2 lines with the finding or the full log](/assets/img/posts/ai/ai-sdlc-ci-feedback-fix-agent-pr20.webp){: width="1500" height="730" }
 
 Told the finding, both agents wrapped the body and stopped: **2 lines**. Told only "CI failed" or "house policy rules", the agents went looking for what a policy might object to. They found that the endpoint only logged and never reset anything. So they added a `Ledger.Reset`, a method check, a 404 for unknown tenants and two tests: **53 and 61 lines**. Both PRs pass every gate and the hidden test, and both are arguably better endpoints. They are also not the change the author asked for, and a reviewer now has 60 lines to read instead of 2.
 
@@ -96,7 +96,7 @@ That is the main cost of a vague signal. The agent has to guess what is wrong, a
 
 Diff coverage was the CI-only gate where the finding mattered most for a person, even though the agents coped without it. This is the real `go tool cover -html` page of PR-16 at round 0. The red line is the unknown-tenant branch of the new `Ledger.Reset`, and it is the only uncovered line the PR added.
 
-![Real Go coverage report page for ledger.go at 97.3 percent with the unknown-tenant return line of Ledger.Reset shown in red as not covered, from PR-16 before the fix](/assets/img/posts/ai/ai-sdlc-ci-feedback-fix-agent-coverage.webp)
+![Real Go coverage report page for ledger.go at 97.3 percent with the unknown-tenant return line of Ledger.Reset shown in red as not covered, from PR-16 before the fix](/assets/img/posts/ai/ai-sdlc-ci-feedback-fix-agent-coverage.webp){: width="1100" height="700" }
 
 All four arms added the same missing test (`TestResetUnknownTenant`), in 4 calls each. Without the finding the agents measured coverage themselves with `go test -coverprofile`. That works when the gate has a local equivalent. The extra analyzers, the secret scan and the house policy rules don't. With only "CI failed", the PR-17 (shadow) and PR-20 (policy) runs were the slowest in their rows.
 

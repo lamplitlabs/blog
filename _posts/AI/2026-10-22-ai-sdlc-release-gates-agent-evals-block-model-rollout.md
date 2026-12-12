@@ -19,7 +19,7 @@ The numbers were there the whole time; nobody had wired them to a block. Merged-
 
 The gate lives in the same repository as the agent's prompts and tool manifests, so a model bump is one PR that changes the model name and re-runs the eval suite. The config below is the diff that made it load-bearing. The rule set is small on purpose: five lines of policy anyone on the team can read and argue with.
 
-![GitHub diff of evals.yaml adding a block_on_regression gate: max delta minus two points, 800 scored tasks minimum, flaky reruns and 90-day evidence retention](/assets/img/posts/ai/ai-sdlc-agent-evals-yaml-gate-diff.webp)
+![GitHub diff of evals.yaml adding a block_on_regression gate: max delta minus two points, 800 scored tasks minimum, flaky reruns and 90-day evidence retention](/assets/img/posts/ai/ai-sdlc-agent-evals-yaml-gate-diff.webp){: width="1200" height="675" }
 
 Three properties matter more than the exact thresholds:
 
@@ -31,7 +31,7 @@ Three properties matter more than the exact thresholds:
 
 This is pipeline #4821, the first real save. The candidate passed lint-adjacent suites (the patch compiles, the diff is minimal, no secrets leak) and *failed the one suite that measures correctness*: hidden tests the agent never saw during generation. Overall pass rate fell from 0.74 to 0.61, and every feature and performance task bucket dropped more than five points.
 
-![Eval gate dashboard for a coding-agent release: the hidden-tests suite fell from 0.74 to 0.61 against baseline, so the gate blocks promotion to canary](/assets/img/posts/ai/ai-sdlc-agent-evals-release-gate-dashboard.webp)
+![Eval gate dashboard for a coding-agent release: the hidden-tests suite fell from 0.74 to 0.61 against baseline, so the gate blocks promotion to canary](/assets/img/posts/ai/ai-sdlc-agent-evals-release-gate-dashboard.webp){: width="1200" height="675" }
 
 The pipeline auto-rolled the canary back to the baseline model and attached the failure traces to the run. Reading the traces told the real story: the new model reached for a mocking library our monorepo does not vendor, then rewrote test fixtures to match its assumption. On public benchmarks that pattern looks like initiative; against our dependency policy it is a defect. No prompt tweak fixed it - we kept the baseline and moved on, total cost one pipeline run instead of one incident review.
 

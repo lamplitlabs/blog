@@ -40,7 +40,7 @@ The model is tiny on purpose. Nothing here depends on what the model says: the a
 
 The attacker knows (or guesses) the template, which is common for a product's system prompt. It sends `template prefix + known digits + one guessed digit` and reads `cached_tokens` from the reply. The guess that matches the victim's next digit shares one more token with the cached prefix, so it comes back with one more cached token. Ten guesses per digit, six digits: 60 requests.
 
-![Terminal panel from bench.py extract. Ten probes for the first digit of the Woodgrove approval code, each with 38 prompt tokens. Nine come back with cached_tokens 24, digit 5 with 25, marked as the longest cached prefix. Wall times are 8 to 13 ms with no clear pattern. Bottom line: recovered 534165, true code 534165, 60 probes.](/assets/img/posts/ai/prompt-cache-extract-transcript.webp)
+![Terminal panel from bench.py extract. Ten probes for the first digit of the Woodgrove approval code, each with 38 prompt tokens. Nine come back with cached_tokens 24, digit 5 with 25, marked as the longest cached prefix. Wall times are 8 to 13 ms with no clear pattern. Bottom line: recovered 534165, true code 534165, 60 probes.](/assets/img/posts/ai/prompt-cache-extract-transcript.webp){: width="1600" height="672" }
 
 The panel shows real replies for the first digit. Nine guesses come back with 24 cached tokens. The right one comes back with 25. All five secrets were recovered exactly, with 60 probes each. No tie needed a second round.
 
@@ -52,7 +52,7 @@ An earlier version of the benchmark gave a less clean result (2 of 5). The cause
 
 Membership is the more practical question. Has someone uploaded this contract? Is this the system prompt the competitor's bot runs on? Did anyone paste the leaked memo? The attacker takes a candidate document, sends it as its own prompt, and times the reply. For control, it also sends a fresh document of the same length that nobody sent. The order is randomised per trial.
 
-![Dot plot of attacker wall times on a log scale at four prompt lengths, 40 trials each. Red dots for the victim's document, blue for a same-length fresh one. 26 tokens: sent 8 ms, not sent 14 ms. 140 tokens: 8 versus 17 ms. 512 tokens: 8 versus 38 ms. 2051 tokens: 11 versus 186 ms. The pair guess is right 100% of the time at every length.](/assets/img/posts/ai/prompt-cache-hit-miss-latency.webp)
+![Dot plot of attacker wall times on a log scale at four prompt lengths, 40 trials each. Red dots for the victim's document, blue for a same-length fresh one. 26 tokens: sent 8 ms, not sent 14 ms. 140 tokens: 8 versus 17 ms. 512 tokens: 8 versus 38 ms. 2051 tokens: 11 versus 186 ms. The pair guess is right 100% of the time at every length.](/assets/img/posts/ai/prompt-cache-hit-miss-latency.webp){: width="1600" height="900" }
 
 | Shared prefix (tokens) | Sent, p50 | Not sent, p50 | Pair guess right | Fixed threshold right (held-out half) |
 |---:|---:|---:|---:|---:|
@@ -69,7 +69,7 @@ Even 26 tokens, a short sentence, gave a 6 ms gap. Prefill time grows with promp
 
 I ran the 2,048-token membership test 40 more times under each gateway policy, plus the extraction test. Then I ran it against a second server started with the strictest cache flags I could find: `--cache-ram 0` (no prompt cache in RAM) and `-sps 0` (do not pick the slot by prompt similarity).
 
-![Bar chart of pair guess accuracy at 2,048 tokens. Default server 100% with code read 5 of 5. Gateway strips cache fields 100%. cache_prompt false 100%. Per-tenant salt 58%. Hardened server with --cache-ram 0 -sps 0: 52% after one victim call, 100% after four victim calls, 60% with cache_prompt false, 42% with salt. Victim cost per call: pass-through 12 ms, salt 11 ms, cache_prompt false 183 ms.](/assets/img/posts/ai/prompt-cache-mitigations.webp)
+![Bar chart of pair guess accuracy at 2,048 tokens. Default server 100% with code read 5 of 5. Gateway strips cache fields 100%. cache_prompt false 100%. Per-tenant salt 58%. Hardened server with --cache-ram 0 -sps 0: 52% after one victim call, 100% after four victim calls, 60% with cache_prompt false, 42% with salt. Victim cost per call: pass-through 12 ms, salt 11 ms, cache_prompt false 183 ms.](/assets/img/posts/ai/prompt-cache-mitigations.webp){: width="1600" height="980" }
 
 | Policy | Membership right (pair) | Secret code read | Victim's own call, p50 |
 |---|---:|---|---:|

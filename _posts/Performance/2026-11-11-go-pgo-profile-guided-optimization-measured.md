@@ -91,7 +91,7 @@ go build -pgo=profiles/api.pprof -o bin/pgo .    # or commit it as default.pgo n
 
 Here is the input profile in the pprof web UI (`go tool pprof -http`). Most of the time is in `scanFields`, then the matcher and the histogram sink:
 
-![pprof web UI flame graphs for logroute on the api config. Top: the PGO-off build, the profile that fed PGO, with runtime.main, main.main, main.(*Router).Route and under it main.scanFields with main.setField and parseUint, main.(*histSink).Write with routeKey and map access, and (*routePrefix).Match with bytes.HasPrefix and memequal. Bottom: the PGO build on the same input; the frames are the same because pprof still draws inlined calls as separate frames.](/assets/img/posts/performance/go-pgo-pprof-flamegraphs.webp)
+![pprof web UI flame graphs for logroute on the api config. Top: the PGO-off build, the profile that fed PGO, with runtime.main, main.main, main.(*Router).Route and under it main.scanFields with main.setField and parseUint, main.(*histSink).Write with routeKey and map access, and (*routePrefix).Match with bytes.HasPrefix and memequal. Bottom: the PGO build on the same input; the frames are the same because pprof still draws inlined calls as separate frames.](/assets/img/posts/performance/go-pgo-pprof-flamegraphs.webp){: width="1500" height="690" }
 
 Note what the flame graph does **not** show. The two graphs look almost the same, because pprof draws inlined functions as their own frames (it marks them `(inline)` in `-top` output). A profile shows *where* the time goes, not what the compiler did about it. To see that, ask the compiler.
 
@@ -99,7 +99,7 @@ Note what the flame graph does **not** show. The two graphs look almost the same
 
 `-gcflags=-m` prints every inlining and devirtualization decision. We diffed it without and with the profile. These are all the lines only the PGO build prints. No decision went the other way:
 
-![Terminal panel titled "what PGO changed: -gcflags=-m diff". After two go build -gcflags=-m runs and a comm -13 of their outputs, the PGO-only lines are: can inline scanFields (main.go:41), inlining call to parseUint and setField at main.go:80, can inline setField, can inline (*histSink).Write, can inline (*Router).Route, inlining call to scanFields at main.go:269, PGO devirtualizing interface call ru.M.Match to (*routePrefix).Match at main.go:276, inlining of (*routePrefix).Match, bytes.Equal and bytes.HasPrefix there, PGO devirtualizing rt.sinks[ru.Sink].Write to (*histSink).Write at main.go:277 with routeKey and bucketFor inlined, and Router.Route and Record.reset inlined into main at line 433. Footer: 72 inlining lines without PGO, 87 with it; 0 decisions lost.](/assets/img/posts/performance/go-pgo-gcflags-m-diff.webp)
+![Terminal panel titled "what PGO changed: -gcflags=-m diff". After two go build -gcflags=-m runs and a comm -13 of their outputs, the PGO-only lines are: can inline scanFields (main.go:41), inlining call to parseUint and setField at main.go:80, can inline setField, can inline (*histSink).Write, can inline (*Router).Route, inlining call to scanFields at main.go:269, PGO devirtualizing interface call ru.M.Match to (*routePrefix).Match at main.go:276, inlining of (*routePrefix).Match, bytes.Equal and bytes.HasPrefix there, PGO devirtualizing rt.sinks[ru.Sink].Write to (*histSink).Write at main.go:277 with routeKey and bucketFor inlined, and Router.Route and Record.reset inlined into main at line 433. Footer: 72 inlining lines without PGO, 87 with it; 0 decisions lost.](/assets/img/posts/performance/go-pgo-gcflags-m-diff.webp){: width="1600" height="748" }
 
 Two kinds of change:
 
@@ -108,11 +108,11 @@ Two kinds of change:
 
 The compiler explains its choices with `-gcflags=-d=pgodebug=1`. This is also where a short profile shows its weakness:
 
-![Terminal panel titled "the compiler's own account: -d=pgodebug=1". With the 2.4 s api profile (2,080 ms of samples): hot-callsite-thres-from-CDF=0.37, and hot-budget checks allow inlining of Router.Route (cost 921) into main, histSink.Write (cost 173) and scanFields (cost 477) into Router.Route, and setField (cost 301) into scanFields; 10 functions get the increased budget of 2000. With the 0.4 s profile (230 ms of samples): hot-callsite-thres-from-CDF=4.35, only scanFields (cost 233) is allowed into Router.Route, and only 2 functions get the bigger budget.](/assets/img/posts/performance/go-pgo-pgodebug.webp)
+![Terminal panel titled "the compiler's own account: -d=pgodebug=1". With the 2.4 s api profile (2,080 ms of samples): hot-callsite-thres-from-CDF=0.37, and hot-budget checks allow inlining of Router.Route (cost 921) into main, histSink.Write (cost 173) and scanFields (cost 477) into Router.Route, and setField (cost 301) into scanFields; 10 functions get the increased budget of 2000. With the 0.4 s profile (230 ms of samples): hot-callsite-thres-from-CDF=4.35, only scanFields (cost 233) is allowed into Router.Route, and only 2 functions get the bigger budget.](/assets/img/posts/performance/go-pgo-pgodebug.webp){: width="1600" height="404" }
 
 ## Step 3: the numbers
 
-![Chart of change in instructions and cycles per routed line against PGO off, for eight builds and two configs. PGO with the api profile: api -8.8% instructions and -5.6% cycles, batch -10.0% and -4.5%. Devirtualization off: -8.7%/-3.9% and -10.0%/-5.3%. Inlining off: +0.2%/-0.7% and +1.8%/+2.1%. 0.4 s api profile: -0.2%/+0.3% and -0.2%/+1.0%. Batch profile: -8.7%/-6.9% and -10.0%/-7.0%. Merged api plus batch: -8.7%/-6.2% and -10.0%/-5.5%. Profile of the PGO build: -8.7%/-6.8% and -10.0%/-7.4%. Baseline: api 3,322 instructions and 850 cycles per line, batch 2,876 and 716.](/assets/img/posts/performance/go-pgo-results.webp)
+![Chart of change in instructions and cycles per routed line against PGO off, for eight builds and two configs. PGO with the api profile: api -8.8% instructions and -5.6% cycles, batch -10.0% and -4.5%. Devirtualization off: -8.7%/-3.9% and -10.0%/-5.3%. Inlining off: +0.2%/-0.7% and +1.8%/+2.1%. 0.4 s api profile: -0.2%/+0.3% and -0.2%/+1.0%. Batch profile: -8.7%/-6.9% and -10.0%/-7.0%. Merged api plus batch: -8.7%/-6.2% and -10.0%/-5.5%. Profile of the PGO build: -8.7%/-6.8% and -10.0%/-7.4%. Baseline: api 3,322 instructions and 850 cycles per line, batch 2,876 and 716.](/assets/img/posts/performance/go-pgo-results.webp){: width="1600" height="860" }
 
 | Build | api instr./line | api cycles/line | batch instr./line | batch cycles/line |
 |---|---:|---:|---:|---:|
@@ -145,7 +145,7 @@ What it says:
 
 The pprof source view of the input profile shows why inlining `setField` matters. The tokenizer loop in `scanFields` holds 940 ms of the 2,080 ms of samples (flat) and 1.24 s cumulative. The difference is the per-field call out to `setField` and `parseUint`, which PGO pulls into the loop:
 
-![pprof web UI source view of main.scanFields in the PGO-off api profile: Total 940ms flat and 1.24s cumulative, 59.62% of samples, with per-line costs on the loop that skips spaces, finds the key and value boundaries and calls setField for each field.](/assets/img/posts/performance/go-pgo-pprof-source-scanfields.webp)
+![pprof web UI source view of main.scanFields in the PGO-off api profile: Total 940ms flat and 1.24s cumulative, 59.62% of samples, with per-line costs on the loop that skips spaces, finds the key and value boundaries and calls setField for each field.](/assets/img/posts/performance/go-pgo-pprof-source-scanfields.webp){: width="1440" height="1120" }
 
 ## A checklist for turning PGO on
 

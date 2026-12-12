@@ -19,7 +19,7 @@ A disclosure before anything else, because posts like this eventually get misquo
 
 We write about it occasionally - the [automation evolution]({% post_url AI/2026-10-12-hive-automation-evolution %}) post walked through how it grew from a published hand-run checklist into a daemon that drafts and checks this blog - but readers keep asking the same questions. What does the loop actually look like? What is the AI allowed to touch? And how do you run it on your own projects? This post answers those, and shows how the failure-feedback half of the loop works.
 
-![The failure-feedback half of the Hive loop: lesson records, voted cards and gate changes feed a review memory that every worker reads before its next job](/assets/img/posts/ai/hive-rsi-failure-feedback-loop.webp)
+![The failure-feedback half of the Hive loop: lesson records, voted cards and gate changes feed a review memory that every worker reads before its next job](/assets/img/posts/ai/hive-rsi-failure-feedback-loop.webp){: width="2400" height="1280" }
 
 ## The loop, one turn at a time
 

@@ -93,7 +93,7 @@ The micro-benchmark builds the exact entity batch from one captured production r
 
 The first chart counts allocator calls per extraction pass:
 
-![Bar chart: allocations per extraction pass drop from 216,000 with std String to 3,715 with compact_str, a 98.3 percent reduction](/assets/img/posts/performance/rust-small-string-optimization-allocs-per-extraction.webp)
+![Bar chart: allocations per extraction pass drop from 216,000 with std String to 3,715 with compact_str, a 98.3 percent reduction](/assets/img/posts/performance/rust-small-string-optimization-allocs-per-extraction.webp){: width="1200" height="700" }
 
 216,000 allocations per pass collapse to 3,715 - those are the 1.7 percent of spans longer than 24 bytes that still spill to the heap, plus the `Vec` growth for the output batch itself. Everything else is stack memory that was already reserved.
 
@@ -103,7 +103,7 @@ One caveat worth stating: this does not make allocation *free* code fast, it mak
 
 Allocation counts are a means; the user-visible number is the sidecar's tail latency, because the ranking service waits on it in the critical path:
 
-![Bar chart: p99 extraction latency drops from 7.9 ms with std String to 2.6 ms with compact_str, clearing the 5 ms SLO line](/assets/img/posts/performance/rust-small-string-optimization-p99-extraction.webp)
+![Bar chart: p99 extraction latency drops from 7.9 ms with std String to 2.6 ms with compact_str, clearing the 5 ms SLO line](/assets/img/posts/performance/rust-small-string-optimization-p99-extraction.webp){: width="1200" height="700" }
 
 The 7.9 ms p99 on the std arm came from allocator lock contention: when the writer pool bursted, extraction threads queued behind each other inside `malloc`, and the tail blew straight through the 5 ms SLO. With 98 percent of those lock acquisitions gone, p99 settled at 2.6 ms and p50 dropped from 1.1 ms to 0.7 ms. The SLO line on the chart is no longer decoration.
 

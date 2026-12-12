@@ -29,7 +29,7 @@ Everything comes from `git log --first-parent` of this repository at `6af30a2`. 
 
 ## Agents are not the bottleneck; the merge wait is
 
-![Horizontal bar chart of 42 agent pull requests sorted by lead time on a log scale from 6 minutes to a week. Each bar is blue for job created to last agent commit and orange for last commit to merge. Most bars are mostly orange. Medians: agent 0.8 h, waiting 2.1 h, lead time 7.7 h.](/assets/img/posts/ai/ai-native-sdlc-agent-prs-measured-lead-time.webp)
+![Horizontal bar chart of 42 agent pull requests sorted by lead time on a log scale from 6 minutes to a week. Each bar is blue for job created to last agent commit and orange for last commit to merge. Most bars are mostly orange. Medians: agent 0.8 h, waiting 2.1 h, lead time 7.7 h.](/assets/img/posts/ai/ai-native-sdlc-agent-prs-measured-lead-time.webp){: width="1500" height="1054" }
 
 | | median | p90 | max |
 |---|---|---|---|
@@ -48,7 +48,7 @@ So in an AI-native SDLC the time to optimise is not the agent's. A faster model 
 
 ## Main went red three times, and no agent branch was red
 
-![Three rows of 48 cells, one per merge, oldest on the left. Top row: main after the merge under its own tools/test.sh, green except for three red cells on 26 and 28 November. Middle row: main after the merge under today's 20 pre-build gates, red for most early-November merges. Bottom row: the PR branch tips under today's gates, the same pattern.](/assets/img/posts/ai/ai-native-sdlc-agent-prs-measured-gate-replay.webp)
+![Three rows of 48 cells, one per merge, oldest on the left. Top row: main after the merge under its own tools/test.sh, green except for three red cells on 26 and 28 November. Middle row: main after the merge under today's 20 pre-build gates, red for most early-November merges. Bottom row: the PR branch tips under today's gates, the same pattern.](/assets/img/posts/ai/ai-native-sdlc-agent-prs-measured-gate-replay.webp){: width="1500" height="718" }
 
 **Under its own rules, main was green after 45 of the 48 merges.** A green full run of `tools/test.sh` took a median 35 seconds on this machine. The three red merges made two red windows:
 
@@ -81,7 +81,7 @@ That is the self-improvement (RSI) part of an AI-native SDLC, and it works witho
 
 ## Where Hive fits
 
-![Screenshot of the hivefleet.dev home page at 1440 by 900: the Hive heading "The agent harness that improves your projects, and itself", the one-line curl install command, and a preview of the Hive console with sessions.](/assets/img/posts/ai/ai-native-sdlc-agent-prs-measured-hivefleet.webp)
+![Screenshot of the hivefleet.dev home page at 1440 by 900: the Hive heading "The agent harness that improves your projects, and itself", the one-line curl install command, and a preview of the Hive console with sessions.](/assets/img/posts/ai/ai-native-sdlc-agent-prs-measured-hivefleet.webp){: width="1440" height="900" }
 
 Every pull request in this post went through [Hive](https://hivefleet.dev/). It is open source (MIT), runs on your own machine as one binary, and works with the model provider you choose. The parts this blog's history shows are the ones its [documentation](https://hivefleet.dev/docs/sdlc/) describes:
 

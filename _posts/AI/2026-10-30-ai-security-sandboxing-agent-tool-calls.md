@@ -12,7 +12,7 @@ tags: [ai-security, sandboxing, agents, secrets, llm, isolation, egress, policy,
 
 Your coding agent decides to "debug" a failing test by printing `os.environ`. Your support agent, asked to summarize a ticket, helpfully includes the API key the customer pasted into it. Nobody wrote an attack; the model just reached for whatever was in reach. In the [previous post on prompt injection defenses]({% post_url AI/2026-10-29-ai-security-prompt-injection-defenses-agents %}) we covered how to stop an attacker from *talking* your agent into misbehaving. This post is about the layer underneath: when the agent - tricked, confused, or simply wrong - does try to call a tool, what stops that call from touching your secrets? The answer is sandboxing, and it works even when every defense above it has failed.
 
-![Poster-style blueprint titled Tool-Call Sandbox: five isolated vault chambers hold the tool calls fs.read, net.fetch, shell.exec and browser.open behind green outlines, while a fifth chamber labelled secrets.get glows red as a tamper claw fails to breach it, with keyhole vaults above each chamber and isolated network bubbles below.](/assets/img/posts/ai/ai-security-sandboxing-agent-tool-calls.webp)
+![Poster-style blueprint titled Tool-Call Sandbox: five isolated vault chambers hold the tool calls fs.read, net.fetch, shell.exec and browser.open behind green outlines, while a fifth chamber labelled secrets.get glows red as a tamper claw fails to breach it, with keyhole vaults above each chamber and isolated network bubbles below.](/assets/img/posts/ai/ai-security-sandboxing-agent-tool-calls.webp){: width="1400" height="840" }
 
 ## Why least privilege is not enough
 
@@ -28,7 +28,7 @@ The fix is to stop treating tool calls as function invocations and start treatin
 
 Every tool call should pass through the same pipeline, regardless of which tool it is:
 
-![Flow diagram of the six-step sandbox decision pipeline: the agent proposes a call with arguments and a reason, the call is risk-classified into read, write or egress, a sandbox schema is built from filesystem, network and environment rules, the call runs in an isolated sandbox, its result is scanned for leaks, and the gate decides commit or discard, with a dashed red arrow showing schema requests for the secrets vault denied by default and every decision landing in a signed audit log.](/assets/img/posts/ai/ai-security-sandbox-decision-flow.webp)
+![Flow diagram of the six-step sandbox decision pipeline: the agent proposes a call with arguments and a reason, the call is risk-classified into read, write or egress, a sandbox schema is built from filesystem, network and environment rules, the call runs in an isolated sandbox, its result is scanned for leaks, and the gate decides commit or discard, with a dashed red arrow showing schema requests for the secrets vault denied by default and every decision landing in a signed audit log.](/assets/img/posts/ai/ai-security-sandbox-decision-flow.webp){: width="1400" height="760" }
 
 1. **Propose.** The model emits a tool call: name, arguments, and (in a disciplined runtime) a reason. Treat all of it as untrusted input.
 2. **Classify.** Map the call to a risk band - read, write, or egress - based on the tool *and the arguments*. `fs.read` of `./src/main.rs` is a read; `fs.read` of `~/.ssh/id_rsa` is an egress attempt, because its only plausible use is to move that data somewhere.
@@ -41,7 +41,7 @@ The important property is that steps 2 through 6 are **deterministic code**, not
 
 ## The three layers that keep secrets out
 
-![Diagram of the three-layer secrets shield around a running tool: the inner chamber holds the tool with a read-only filesystem and no environment tokens; ring one is environment stripping, ring two is a syscall filter denying open and connect outside the jail, ring three is output scanning that redacts exfil payloads; three red attacker arrows labelled read ~/.aws, POST pastebin and cat /etc/secrets bounce off the outer ring.](/assets/img/posts/ai/ai-security-sandbox-secrets-shield.webp)
+![Diagram of the three-layer secrets shield around a running tool: the inner chamber holds the tool with a read-only filesystem and no environment tokens; ring one is environment stripping, ring two is a syscall filter denying open and connect outside the jail, ring three is output scanning that redacts exfil payloads; three red attacker arrows labelled read ~/.aws, POST pastebin and cat /etc/secrets bounce off the outer ring.](/assets/img/posts/ai/ai-security-sandbox-secrets-shield.webp){: width="1400" height="800" }
 
 ### Layer 1: Environment stripping
 

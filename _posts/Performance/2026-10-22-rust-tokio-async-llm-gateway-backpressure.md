@@ -99,7 +99,7 @@ Same pod (4 vCPU, 8 GiB), same model-runner stub, same closed-loop load generato
 | 2,000   | 4.2 s         | 610 ms            | 54 ms              | 0.4%         |
 | 4,000   | 46.0 s        | 7.3 s             | 58 ms              | 7.3%         |
 
-![Grouped bar chart of p99 added queueing delay on a log scale: unbounded grows from 41 ms to 46 s, bounded reaches 7.3 s, bounded with load shedding stays flat near 55 ms](/assets/img/posts/performance/rust-tokio-async-llm-gateway-backpressure.webp)
+![Grouped bar chart of p99 added queueing delay on a log scale: unbounded grows from 41 ms to 46 s, bounded reaches 7.3 s, bounded with load shedding stays flat near 55 ms](/assets/img/posts/performance/rust-tokio-async-llm-gateway-backpressure.webp){: width="1200" height="700" }
 
 The chart is log-scale because the honest linear version looks like the unbounded series eats the frame. That is the point: backpressure bugs do not show up as a gradual slowdown, they show up as a cliff you only find in production.
 

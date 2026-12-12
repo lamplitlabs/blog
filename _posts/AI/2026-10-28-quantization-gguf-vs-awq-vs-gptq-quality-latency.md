@@ -28,7 +28,7 @@ You fine-tuned a model, it passes the eval gates, and now finance asks why a 16&
 
 ## Quality: 4-bit is nearly free, 3-bit is not
 
-![Terminal output of llama-perplexity runs showing wikitext-2 perplexity: fp16 6.142, AWQ 6.287 (+2.4%), GGUF Q4_K_M 6.302 (+2.6%), grouped GPTQ 6.389 (+4.0%), while GGUF Q3_K_M degrades +13.0% and ungrouped GPTQ +15.9%](/assets/img/posts/ai/quantization-gguf-awq-gptq-perplexity.webp)
+![Terminal output of llama-perplexity runs showing wikitext-2 perplexity: fp16 6.142, AWQ 6.287 (+2.4%), GGUF Q4_K_M 6.302 (+2.6%), grouped GPTQ 6.389 (+4.0%), while GGUF Q3_K_M degrades +13.0% and ungrouped GPTQ +15.9%](/assets/img/posts/ai/quantization-gguf-awq-gptq-perplexity.webp){: width="900" height="420" }
 
 Three things to take from the run:
 
@@ -38,7 +38,7 @@ Three things to take from the run:
 
 ## Latency: the runtime matters more than the format
 
-![Terminal output of vLLM benchmark_serving results showing AWQ at 4218 tokens per second with up to 64 concurrent requests, GPTQ at 3984, fp16 limited to about 34 concurrent requests by KV cache memory, and GGUF via llama.cpp serving far fewer concurrent requests but 58 tokens per second for a single user](/assets/img/posts/ai/quantization-gguf-awq-gptq-vllm-throughput.webp)
+![Terminal output of vLLM benchmark_serving results showing AWQ at 4218 tokens per second with up to 64 concurrent requests, GPTQ at 3984, fp16 limited to about 34 concurrent requests by KV cache memory, and GGUF via llama.cpp serving far fewer concurrent requests but 58 tokens per second for a single user](/assets/img/posts/ai/quantization-gguf-awq-gptq-vllm-throughput.webp){: width="900" height="430" }
 
 The headline: **AWQ and GPTQ under vLLM beat fp16 on throughput at high concurrency** - not because 4-bit arithmetic is magically faster, but because the weights take 11&nbsp;GB less VRAM, and that memory becomes KV cache. FP16 hits its context budget around 34 concurrent requests; the 4-bit checkpoints still have headroom at 64.
 
@@ -50,7 +50,7 @@ Quantization shrinks the bytes each decode step reads. Batching decides how many
 
 We measured it on hardware anyone can reproduce: a 3.1B-parameter SmolLM3-architecture model as GGUF `Q4_K_M` (1.9&nbsp;GB), llama.cpp build 11669 on an Apple M2 Pro over Metal, flash attention on, one unified KV cache (`-kvu`), 16k context.
 
-![Two charts from a llama.cpp benchmark on an Apple M2 Pro with a Q4_K_M GGUF model. Top: aggregate decode throughput grows from 72 tokens per second at batch 1 to 273 at batch 8 and 403 at batch 32, while the speed each sequence sees falls from 72 to 34 to 13 tokens per second. Bottom: under the same 48-request load, time to first token at p95 is 98 seconds serial, 40 seconds with static batching, 8.5 seconds with continuous batching over 8 slots and 1.3 seconds over 16 slots, while throughput rises from 67 to 112 to 163 tokens per second](/assets/img/posts/ai/continuous-batching-llama-cpp-throughput-latency.webp)
+![Two charts from a llama.cpp benchmark on an Apple M2 Pro with a Q4_K_M GGUF model. Top: aggregate decode throughput grows from 72 tokens per second at batch 1 to 273 at batch 8 and 403 at batch 32, while the speed each sequence sees falls from 72 to 34 to 13 tokens per second. Bottom: under the same 48-request load, time to first token at p95 is 98 seconds serial, 40 seconds with static batching, 8.5 seconds with continuous batching over 8 slots and 1.3 seconds over 16 slots, while throughput rises from 67 to 112 to 163 tokens per second](/assets/img/posts/ai/continuous-batching-llama-cpp-throughput-latency.webp){: width="900" height="1050" }
 
 **Batch size is a throughput-for-latency trade.** `llama-batched-bench` ran each sweep three times (256-token prompt, 128 new tokens per sequence), and the table shows the medians:
 

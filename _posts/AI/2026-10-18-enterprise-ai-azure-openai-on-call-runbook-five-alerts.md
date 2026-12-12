@@ -28,7 +28,7 @@ So the runbook is organised by *alert*, not by HTTP status.
 
 Everything else is a dashboard tile, not a page. These five wake someone up.
 
-![Table of five Azure OpenAI alerts with page counts and MTTR before and after the runbook: 429 ratio 41 to 12 minutes, content filter spike 58 to 19, p95 TTFT 63 to 25, model version mismatch 190 to 35, cost burn 120 to 40, overall 74 to 23 minutes](/assets/img/posts/ai/azure-openai-on-call-runbook-alerts-mttr.webp)
+![Table of five Azure OpenAI alerts with page counts and MTTR before and after the runbook: 429 ratio 41 to 12 minutes, content filter spike 58 to 19, p95 TTFT 63 to 25, model version mismatch 190 to 35, cost burn 120 to 40, overall 74 to 23 minutes](/assets/img/posts/ai/azure-openai-on-call-runbook-alerts-mttr.webp){: width="1400" height="900" }
 _Pages per alert and MTTR over 8 weeks before and after the runbook. Same five-person rota, same PagerDuty service._
 
 ### 1. 429 ratio above 5% for 5 minutes

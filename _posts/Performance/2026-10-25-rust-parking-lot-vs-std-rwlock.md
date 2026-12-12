@@ -22,7 +22,7 @@ The service keeps a `RwLock<ConfigSnapshot>` behind `Arc`. Every request acquire
 
 Both have identical call sites (`lock.read().unwrap()` for std, `lock.read()` for parking_lot), so the benchmark isolates the lock implementation, not the API.
 
-![Grouped bar chart comparing std::sync and parking_lot RwLock on p99 latency and throughput: parking_lot drops p99 from 418 ns to 183 ns (-56%) and lifts throughput from 22.6 to 40.1 million operations per second (+77%) with eight reader threads](/assets/img/posts/performance/rust-parking-lot-vs-std-rwlock-throughput.webp)
+![Grouped bar chart comparing std::sync and parking_lot RwLock on p99 latency and throughput: parking_lot drops p99 from 418 ns to 183 ns (-56%) and lifts throughput from 22.6 to 40.1 million operations per second (+77%) with eight reader threads](/assets/img/posts/performance/rust-parking-lot-vs-std-rwlock-throughput.webp){: width="1200" height="675" }
 
 *Same workload, 8 readers: parking_lot cuts p99 lock latency from 418 ns to 183 ns (-56%) and lifts total throughput from 22.6 to 40.1 M ops/s (+77%).*
 
@@ -32,7 +32,7 @@ Both have identical call sites (`lock.read().unwrap()` for std, `lock.read()` fo
 
 `parking_lot` keeps the wait queue in userspace and uses *hand-over-hand* wakeup: each woken reader directly wakes the next batch of readers while it still holds the cache line, so a read-unlock cascades without a kernel round-trip per waiter. The lock word is also one `u8`-tagged `AtomicUsize` instead of the OS struct, so the uncontended fast path is a single compare-and-swap.
 
-![Line chart of time per ten thousand read-lock acquisitions against reader thread count: std::sync RwLock plateaus at 296 ns from two threads onward while parking_lot stays near 97 ns all the way to sixteen threads](/assets/img/posts/performance/rust-parking-lot-vs-std-rwlock-thread-scaling.webp)
+![Line chart of time per ten thousand read-lock acquisitions against reader thread count: std::sync RwLock plateaus at 296 ns from two threads onward while parking_lot stays near 97 ns all the way to sixteen threads](/assets/img/posts/performance/rust-parking-lot-vs-std-rwlock-thread-scaling.webp){: width="1200" height="675" }
 
 *Time per 10k acquisitions as readers scale: `std::sync` hits a 296 ns plateau at 2 threads; `parking_lot` holds ~97 ns out to 16 threads, 3.0x faster at the plateau.*
 

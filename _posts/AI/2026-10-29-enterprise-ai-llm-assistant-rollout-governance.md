@@ -18,7 +18,7 @@ This post lays out the governance model that works in practice: a four-stage rol
 
 ## The rollout pipeline
 
-![Diagram of a four-stage LLM assistant rollout pipeline - sandbox, pilot, scale and fleet - where each stage shows its scope, its data boundary and its exit gate, with one shared control plane for identity, policy, budgets, audit log and eval gates underneath](/assets/img/headers/ai/enterprise-ai-llm-assistant-rollout.webp)
+![Diagram of a four-stage LLM assistant rollout pipeline - sandbox, pilot, scale and fleet - where each stage shows its scope, its data boundary and its exit gate, with one shared control plane for identity, policy, budgets, audit log and eval gates underneath](/assets/img/headers/ai/enterprise-ai-llm-assistant-rollout.webp){: width="1200" height="630" }
 
 Each stage has an owner, a data boundary and an exit gate. Nothing moves to the next stage on enthusiasm; it moves on evidence.
 
@@ -36,7 +36,7 @@ The mistake that kills most enterprise AI programmes is letting every team build
 
 Instead, every assistant request travels one path, and the controls sit on that path:
 
-![Architecture diagram of an enterprise LLM assistant request path - user, gateway, assistant, LLM provider and internal tools - with numbered control points for identity, policy and budget checks, response re-scanning and egress-controlled tool calls, all tapped into a signed audit log and a shared control plane](/assets/img/posts/ai/enterprise-ai-assistant-request-path.webp)
+![Architecture diagram of an enterprise LLM assistant request path - user, gateway, assistant, LLM provider and internal tools - with numbered control points for identity, policy and budget checks, response re-scanning and egress-controlled tool calls, all tapped into a signed audit log and a shared control plane](/assets/img/posts/ai/enterprise-ai-assistant-request-path.webp){: width="1200" height="620" }
 
 - **Identity first.** The user's SSO identity is attached before any data moves. Every decision downstream - what the assistant may retrieve, which tools it may call, which models it may use - is a function of who asked and what they are allowed to see. An anonymous assistant is an unauditable assistant.
 - **A gateway that decides, not forwards.** Every call passes a policy check (is this tool allowed for this data class? is this host on the allowlist?) and a budget check (has this team burned its allocation?). Denied calls are logged with the reason, which is how you discover that the legal team's assistant is trying to read the HR corpus.
@@ -47,7 +47,7 @@ Instead, every assistant request travels one path, and the controls sit on that 
 
 The control plane keeps the fleet safe day to day. The eval gate decides when anything underneath it is allowed to change - a new model version, a rewritten system prompt, a new tool. The rule is simple: no promotion on vibes.
 
-![Screenshot-style panel of an eval gate decision for a held model promotion: candidate model-v5 against baseline model-v4 on 1,842 curated eval cases, accuracy up 0.4 percent within the noise band but the billing domain regressed 3.1 percent on refund intents and cost is up 18 percent, verdict HOLD in red with a signed eval report logged](/assets/img/posts/ai/enterprise-ai-assistant-eval-gate.webp)
+![Screenshot-style panel of an eval gate decision for a held model promotion: candidate model-v5 against baseline model-v4 on 1,842 curated eval cases, accuracy up 0.4 percent within the noise band but the billing domain regressed 3.1 percent on refund intents and cost is up 18 percent, verdict HOLD in red with a signed eval report logged](/assets/img/posts/ai/enterprise-ai-assistant-eval-gate.webp){: width="1200" height="620" }
 
 The picture shows a real-shaped decision: a candidate model that looks fine in aggregate (+0.4% accuracy, inside the noise band) but regresses 3.1% on refund intents in the billing domain and costs 18% more per token. The aggregate number would have waved it through. The per-domain breakdown holds it, and the fleet stays on the old version until the refund-intent regression is fixed and re-run.
 

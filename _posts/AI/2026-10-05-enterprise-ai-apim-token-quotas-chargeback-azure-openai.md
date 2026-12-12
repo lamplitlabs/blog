@@ -69,6 +69,8 @@ Three things to note:
 - `estimate-prompt-tokens="true"` rejects a request *before* forwarding it when the estimated prompt alone would exceed the remaining budget, so a runaway batch job never reaches the deployment.
 - `llm-emit-token-metric` writes prompt, completion and total tokens to Application Insights with the dimensions you choose. `Subscription` is the chargeback key.
 
+The limit is not a hard ceiling under concurrency. The policy admits a call on the estimated prompt and bills the completion when the reply arrives, so every call already in flight when the counter crosses the limit still lands on it: a team can overshoot by up to calls in flight × `max_tokens`. When I measured that rule on a gateway in front of a local model, 16 parallel calls overspent a 40,000-token budget by 13%, and only reserving `max_tokens` at admission held it ([Token Budgets That Hold Under Concurrency](/posts/enterprise-ai-token-budgets-concurrency-measured/)). For chargeback, set each team's limit below its hard cap by that margin, and keep `max_tokens` ceilings low.
+
 ![Screenshot of the Azure portal API Management policy editor for the azure-openai API, showing the inbound llm-token-limit policy with a 2,000,000 tokens-per-minute limit keyed on Subscription.Id, llm-emit-token-metric writing to the llm-usage namespace, and the subscriptions table where eng-runbooks is at 99 percent of its allowance and throttled while hr-copilot, support-assistant and finance-summary stay active](/assets/img/posts/ai/enterprise-ai-apim-token-quota-setup.webp){: width="1400" height="820" }
 
 *The setup in the Azure portal: the `llm-token-limit` and `llm-emit-token-metric` policies on the `azure-openai` API's inbound section, next to the per-subscription usage table where `eng-runbooks` has hit 99% of its 2M TPM allowance and is throttled while the other teams are unaffected.*
@@ -139,3 +141,4 @@ The hard part of enterprise AI is rarely the model call. It is making a shared, 
 - [Handling Azure OpenAI 429s with retry in .NET](/posts/azure-openai-429-rate-limit-retry-dotnet/)
 - [Azure OpenAI token cost: counting before you spend](/posts/azure-openai-token-counting-cost-dotnet/)
 - [Enterprise AI: Governance as Code for Azure OpenAI - Azure Policy Guardrails and Budget Alerts](/posts/enterprise-ai-azure-policy-governance-as-code-azure-openai/) - the subscription-level guardrails that sit underneath the APIM quotas.
+- [Enterprise AI: Token Budgets That Hold Under Concurrency - Measured on an LLM Gateway](/posts/enterprise-ai-token-budgets-concurrency-measured/) - how far concurrent calls overshoot a check-then-bill quota, and the reservation rule that holds it.

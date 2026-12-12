@@ -53,7 +53,7 @@ This is deliberately the measurement the microbenchmark *can't* give you: not ho
 
 ## The result: the curves lie on top of each other
 
-![Latency percentiles: fresh allocation vs sync.Pool at two load levels](/assets/img/posts/performance/go-sync-pool-http-p99-percentiles.webp)
+![Latency percentiles: fresh allocation vs sync.Pool at two load levels](/assets/img/posts/performance/go-sync-pool-http-p99-percentiles.webp){: width="990" height="550" }
 
 Read the numbers off the chart:
 
@@ -66,7 +66,7 @@ Read the numbers off the chart:
 
 The CDF makes it unmistakable. These two distributions are the same curve:
 
-![Latency CDF at 34k req/s — fresh vs pooled overlap almost exactly](/assets/img/posts/performance/go-sync-pool-http-p99-cdf.webp)
+![Latency CDF at 34k req/s — fresh vs pooled overlap almost exactly](/assets/img/posts/performance/go-sync-pool-http-p99-cdf.webp){: width="990" height="550" }
 
 There is no p99 win. The pooled variant is a hair faster at the far tail under heavy load (620 µs vs 725 µs at p99.9), and that gap is within run-to-run noise on a shared machine.
 

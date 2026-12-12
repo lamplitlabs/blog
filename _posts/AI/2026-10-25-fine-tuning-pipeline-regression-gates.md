@@ -17,7 +17,7 @@ A fine-tuning run is a build. It takes inputs (base weights, data, code, hyperpa
 
 This is the pipeline shape we converged on for the models behind our own tooling at Lamplit Labs. None of it needs a platform team; it needs the same discipline a CI pipeline has, applied to a longer build.
 
-![A fine-tuning pipeline with a manifest, frozen eval and regression gates](/assets/img/posts/ai/fine-tuning-pipeline-regression-gates.webp)
+![A fine-tuning pipeline with a manifest, frozen eval and regression gates](/assets/img/posts/ai/fine-tuning-pipeline-regression-gates.webp){: width="2400" height="1280" }
 
 ## Stage 1: snapshot the data, hash it, freeze it
 

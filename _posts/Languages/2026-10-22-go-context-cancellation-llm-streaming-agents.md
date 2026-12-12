@@ -95,7 +95,7 @@ I exercised the fixed service with a harness that abandons streams at random poi
 
 The screenshot below is the harness mid-run: abandoned sessions cancel their streams in about 3 ms, and the goroutine count returns to baseline between waves instead of ratcheting upward.
 
-![Terminal output of the Go context harness running 200 sessions with 30 percent abandoned mid-stream: 99.5 percent of abandons cancel within 50 milliseconds, p50 cancel latency 3.2 milliseconds, wasted tokens per abandon down from 412 to 8.8, goroutines at 43 against a 1,847 baseline before the fixes, and goleak reporting no leaks](/assets/img/posts/languages/go-context-cancellation-harness.webp)
+![Terminal output of the Go context harness running 200 sessions with 30 percent abandoned mid-stream: 99.5 percent of abandons cancel within 50 milliseconds, p50 cancel latency 3.2 milliseconds, wasted tokens per abandon down from 412 to 8.8, goroutines at 43 against a 1,847 baseline before the fixes, and goleak reporting no leaks](/assets/img/posts/languages/go-context-cancellation-harness.webp){: width="1100" height="760" }
 
 Two results were not obvious up front. The goroutine win came almost entirely from fix 3: each orphaned code-index lookup pinned a worker and its buffers for up to 11 seconds. And the audit fix mattered more than expected: a third of all turns end in abandonment on a coding assistant (users close the tab when the answer is visibly wrong), so "abandoned" is the common case, not the edge case — anything keyed to turn completion must survive cancellation.
 

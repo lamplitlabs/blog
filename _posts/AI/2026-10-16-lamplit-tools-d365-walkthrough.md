@@ -126,7 +126,7 @@ The task for the walkthrough: an integration that only reads customers and sales
 
 Open the **Trim** tab and drop the file on the upload area. The page confirms the file name, a toast reports `"d365-sample.edmx" uploaded successfully (6 KB)`, and the **Select Entities** combobox becomes active with the eight entity sets from the `EntityContainer` listed in file order.
 
-![EDMX Trimmer page after uploading d365-sample.edmx: the drop zone shows the file name with "Click or drag to replace", below it a "Select Entities" section with an empty "Choose an entity..." combobox, an "Exclude Selected" checkbox and a Trim button](/assets/img/posts/d365/edmx-tools-d365-1-trimmer-uploaded.webp)
+![EDMX Trimmer page after uploading d365-sample.edmx: the drop zone shows the file name with "Click or drag to replace", below it a "Select Entities" section with an empty "Choose an entity..." combobox, an "Exclude Selected" checkbox and a Trim button](/assets/img/posts/d365/edmx-tools-d365-1-trimmer-uploaded.webp){: width="1280" height="760" }
 _The trimmer right after upload. Nothing is selected yet; the combobox lists the entity sets, not the entity types._
 
 Two things worth noting at this step. The list shows **entity sets** (`CustomersV3`), because that is what you address in a URL, while the trimmed output will keep the matching **entity types** (`CustomerV3`) and everything they reference. And the **Exclude Selected** checkbox flips the meaning of the selection: unchecked means "keep only these", checked means "keep everything except these". For an integration that calls three sets out of hundreds, "keep only" is the right mode.
@@ -135,14 +135,14 @@ Two things worth noting at this step. The list shows **entity sets** (`Customers
 
 Open the combobox three times and pick `CustomersV3`, `SalesOrderHeadersV2` and `SalesOrderLinesV2`. Each pick is added as a row under the combobox, and the combobox stays available for more.
 
-![EDMX Trimmer with three selected entity rows, CustomersV3, SalesOrderHeadersV2 and SalesOrderLinesV2, listed under the Choose an entity combobox, Exclude Selected unchecked, Trim button below](/assets/img/posts/d365/edmx-tools-d365-2-trimmer-selected.webp)
+![EDMX Trimmer with three selected entity rows, CustomersV3, SalesOrderHeadersV2 and SalesOrderLinesV2, listed under the Choose an entity combobox, Exclude Selected unchecked, Trim button below](/assets/img/posts/d365/edmx-tools-d365-2-trimmer-selected.webp){: width="1280" height="760" }
 _Three sets selected in keep mode. Order does not matter; the output keeps the schema's original order._
 
 ## 3. Trimmer, after Trim
 
 Click **Trim**. A toast says `EDMX trimmed successfully!` and a **Download Trimmed File** button appears next to Trim. The download is named `trimmedMetadata.xml`.
 
-![EDMX Trimmer after clicking Trim: the same three selected rows, and a new "Download Trimmed File" button beside the Trim button](/assets/img/posts/d365/edmx-tools-d365-3-trimmer-result.webp)
+![EDMX Trimmer after clicking Trim: the same three selected rows, and a new "Download Trimmed File" button beside the Trim button](/assets/img/posts/d365/edmx-tools-d365-3-trimmer-result.webp){: width="1280" height="760" }
 _The result state. The page does not change otherwise; the trimmed file is behind the download button._
 
 What came out, measured on the downloaded file:
@@ -161,7 +161,7 @@ The ratio is modest on a 6 KB sample because three of eight entities are large o
 
 Switch to the **Explore** tab and drop the same file (each tab holds its own upload). The combobox here lists `EntityType`s and `EnumType`s rather than sets. Pick `SalesOrderHeaderV2`.
 
-![EDMX Explorer showing SalesOrderHeaderV2 as a table with columns Name, Type, Nullable and Key: dataAreaId and SalesOrderNumber are Edm.String, not nullable, marked Key; the remaining rows such as OrderingCustomerAccountNumber, SalesOrderStatus and RequestedShippingDate are nullable with a dash in the Key column](/assets/img/posts/d365/edmx-tools-d365-4-explorer-entity.webp)
+![EDMX Explorer showing SalesOrderHeaderV2 as a table with columns Name, Type, Nullable and Key: dataAreaId and SalesOrderNumber are Edm.String, not nullable, marked Key; the remaining rows such as OrderingCustomerAccountNumber, SalesOrderStatus and RequestedShippingDate are nullable with a dash in the Key column](/assets/img/posts/d365/edmx-tools-d365-4-explorer-entity.webp){: width="1280" height="760" }
 _The Explorer answers the question you would otherwise grep for: which fields form the key, which are nullable, which are enums._
 
 This is the view to open before writing a `$filter`. It shows in one table that the key is composite (`dataAreaId` + `SalesOrderNumber`), that `SalesOrderStatus` is typed as the `SalesStatus` enum (so the filter needs `Microsoft.Dynamics.DataEntities.SalesStatus'Invoiced'`, not a string) and that `RequestedShippingDate` is `Edm.DateTimeOffset`. Pick an `EnumType` from the same combobox to see its members and values. The footer of the table counts what is shown (`9 of 9 properties`), and a property filter box narrows the list on the 200-column entities.
@@ -170,7 +170,7 @@ This is the view to open before writing a `$filter`. It shows in one table that 
 
 The **JSON** tab converts the EDMX to an OpenAPI 3.0.3 document. Drop the file, click **Convert to OpenAPI JSON**, and the result renders in a code panel with a **Download** button (`openapi.json`).
 
-![Convert to OpenAPI JSON page after conversion: a Download button and a code panel starting with openapi 3.0.3, info title OData Service, and the first path /CustomersV3 with a GET operation listCustomerV3 returning an array of CustomerV3 schema references](/assets/img/posts/d365/edmx-tools-d365-5-openapi-json.webp)
+![Convert to OpenAPI JSON page after conversion: a Download button and a code panel starting with openapi 3.0.3, info title OData Service, and the first path /CustomersV3 with a GET operation listCustomerV3 returning an array of CustomerV3 schema references](/assets/img/posts/d365/edmx-tools-d365-5-openapi-json.webp){: width="1280" height="760" }
 _The OpenAPI output for the untrimmed file. Feed the trimmed file instead to get only the three sales paths._
 
 Measured on the downloaded `openapi.json` (11,611 bytes): 8 paths, one per entity set, each with a single `GET` list operation; 11 component schemas, one per `EntityType` plus one per `EnumType`. The property mapping is what you would expect: `Edm.Decimal` becomes `number`/`double`, `Edm.DateTimeOffset` becomes `string`/`date-time`, the key properties land in `required`. Each `EnumType` becomes its own schema with the member names as `enum` values (`SalesStatus` lists `None, Backorder, Delivered, Invoiced, Canceled`), but the enum-typed properties on the entities are emitted as plain `string` rather than a `$ref` to that schema. The output is good for documentation, Postman collections and quick client stubs; if you need strict enum validation on properties, wire the `$ref` in yourself. The **YAML** tab produces the same document in YAML.

@@ -33,7 +33,7 @@ Everything is in this blog's repository under `scripts/rust-hashdos/`. It is one
 
 The first benchmark inserts one million seeded random keys, then looks each one up once. It runs once with `u64` keys and once with string ids shaped like `doc_` plus 16 hex digits.
 
-![Bar chart of nanoseconds per HashMap insert and per lookup hit for 1,000,000 keys on an Apple M2 Pro, rustc 1.95.0, median of 5 runs. u64 keys, insert then lookup: std SipHash 60.4 and 28.0 ns, FxHash 22.8 and 6.9, FxHash with seed 22.6 and 7.3, foldhash 23.3 and 7.7, aHash 24.9 and 9.3. String ids: SipHash 119.8 and 48.5, FxHash 73.1 and 25.0, FxHash with seed 74.2 and 25.0, foldhash 78.9 and 25.0, aHash 81.4 and 28.8.](/assets/img/posts/performance/rust-hashmap-hasher-hashdos-benign.webp)
+![Bar chart of nanoseconds per HashMap insert and per lookup hit for 1,000,000 keys on an Apple M2 Pro, rustc 1.95.0, median of 5 runs. u64 keys, insert then lookup: std SipHash 60.4 and 28.0 ns, FxHash 22.8 and 6.9, FxHash with seed 22.6 and 7.3, foldhash 23.3 and 7.7, aHash 24.9 and 9.3. String ids: SipHash 119.8 and 48.5, FxHash 73.1 and 25.0, FxHash with seed 74.2 and 25.0, foldhash 78.9 and 25.0, aHash 81.4 and 28.8.](/assets/img/posts/performance/rust-hashmap-hasher-hashdos-benign.webp){: width="1500" height="800" }
 
 | 1,000,000 keys | insert, ns/key | lookup hit, ns/key |
 |---|---:|---:|
@@ -54,7 +54,7 @@ FxHash hashes a `u64` with one step, `hash = (hash + k) * K`, and then rotates t
 
 Now add a secret seed: `(seed + k_i) * K = seed * K + i + 1`. The seed adds the same constant to every product, so the crafted keys still differ only in their lowest bits. They land in one bucket with one tag (or two, if the addition happens to carry into the bucket bits). That bucket is a different one in every process, but that doesn't matter: the attacker never needs to know where it is. The `keys` command prints this directly. Below it is round 1 of the insert benchmark with 20,000 keys:
 
-![Terminal output from the hashdos benchmark. The keys command lists the first 5 crafted keys: plain FxHash gives hashes 0x0000000004000000, 0x0000000008000000 and so on, all with low 16 bits 0 and tag 0x00, and FxHash with a random seed gives hashes that differ only in the middle bits, with the same low 16 bits 15897 and tag 0x11 for every key. Then 20,000 inserts per hasher: random keys take 0.3 to 0.9 ms everywhere, crafted keys take 177.9 ms with FxHash and 182.3 ms with seeded FxHash, while SipHash, foldhash and aHash stay at 0.30 to 0.82 ms.](/assets/img/posts/performance/rust-hashmap-hasher-hashdos-keys-terminal.webp)
+![Terminal output from the hashdos benchmark. The keys command lists the first 5 crafted keys: plain FxHash gives hashes 0x0000000004000000, 0x0000000008000000 and so on, all with low 16 bits 0 and tag 0x00, and FxHash with a random seed gives hashes that differ only in the middle bits, with the same low 16 bits 15897 and tag 0x11 for every key. Then 20,000 inserts per hasher: random keys take 0.3 to 0.9 ms everywhere, crafted keys take 177.9 ms with FxHash and 182.3 ms with seeded FxHash, while SipHash, foldhash and aHash stay at 0.30 to 0.82 ms.](/assets/img/posts/performance/rust-hashmap-hasher-hashdos-keys-terminal.webp){: width="1500" height="536" }
 
 Building the keys needs no access to the process and no timing measurements, only the constant from the crate's source. That breaks one assumption that is easy to make: that "FxHash with a random seed" is a cheap HashDoS defence. Against this key family it gave no protection at all. `rustc_hash::FxRandomState` (behind the crate's `rand` feature) builds its hasher the same way, with a random starting value, so the same keys should defeat it too. I didn't build that feature here, so that part is reasoning, not a measurement.
 
@@ -64,7 +64,7 @@ foldhash and aHash mix a secret into the multiplication itself (foldhash compute
 
 When every key lands in the same place, inserting `n` keys costs about `n²/2` probes. Doubling `n` should take four times as long, and it does:
 
-![Log-scale line chart of the total time to insert n crafted u64 keys into a HashSet, for n from 1,000 to 50,000, on an Apple M2 Pro, median of 5 runs. FxHash goes from 0.49 ms at 1,000 keys to 43.9 ms at 10,000 and 1,145 ms at 50,000. FxHash with a random seed follows the same line and ends at 1,257 ms. SipHash ends at 1.96 ms, aHash at 0.74 ms and foldhash at 0.71 ms, the same as their dashed lines for random keys.](/assets/img/posts/performance/rust-hashmap-hasher-hashdos-attack-scaling.webp)
+![Log-scale line chart of the total time to insert n crafted u64 keys into a HashSet, for n from 1,000 to 50,000, on an Apple M2 Pro, median of 5 runs. FxHash goes from 0.49 ms at 1,000 keys to 43.9 ms at 10,000 and 1,145 ms at 50,000. FxHash with a random seed follows the same line and ends at 1,257 ms. SipHash ends at 1.96 ms, aHash at 0.74 ms and foldhash at 0.71 ms, the same as their dashed lines for random keys.](/assets/img/posts/performance/rust-hashmap-hasher-hashdos-attack-scaling.webp){: width="1500" height="900" }
 
 | Keys inserted | FxHash, random | FxHash, crafted | FxHash + seed, crafted | SipHash, crafted | foldhash, crafted | aHash, crafted |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -80,7 +80,7 @@ The damage doesn't stop once the map is built. After 50,000 crafted keys, each l
 
 I sampled 4 seconds of a loop that keeps rebuilding the 20,000-key set, using the macOS `sample` tool from the [Rust profiling guide](/posts/rust-profiling-practical-guide-sample-flamegraph/) and its scripts:
 
-![Two flame graphs of the hashdos spin command, sampled for 4 seconds at 1 ms on an Apple M2 Pro. With FxHash, 94 percent of the samples are inside hashbrown HashMap insert itself and only a thin slice is reserve_rehash, because every insert probes one long chain of slots. With foldhash on the same keys, 56 percent of the samples are in reserve_rehash, the table growing, and the rest in insert, the normal profile of filling a hash table.](/assets/img/posts/performance/rust-hashmap-hasher-hashdos-flamegraphs.webp)
+![Two flame graphs of the hashdos spin command, sampled for 4 seconds at 1 ms on an Apple M2 Pro. With FxHash, 94 percent of the samples are inside hashbrown HashMap insert itself and only a thin slice is reserve_rehash, because every insert probes one long chain of slots. With foldhash on the same keys, 56 percent of the samples are in reserve_rehash, the table growing, and the rest in insert, the normal profile of filling a hash table.](/assets/img/posts/performance/rust-hashmap-hasher-hashdos-flamegraphs.webp){: width="1448" height="684" }
 
 With FxHash, 2,867 of 3,062 samples (94%) sit in `HashMap::insert` itself, with nothing below it: the CPU is comparing tags and keys along one chain. With foldhash, the larger share (1,645 of 2,919 samples, 56%) is `reserve_rehash`, the table growing, which is what filling any hash table looks like. If a production flame graph shows `insert` or `find` this wide on keys that came from a request, check the hasher before you tune anything else.
 

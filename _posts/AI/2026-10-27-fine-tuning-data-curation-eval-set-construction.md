@@ -17,7 +17,7 @@ This post is the missing prequel: how to curate the training corpus and build th
 
 The curation pipeline has three stages between raw exports and anything a trainer touches: scrub, dedup, and label. Only after those does the split happen, and the split is the part everyone gets wrong.
 
-![Pipeline diagram showing raw exports flowing through PII scrub, dedup, and task labeling into a curated training pool, then a stratified split carving off a frozen golden eval set that trainers never see](/assets/img/posts/ai/fine-tuning-data-curation-eval-set-construction.webp)
+![Pipeline diagram showing raw exports flowing through PII scrub, dedup, and task labeling into a curated training pool, then a stratified split carving off a frozen golden eval set that trainers never see](/assets/img/posts/ai/fine-tuning-data-curation-eval-set-construction.webp){: width="1280" height="630" }
 
 The ordering matters. Scrub before dedup, because PII-normalized records dedup better (two tickets that differ only in a customer name collapse into one). Label before split, because the split is stratified on the labels. And the split is last, because everything upstream of it is allowed to touch every record, while everything downstream is not.
 

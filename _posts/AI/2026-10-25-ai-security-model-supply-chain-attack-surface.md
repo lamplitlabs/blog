@@ -27,7 +27,7 @@ The ML supply chain has more moving parts than the software one because a model 
 
 **Eval harnesses are privileged code.** Your evaluation script reads the secret test set, runs with your credentials, and its number decides whether a model ships. A "helpful" eval utility pulled from a hub or a copied repository is code execution with access to your most sensitive assets, and it runs before any of your inference-time defences exist. The blast radius of a compromised eval is not a wrong answer; it is a leaked test set and a green checkmark on a poisoned model.
 
-![The ML supply chain with the attack surface at each hop](/assets/img/posts/ai/ai-supply-chain-attack-surface.webp)
+![The ML supply chain with the attack surface at each hop](/assets/img/posts/ai/ai-supply-chain-attack-surface.webp){: width="2400" height="1200" }
 
 The diagram is the argument: your inference-time controls (the red team, the output filters, the guardrails) all sit *after* the point where weights, data and eval code were already loaded and executed on your hardware. Defending the last hop while the first three are unauthenticated is locking the front door of a house you built from untraceable parts.
 

@@ -20,7 +20,7 @@ Above the result are three tabs, **Cosine Similarity**, **Dot Product** and **Eu
 
 Here is the page with two eight-dimensional vectors that differ by a few hundredths in each position, the kind of pair you get from embedding a sentence and a lightly edited copy of it:
 
-![Screenshot of the Lamplit Labs Embedding Visualizer with two eight-dimensional vectors pasted into Vector A and Vector B, the Cosine Similarity tab selected, a similarity score of 0.9961 highlighted in green, both vectors reported as 8 dimensions, and the magnitudes of A and B shown beneath the score](/assets/img/posts/ai/embedding-visualizer-cosine-near-duplicate.webp)
+![Screenshot of the Lamplit Labs Embedding Visualizer with two eight-dimensional vectors pasted into Vector A and Vector B, the Cosine Similarity tab selected, a similarity score of 0.9961 highlighted in green, both vectors reported as 8 dimensions, and the magnitudes of A and B shown beneath the score](/assets/img/posts/ai/embedding-visualizer-cosine-near-duplicate.webp){: width="1400" height="900" }
 
 Cosine similarity comes out at 0.9961. The score is coloured by range, green above 0.8, amber between 0.5 and 0.8 and red below, which maps reasonably onto "near duplicate", "related" and "probably not what you want" for most sentence-embedding models.
 
@@ -34,7 +34,7 @@ The tabs are not three views of the same number, and the reason to have all thre
 
 The second screenshot replaces Vector B with a vector that points in a different direction, with the Euclidean tab selected:
 
-![Screenshot of the Embedding Visualizer with the Euclidean Distance tab selected, Vector B replaced with an unrelated eight-dimensional vector, a distance of 1.9368 shown in the result card and the two arrows on the canvas pointing in clearly different directions](/assets/img/posts/ai/embedding-visualizer-euclidean-unrelated.webp)
+![Screenshot of the Embedding Visualizer with the Euclidean Distance tab selected, Vector B replaced with an unrelated eight-dimensional vector, a distance of 1.9368 shown in the result card and the two arrows on the canvas pointing in clearly different directions](/assets/img/posts/ai/embedding-visualizer-euclidean-unrelated.webp){: width="1400" height="900" }
 
 Distance is 1.9368 here against 0.1000 for the near-duplicate pair; switching back to the cosine tab gives -0.3784. Seeing both for the same pair is the quickest way to internalise that a threshold of 0.8 means something completely different depending on which tab your production code is implicitly on.
 
@@ -42,7 +42,7 @@ Distance is 1.9368 here against 0.1000 for the near-duplicate pair; switching ba
 
 The error you will hit most often in practice is not a subtle score. It is two vectors from two different models, or the same model at two different `dimensions` settings, being compared as if they were compatible. The tool refuses and says why:
 
-![Screenshot of the Embedding Visualizer showing Vector A with 8 dimensions and Vector B with 6 dimensions, the result card replaced by the message "Vectors must have the same dimensions" and each input annotated with the dimension count that does not match the other](/assets/img/posts/ai/embedding-visualizer-dimension-mismatch.webp)
+![Screenshot of the Embedding Visualizer showing Vector A with 8 dimensions and Vector B with 6 dimensions, the result card replaced by the message "Vectors must have the same dimensions" and each input annotated with the dimension count that does not match the other](/assets/img/posts/ai/embedding-visualizer-dimension-mismatch.webp){: width="1400" height="900" }
 
 A vector store will usually reject the insert too, but it does so with a stack trace at indexing time, long after the embedding call that produced the wrong width. Pasting one row from the store and one fresh embedding from the client into the visualizer confirms in a few seconds whether the two sides of the pipeline agree on width.
 

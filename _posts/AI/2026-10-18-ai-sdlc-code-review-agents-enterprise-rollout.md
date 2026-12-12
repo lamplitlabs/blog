@@ -75,7 +75,7 @@ Gate 3 is where the enterprise pushback comes. A blocking review from a non-huma
 
 ## The eight-week numbers
 
-![Bar chart of AI code-review agent comment acceptance rate rising from 38 percent in week one to 41, 52, 61, 70, 74, 77 and 79 percent by week eight, with a red line showing escaped defects per 100 merged PRs falling from 6.1 to 5.9, 5.2, 4.3, 3.4, 3.0, 2.7 and 2.6 over the same weeks; a caption notes that the policy file and blocking versus advisory split landed in week three and the organisation-wide default in week six](/assets/img/posts/ai/code-review-agent-rollout-acceptance-escaped-defects.webp)
+![Bar chart of AI code-review agent comment acceptance rate rising from 38 percent in week one to 41, 52, 61, 70, 74, 77 and 79 percent by week eight, with a red line showing escaped defects per 100 merged PRs falling from 6.1 to 5.9, 5.2, 4.3, 3.4, 3.0, 2.7 and 2.6 over the same weeks; a caption notes that the policy file and blocking versus advisory split landed in week three and the organisation-wide default in week six](/assets/img/posts/ai/code-review-agent-rollout-acceptance-escaped-defects.webp){: width="1200" height="700" }
 
 Two numbers, reviewed every Friday across all participating repositories:
 

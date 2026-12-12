@@ -178,7 +178,7 @@ return 0;
 
 Two eval jobs run on every PR that touches `prompts/**` or `eval/**`. The first uses the recorded-response fake from the earlier post and is free; it catches schema and parsing breakage in under a minute. The second runs live against a pinned deployment, downloads the latest `main` report as the baseline, and applies the gate.
 
-![Screenshot of a GitHub Actions run for PR 482 named prompt-eval: the job list shows build-and-unit-tests and prompt-eval recorded passing, prompt-eval live with 120 cases and compare-with-baseline failing and publish-report skipped; the log pane shows the PromptEval table with exact 0.942, schema 1.000, judge 0.91 all ok, regressions 5 against a budget of 3 marked FAIL, cost 0.21 USD ok, and the error line prompt-eval gate failed](/assets/img/posts/ai/ai-sdlc-llm-eval-harness-ci-pipeline-run.webp)
+![Screenshot of a GitHub Actions run for PR 482 named prompt-eval: the job list shows build-and-unit-tests and prompt-eval recorded passing, prompt-eval live with 120 cases and compare-with-baseline failing and publish-report skipped; the log pane shows the PromptEval table with exact 0.942, schema 1.000, judge 0.91 all ok, regressions 5 against a budget of 3 marked FAIL, cost 0.21 USD ok, and the error line prompt-eval gate failed](/assets/img/posts/ai/ai-sdlc-llm-eval-harness-ci-pipeline-run.webp){: width="1200" height="720" }
 
 {% raw %}
 ```yaml
@@ -256,7 +256,7 @@ The report is also posted as a PR comment (the `publish-report` job in the scree
 
 We enabled the gate in week 2 of a ten-week window on a six-prompt customer-message classification service. The suite grew from 84 to 120 cases over the period as production misclassifications were turned into eval cases.
 
-![Combined chart over ten weeks: red bars show prompt regressions found in production per week falling from 9 before the gate to 0 by week 10, blue bars show PRs blocked by the eval gate at 1 to 4 per week after it was turned on in week 2, and a green line on the right axis shows the exact-match score on main rising from 0.91 to 0.96](/assets/img/posts/ai/ai-sdlc-llm-eval-harness-regressions-by-week.webp)
+![Combined chart over ten weeks: red bars show prompt regressions found in production per week falling from 9 before the gate to 0 by week 10, blue bars show PRs blocked by the eval gate at 1 to 4 per week after it was turned on in week 2, and a green line on the right axis shows the exact-match score on main rising from 0.91 to 0.96](/assets/img/posts/ai/ai-sdlc-llm-eval-harness-regressions-by-week.webp){: width="1200" height="700" }
 
 - **Production prompt regressions** (a misclassification traced back to a prompt change) went from 7-9 per week to 0 in the last week. The remaining ones in weeks 3-6 were cases the suite did not yet contain; each became a new case.
 - **PRs blocked by the gate:** 20 over eight weeks, out of 61 prompt PRs. 14 were fixed in the same PR within a day; 6 were abandoned because the "improvement" did not survive the diff.

@@ -169,7 +169,7 @@ Fail-fast from an open breaker is not an error page; it is the routing signal. W
 
 I replayed the October brownout - 40 minutes, provider error rate ramping to 85% - through a harness with 200 concurrent chat sessions, first with the old 3-retries-always policy, then with breaker plus budget.
 
-![Bar chart of the Go LLM gateway brownout replay comparing three resilience policies across four metrics: wasted tokens per 1000 sessions fall from 41,200 with three retries always to 12,900 with a circuit breaker only and 4,800 with breaker plus retry budget; p99 latency falls from 62 seconds to 18 to 4.9; user-facing 5xx per 1000 sessions fall from 610 to 44 to 19; and peak provider load factor falls from 2.9 times to 1.1 times to 0.4 times](/assets/img/posts/languages/go-llm-gateway-retry-budget-benchmark.webp)
+![Bar chart of the Go LLM gateway brownout replay comparing three resilience policies across four metrics: wasted tokens per 1000 sessions fall from 41,200 with three retries always to 12,900 with a circuit breaker only and 4,800 with breaker plus retry budget; p99 latency falls from 62 seconds to 18 to 4.9; user-facing 5xx per 1000 sessions fall from 610 to 44 to 19; and peak provider load factor falls from 2.9 times to 1.1 times to 0.4 times](/assets/img/posts/languages/go-llm-gateway-retry-budget-benchmark.webp){: width="1160" height="640" }
 
 | Metric (per 1,000 sessions) | 3 retries, always | Breaker only | Breaker + budget |
 |---|---|---|---|

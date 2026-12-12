@@ -18,7 +18,7 @@ The page is a text area, a strategy toggle with four options (**Tokens**, **Sent
 
 Here it is on five paragraphs about chunking strategies, with the Tokens strategy at a 120-token chunk size and a 20-token overlap, which is deliberately small so the boundaries are visible without scrolling:
 
-![Screenshot of the Lamplit Labs Text Chunker with the Tokens strategy selected, chunk size slider at 120 tokens and overlap slider at 20 tokens, showing a pasted five-paragraph text and the first numbered chunks with token and character counts](/assets/img/posts/ai/text-chunker-tokens-120-overlap-20.webp)
+![Screenshot of the Lamplit Labs Text Chunker with the Tokens strategy selected, chunk size slider at 120 tokens and overlap slider at 20 tokens, showing a pasted five-paragraph text and the first numbered chunks with token and character counts](/assets/img/posts/ai/text-chunker-tokens-120-overlap-20.webp){: width="1400" height="840" }
 
 The defaults are 500 tokens and a 50-token overlap, which is the usual first guess for mainstream embedding models and is a sensible place to start if you have no other information.
 
@@ -39,7 +39,7 @@ Overlap is measured in the same unit as the strategy: tokens, sentences, paragra
 
 The screenshot below is the same text with the Paragraphs strategy, two paragraphs per chunk and an overlap of one, so every paragraph appears in two consecutive chunks:
 
-![Screenshot of the Text Chunker with the Paragraphs strategy selected, chunk size 2 and overlap 1, showing numbered chunks where each paragraph of the source text is repeated at the start of the following chunk](/assets/img/posts/ai/text-chunker-paragraphs-overlap.webp)
+![Screenshot of the Text Chunker with the Paragraphs strategy selected, chunk size 2 and overlap 1, showing numbered chunks where each paragraph of the source text is repeated at the start of the following chunk](/assets/img/posts/ai/text-chunker-paragraphs-overlap.webp){: width="1400" height="840" }
 
 That is a lot of duplication for a vector store, and the preview makes the cost obvious before you pay it in storage and in duplicate hits at query time. In practice an overlap of one sentence, or ten to fifteen percent of the token budget, is enough to keep a thought that straddles a boundary intact in at least one chunk.
 

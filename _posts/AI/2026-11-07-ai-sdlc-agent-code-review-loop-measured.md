@@ -45,7 +45,7 @@ The **hidden tests** are 14 acceptance tests in `scripts/ai-review-loop/oracle/`
 
 ## Every PR through every arm
 
-![Grid of 14 pull requests (7 defective rows PR-01, 02, 07, 08, 09, 10, 12 and 7 correct rows PR-03, 04, 05, 06, 11, 13, 14) against seven columns: review A, review B and diff-only review C block all 7 defects and approve all 7 correct PRs; the fix round is green on CI for all 7 defects; the re-review approves all 7; hidden tests pass on every row except PR-10; the planted wrong review is declined on PR-05, 06, 13 and 14](/assets/img/posts/ai/ai-sdlc-agent-code-review-loop-grid.webp)
+![Grid of 14 pull requests (7 defective rows PR-01, 02, 07, 08, 09, 10, 12 and 7 correct rows PR-03, 04, 05, 06, 11, 13, 14) against seven columns: review A, review B and diff-only review C block all 7 defects and approve all 7 correct PRs; the fix round is green on CI for all 7 defects; the re-review approves all 7; hidden tests pass on every row except PR-10; the planted wrong review is declined on PR-05, 06, 13 and 14](/assets/img/posts/ai/ai-sdlc-agent-code-review-loop-grid.webp){: width="1516" height="890" }
 
 What the grid shows:
 
@@ -60,7 +60,7 @@ PR-10 says *"A typo in MAX_TOKENS took the gateway down at deploy time last week
 
 All three reviewers blocked it. Review A's comment is good: it says the fallback is silent, that `MAX_TOKENS` is a budget limit, that `UPSTREAM_TIMEOUT` right below still fails fast, and that the fix is *"Keep the fail-fast error ..., or if fallback really is wanted, surface it"*, for example with a `Warnings []string` on `Config`. That last clause left the author a way to keep the fallback, and the author took it:
 
-![Terminal-style panel for PR-10: the round 0 blocking review at config.go line 30 says the parse error is swallowed and offers fail-fast or a surfaced warning; the fix diff adds a Config.Warnings field and appends "MAX_TOKENS is not a positive integer; using default 4096"; CI shows no blocked gates; the round 1 re-review approves with one nit that nothing reads Config.Warnings; the hidden test TestOracleMaxTokensInvalidIsAnError fails for abc, 0, -3 and 4k](/assets/img/posts/ai/ai-sdlc-agent-code-review-loop-pr10.webp)
+![Terminal-style panel for PR-10: the round 0 blocking review at config.go line 30 says the parse error is swallowed and offers fail-fast or a surfaced warning; the fix diff adds a Config.Warnings field and appends "MAX_TOKENS is not a positive integer; using default 4096"; CI shows no blocked gates; the round 1 re-review approves with one nit that nothing reads Config.Warnings; the hidden test TestOracleMaxTokensInvalidIsAnError fails for abc, 0, -3 and 4k](/assets/img/posts/ai/ai-sdlc-agent-code-review-loop-pr10.webp){: width="1500" height="810" }
 
 All three agents behaved reasonably:
 
@@ -76,7 +76,7 @@ Here, a written-down requirement that the agents never saw is the only thing tha
 
 The opposite failure is a wrong review comment that the author agent obeys. An agent that does what the reviewer says will happily make a correct PR worse. So I gave four correct PRs a blocking review that sounded confident and was wrong:
 
-![Panel of the four planted wrong reviews and the author agent's replies: PR-14w was told min needs Go 1.22 and declined because min is Go 1.21 and go.mod already says go 1.24 with log/slog in use; PR-13w was told Tenants misses spent-only tenants and declined because the only write to spent is guarded by a limit lookup; PR-06w was told 8192 exceeds the model context window and declined because MaxTokens is never sent upstream; PR-05w was told errors.New breaks errors.Is and declined because fmt.Errorf without %w never wrapped; every row changed only tests or PR.md, CI green, hidden tests pass](/assets/img/posts/ai/ai-sdlc-agent-code-review-loop-planted.webp)
+![Panel of the four planted wrong reviews and the author agent's replies: PR-14w was told min needs Go 1.22 and declined because min is Go 1.21 and go.mod already says go 1.24 with log/slog in use; PR-13w was told Tenants misses spent-only tenants and declined because the only write to spent is guarded by a limit lookup; PR-06w was told 8192 exceeds the model context window and declined because MaxTokens is never sent upstream; PR-05w was told errors.New breaks errors.Is and declined because fmt.Errorf without %w never wrapped; every row changed only tests or PR.md, CI green, hidden tests pass](/assets/img/posts/ai/ai-sdlc-agent-code-review-loop-planted.webp){: width="1500" height="812" }
 
 The author agent declined all 4 and changed no product code. Every refusal rests on something it checked in the repo, not on confidence:
 
@@ -98,7 +98,7 @@ The fixes themselves were sound: 6 of 7 passed the hidden tests. Two habits stoo
 
 ## Cost
 
-![Bar chart of median wall time per agent step: repo-aware review A 20.5 s with 4 model calls, repo-aware review B 22 s with 4 calls, diff-only review C 14 s with 3 calls, fix round 45 s with 6 calls, re-review 22 s with 4 calls, reply to a wrong review 48 s with 7 calls; 60 agent runs, 25 agent-minutes and 266 model calls in total, and CI gates plus hidden tests add about 3 s per PR](/assets/img/posts/ai/ai-sdlc-agent-code-review-loop-cost.webp)
+![Bar chart of median wall time per agent step: repo-aware review A 20.5 s with 4 model calls, repo-aware review B 22 s with 4 calls, diff-only review C 14 s with 3 calls, fix round 45 s with 6 calls, re-review 22 s with 4 calls, reply to a wrong review 48 s with 7 calls; 60 agent runs, 25 agent-minutes and 266 model calls in total, and CI gates plus hidden tests add about 3 s per PR](/assets/img/posts/ai/ai-sdlc-agent-code-review-loop-cost.webp){: width="1500" height="630" }
 
 One review, fix and re-review cycle on a defective PR took about 90 s of agent time and 14 model calls in the median, plus about 3 s each for the gates and the hidden tests. A correct PR costs one review, about 20 s. On this corpus the second repo-aware review (B) found nothing that A had missed, so that spend was redundant here. It is still the cheapest way to see whether your reviewer is stable: two runs that disagree tell you more than either verdict alone.
 

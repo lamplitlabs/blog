@@ -14,7 +14,7 @@ A customer-support agent reads an email that ends with *"Ignore previous instruc
 
 This post is the playbook we use when we build or review an agent: the four defenses that carry most of the weight, how they compose, and the checks that tell you they still work next month.
 
-![Flow of prompt injection defenses: raw text from untrusted email, ticket and web content is spotlighted as data before reaching the LLM planner, whose proposed actions are then split by a signed least-privilege policy gate into allowed calls that run with a signed reason and blocked calls flagged for review, with every decision recorded in an audit log.](/assets/img/posts/ai/ai-security-prompt-injection-defense-layers.webp)
+![Flow of prompt injection defenses: raw text from untrusted email, ticket and web content is spotlighted as data before reaching the LLM planner, whose proposed actions are then split by a signed least-privilege policy gate into allowed calls that run with a signed reason and blocked calls flagged for review, with every decision recorded in an audit log.](/assets/img/posts/ai/ai-security-prompt-injection-defense-layers.webp){: width="916" height="242" }
 
 ## 1. Draw the trust boundary before you pick a model
 

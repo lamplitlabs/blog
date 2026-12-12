@@ -97,7 +97,7 @@ The host was busy during the runs: the 1-minute load average was between 13.6 an
 
 ## Result 1: a method call through the dictionary costs 3.5x
 
-![Bar chart of CPU cycles per element for the find-the-max scan over 4,096 elements, median of 11 runs, with instructions per element in brackets. 16-byte struct values: hand-written loop 2.06 cycles [8 instructions], MaxFunc with a func literal 2.07 [9], MaxKey with a key func 2.16 [9], MaxBy calling the Less method 7.24 [33], MaxFunc not inlined 7.24 [32], inlined LessOf 8.10 [42], interface values 9.11 [36]. Pointers: hand-written 1.61 [11], MaxFunc 1.58 [11], MaxByP 7.78 [24]. Basic type uint64: hand-written 2.05 [6], MaxOrdered 2.04 [6]. Every run is within 10% of its row's median; wall time varied 2.0x to 3.7x.](/assets/img/posts/performance/go-generics-scan-cycles.webp)
+![Bar chart of CPU cycles per element for the find-the-max scan over 4,096 elements, median of 11 runs, with instructions per element in brackets. 16-byte struct values: hand-written loop 2.06 cycles [8 instructions], MaxFunc with a func literal 2.07 [9], MaxKey with a key func 2.16 [9], MaxBy calling the Less method 7.24 [33], MaxFunc not inlined 7.24 [32], inlined LessOf 8.10 [42], interface values 9.11 [36]. Pointers: hand-written 1.61 [11], MaxFunc 1.58 [11], MaxByP 7.78 [24]. Basic type uint64: hand-written 2.05 [6], MaxOrdered 2.04 [6]. Every run is within 10% of its row's median; wall time varied 2.0x to 3.7x.](/assets/img/posts/performance/go-generics-scan-cycles.webp){: width="1600" height="1170" }
 
 | variant (16-byte `Rec` values) | cycles / element | instructions / element | vs hand-written |
 |---|---:|---:|---:|
@@ -121,7 +121,7 @@ The pre-generics interface version was slowest overall at 4.4x. A generic with a
 
 `go tool nm` lists the generic code in the binary, and `go build -gcflags=-m=2` explains each inlining decision:
 
-![Terminal panel titled "what the compiler made: shapes and inlining". go tool nm lists three generic functions left in the binary: rec.MaxBy for the struct shape, rec.MaxByP for go.shape.*uint8, and rec.MaxFuncNoInline for the struct shape. Then selected go build -gcflags=-m=2 lines: cannot inline rec.MaxBy for the struct shape, cost 86 exceeds budget 80; cannot inline rec.MaxByP for go.shape.*uint8, cost 86 exceeds budget 80; can inline rec.MaxFunc for the struct shape with cost 42; inlining call to rec.MaxFunc; can inline rec.LessOf for the struct shape with cost 66; inlining call to rec.LessOf.](/assets/img/posts/performance/go-generics-compiler-shapes.webp)
+![Terminal panel titled "what the compiler made: shapes and inlining". go tool nm lists three generic functions left in the binary: rec.MaxBy for the struct shape, rec.MaxByP for go.shape.*uint8, and rec.MaxFuncNoInline for the struct shape. Then selected go build -gcflags=-m=2 lines: cannot inline rec.MaxBy for the struct shape, cost 86 exceeds budget 80; cannot inline rec.MaxByP for go.shape.*uint8, cost 86 exceeds budget 80; can inline rec.MaxFunc for the struct shape with cost 42; inlining call to rec.MaxFunc; can inline rec.LessOf for the struct shape with cost 66; inlining call to rec.LessOf.](/assets/img/posts/performance/go-generics-compiler-shapes.webp){: width="1600" height="424" }
 
 The names show the mechanism:
 
@@ -133,7 +133,7 @@ The names show the mechanism:
 
 `go tool objdump` shows the difference directly. On the left is the loop of `MaxBy`'s shape function. On the right is the loop the compiler built from `MaxFunc` and the func literal inside `main.runScan`:
 
-![Two columns of arm64 assembly from go tool objdump, go1.27.4. Left, titled rec.MaxBy for the struct shape, Less via dictionary: the loop as objdump prints it, 27 instructions with one indirect CALL. It spills the current element's fields to the stack, loads Less's address from the dictionary with MOVD (R0), R4, then calls CALL (R4) for every element, and reloads the fields after the call. Right, titled MaxFunc of Rec inlined into runScan with the func literal inlined: the whole loop is 9 instructions with no call: load the key, CMP, CSEL to keep the larger, advance the pointer by 16, count down, branch.](/assets/img/posts/performance/go-generics-asm-dictionary-call.webp)
+![Two columns of arm64 assembly from go tool objdump, go1.27.4. Left, titled rec.MaxBy for the struct shape, Less via dictionary: the loop as objdump prints it, 27 instructions with one indirect CALL. It spills the current element's fields to the stack, loads Less's address from the dictionary with MOVD (R0), R4, then calls CALL (R4) for every element, and reloads the fields after the call. Right, titled MaxFunc of Rec inlined into runScan with the func literal inlined: the whole loop is 9 instructions with no call: load the key, CMP, CSEL to keep the larger, advance the pointer by 16, count down, branch.](/assets/img/posts/performance/go-generics-asm-dictionary-call.webp){: width="1600" height="976" }
 
 The inlined loop is nine instructions with no branch for the comparison: a load, a `CMP`, and a `CSEL` (conditional select) that keeps the larger key. The `MaxBy` loop spills the element to the stack, loads `Less`'s address from the dictionary (`MOVD (R0), R4`), calls it (`CALL (R4)`), and reloads the element after the call. The extra cycles in the chart come from that call and the stack traffic around it.
 
@@ -157,7 +157,7 @@ For basic types, the generic version is free. `MaxOrdered[uint64]` with `cmp.Ord
 
 The CPU profiles of the two scans tell the same story without reading assembly:
 
-![Two pprof flame graphs from go tool pprof -http. Top, MaxBy of Rec with the Less method through the dictionary: 660 ms of samples, main.runScan calls rec.MaxBy for the struct shape, which has a separate rec.Rec.Less frame above it. Bottom, MaxFunc of Rec with a func literal, inlined into main.runScan: 180 ms of samples for the same work, with the MaxFunc frame marked as inlined and nothing above it.](/assets/img/posts/performance/go-generics-pprof-flame-method-vs-func.webp)
+![Two pprof flame graphs from go tool pprof -http. Top, MaxBy of Rec with the Less method through the dictionary: 660 ms of samples, main.runScan calls rec.MaxBy for the struct shape, which has a separate rec.Rec.Less frame above it. Bottom, MaxFunc of Rec with a func literal, inlined into main.runScan: 180 ms of samples for the same work, with the MaxFunc frame marked as inlined and nothing above it.](/assets/img/posts/performance/go-generics-pprof-flame-method-vs-func.webp){: width="1488" height="594" }
 
 In the `MaxBy` profile, `rec.Rec.Less` is a real frame with its own samples (12% flat), because it is a real call. In the `MaxFunc` profile there is no comparison frame, and pprof marks `MaxFunc[go.shape...]` as `(inline)`. The same work took 660 ms of samples against 180 ms. In a production profile, a `Less`, `Compare` or `Hash` method showing up as its own frame under a `go.shape` function is a hint that you are paying for dictionary calls.
 
@@ -165,7 +165,7 @@ In the `MaxBy` profile, `rec.Rec.Less` is a real frame with its own samples (12%
 
 The same rule explains the standard library's sort APIs. We sorted 16-byte records by key with each of them, at 1,000 and at 100,000 elements:
 
-![Bar chart of cycles per element per sort for 16-byte records, median of 11 runs, relative to slices.SortFunc on []Rec. At n = 1,000: slices.SortFunc on []Rec 150.99 (1.00x), slices.SortFunc on []*Rec 148.16 (0.98x), sort.Sort with sort.Interface 150.64 (1.00x), sort.Slice with a less closure 252.65 (1.67x), slices.Sort on bare uint64 keys 38.01 (0.25x). At n = 100,000: slices.SortFunc 302.83 (1.00x), on []*Rec 325.44 (1.07x), sort.Sort 344.14 (1.14x), sort.Slice 457.42 (1.51x), slices.Sort on keys 184.88 (0.61x).](/assets/img/posts/performance/go-generics-sort-cycles.webp)
+![Bar chart of cycles per element per sort for 16-byte records, median of 11 runs, relative to slices.SortFunc on []Rec. At n = 1,000: slices.SortFunc on []Rec 150.99 (1.00x), slices.SortFunc on []*Rec 148.16 (0.98x), sort.Sort with sort.Interface 150.64 (1.00x), sort.Slice with a less closure 252.65 (1.67x), slices.Sort on bare uint64 keys 38.01 (0.25x). At n = 100,000: slices.SortFunc 302.83 (1.00x), on []*Rec 325.44 (1.07x), sort.Sort 344.14 (1.14x), sort.Slice 457.42 (1.51x), slices.Sort on keys 184.88 (0.61x).](/assets/img/posts/performance/go-generics-sort-cycles.webp){: width="1600" height="990" }
 
 | sort call | cycles / element, n=1,000 | n=100,000 | instructions, n=100,000 |
 |---|---:|---:|---:|
@@ -181,7 +181,7 @@ The same rule explains the standard library's sort APIs. We sorted 16-byte recor
 
 pprof shows where `sort.Slice`'s extra time goes:
 
-![pprof flame graph of sort.Slice on 100,000 records, 550 ms of samples. Under main.runSort and sort.Slice, a deep tower of sort.pdqsort_func calls sort.partition_func and insertionSort_func. Many narrow frames on top are internal/reflectlite.Swapper.func9 and typedmemmove, the reflection-based swap, next to main.runSort.func1, the less closure.](/assets/img/posts/performance/go-generics-pprof-flame-sort-slice.webp)
+![pprof flame graph of sort.Slice on 100,000 records, 550 ms of samples. Under main.runSort and sort.Slice, a deep tower of sort.pdqsort_func calls sort.partition_func and insertionSort_func. Many narrow frames on top are internal/reflectlite.Swapper.func9 and typedmemmove, the reflection-based swap, next to main.runSort.func1, the less closure.](/assets/img/posts/performance/go-generics-pprof-flame-sort-slice.webp){: width="1488" height="539" }
 
 In the `-top` view of the same profile, `internal/reflectlite.Swapper.func9` with its `typedmemmove` calls holds **29%** of samples cumulatively. The `slices.SortFunc` profile has no reflection at all. Its biggest frame is the inlined `cmp.Compare[go.shape.uint64]`, and it swaps with plain moves.
 

@@ -108,7 +108,7 @@ The full policy set is a config file in git, reviewed like code, versioned with 
 
 ## What the decision log looks like in practice
 
-![Terminal tail of the LLM gateway audit log showing one NDJSON decision line per call: green allow entries for support-copilot and invoice-ocr, yellow BLOCK entries with ticket ids GOV-1882 through GOV-1885 for PII-004, COST-002 and EGRESS-007 rules, a red tool-deny for SCOPE-011, and an excerpt of the audit.rego policy below](/assets/img/posts/ai/enterprise-ai-llm-gateway-audit-logging-policy-controls-decision-log.webp)
+![Terminal tail of the LLM gateway audit log showing one NDJSON decision line per call: green allow entries for support-copilot and invoice-ocr, yellow BLOCK entries with ticket ids GOV-1882 through GOV-1885 for PII-004, COST-002 and EGRESS-007 rules, a red tool-deny for SCOPE-011, and an excerpt of the audit.rego policy below](/assets/img/posts/ai/enterprise-ai-llm-gateway-audit-logging-policy-controls-decision-log.webp){: width="1600" height="900" }
 
 Reading the log top to bottom tells a story an auditor can follow without help: two routine allows, then a PII-004 block on `contract-review` trying to send mail with an SSN-like string in the recipient field, a SCOPE-011 deny where `legal-assist` reached for an HR tool it was never granted, and a COST-002 block where `analytics-bot` asked for a model outside its allow-list. Every block has a ticket id, so the follow-up conversation starts from evidence instead of recollection.
 

@@ -23,7 +23,7 @@ It sits between two earlier posts: [gating agent PRs before merge]({% post_url A
 
 ## The seven defect classes
 
-![Horizontal bar chart of 184 defects in 312 agent PRs by class: silent error fallback 52, boundary and off-by-one 36, tests assert the mock 27, hallucinated API 24, duplicated existing helper 19, concurrency misuse 14, security 12; each bar split into caught by human review versus found after merge](/assets/img/posts/ai/ai-sdlc-reviewing-ai-generated-code-defects-by-class.webp)
+![Horizontal bar chart of 184 defects in 312 agent PRs by class: silent error fallback 52, boundary and off-by-one 36, tests assert the mock 27, hallucinated API 24, duplicated existing helper 19, concurrency misuse 14, security 12; each bar split into caught by human review versus found after merge](/assets/img/posts/ai/ai-sdlc-reviewing-ai-generated-code-defects-by-class.webp){: width="1200" height="700" }
 
 ### 1. Silent error fallback (52)
 
@@ -100,7 +100,7 @@ Item three is the one reviewers said changed their habits most: it forces readin
 
 ## What changed
 
-![Bar chart of post-merge defects per 100 agent PRs over twelve weeks: weeks one to six between 21 and 26 under generic review, weeks seven to twelve between 6 and 12 after the seven-item checklist was added, with a dashed line marking the week the checklist was introduced](/assets/img/posts/ai/ai-sdlc-reviewing-ai-generated-code-post-merge-defects-before-after.webp)
+![Bar chart of post-merge defects per 100 agent PRs over twelve weeks: weeks one to six between 21 and 26 under generic review, weeks seven to twelve between 6 and 12 after the seven-item checklist was added, with a dashed line marking the week the checklist was introduced](/assets/img/posts/ai/ai-sdlc-reviewing-ai-generated-code-post-merge-defects-before-after.webp){: width="1200" height="620" }
 
 - Post-merge defects per 100 agent PRs: 23.3 (weeks 1-6) to 8.2 (weeks 7-12), a 65% drop.
 - Median review time per agent PR: 11 minutes to 16 minutes. Five extra minutes per PR against roughly 15 fewer post-merge defects per 100 PRs; the cheapest fix we made this year.

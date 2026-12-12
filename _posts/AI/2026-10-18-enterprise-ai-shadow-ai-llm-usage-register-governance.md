@@ -121,7 +121,7 @@ Only now does the egress rule go in. It denies the LLM host list for everything 
 
 ## What four weeks measured
 
-![Bar chart of shadow LLM endpoints found in egress logs by week: unregistered endpoints fall from 47 at week 0 to 39, 24, 11 and 3 by week 4, while registered endpoints routed through APIM rise from 0 to 8, 21, 32 and 41](/assets/img/posts/ai/shadow-ai-llm-endpoints-registered-by-week.webp)
+![Bar chart of shadow LLM endpoints found in egress logs by week: unregistered endpoints fall from 47 at week 0 to 39, 24, 11 and 3 by week 4, while registered endpoints routed through APIM rise from 0 to 8, 21, 32 and 41](/assets/img/posts/ai/shadow-ai-llm-endpoints-registered-by-week.webp){: width="1200" height="700" }
 _Unregistered versus registered LLM endpoints per week, from the daily discovery query. 2,300 staff, Zscaler and Azure Firewall logs._
 
 - **47 endpoints discovered**, against an expected ten. Nine were our own Azure OpenAI resources called around the gateway.

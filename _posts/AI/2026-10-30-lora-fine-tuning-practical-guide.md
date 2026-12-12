@@ -37,7 +37,7 @@ Three checks before you train a single step:
 
 The rank `r` controls the capacity of the adapter: the weight update is factored as `A x B` with an inner dimension of `r`, so parameters and optimizer memory grow linearly with it. More rank is not more better - past a task-dependent plateau it mostly buys overfitting.
 
-![Bar chart of trainable parameters in millions and AdamW optimizer memory in gigabytes across LoRA ranks 1, 4, 8, 16, 32, 64 and 128 for a 7B base model, with parameters climbing from about 4 million at rank 1 to about 537 million at rank 128 and a green callout marking ranks 8 to 32 as the sweet spot for most tasks.](/assets/img/posts/ai/lora-rank-parameters-memory.webp)
+![Bar chart of trainable parameters in millions and AdamW optimizer memory in gigabytes across LoRA ranks 1, 4, 8, 16, 32, 64 and 128 for a 7B base model, with parameters climbing from about 4 million at rank 1 to about 537 million at rank 128 and a green callout marking ranks 8 to 32 as the sweet spot for most tasks.](/assets/img/posts/ai/lora-rank-parameters-memory.webp){: width="1400" height="840" }
 
 Rules of thumb that have held up across our runs:
 
@@ -90,7 +90,7 @@ Tight on VRAM? QLoRA quantizes the frozen base to 4-bit and backpropagates throu
 
 Training loss going down is not evidence the model got better at your task. Before the first run, build a held-out eval set of 100-300 prompts with rubric-checked expected answers, and score **both** the base model and every candidate adapter against it.
 
-![Flow diagram of the fine-tuning loop in five boxes: dataset with JSONL chat records and a near-duplicate split, config with rank alpha dropout target modules and learning-rate schedule, train with a one-epoch smoke test and checkpoints, eval with a held-out rubric set and a base-versus-tuned regression gate, and merge with the adapter tagged and versioned, with a green feedback arrow from eval back to dataset labelled eval failures become new training examples.](/assets/img/posts/ai/lora-fine-tuning-pipeline.webp)
+![Flow diagram of the fine-tuning loop in five boxes: dataset with JSONL chat records and a near-duplicate split, config with rank alpha dropout target modules and learning-rate schedule, train with a one-epoch smoke test and checkpoints, eval with a held-out rubric set and a base-versus-tuned regression gate, and merge with the adapter tagged and versioned, with a green feedback arrow from eval back to dataset labelled eval failures become new training examples.](/assets/img/posts/ai/lora-fine-tuning-pipeline.webp){: width="1400" height="840" }
 
 The loop that keeps quality honest:
 

@@ -62,7 +62,7 @@ Now that we have a basic understanding of these terms, let's dive into the proce
 - Your application sends this code to LinkedIn and LinkedIn returns an access token.
 - Your application uses this token to make API calls on behalf of the member.
 
-## ![Sequence diagram of the LinkedIn OAuth 2.0 authorization code flow between member, client app, LinkedIn auth server and LinkedIn API](/assets/img/posts/automation/linkedin-automation/oauth-3-legged-flow.webp "Fig 1: OAuth Flow Credit [Microsoft Learn](https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow?tabs=HTTPS1#authorization-code-flow)"){: width="1470" height="888" }
+## ![Sequence diagram of the LinkedIn OAuth 2.0 authorization code flow between member, client app, LinkedIn auth server and LinkedIn API](/assets/img/posts/automation/linkedin-automation/oauth-3-legged-flow.webp "Fig 1: OAuth flow. Credit: Microsoft Learn, https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow?tabs=HTTPS1#authorization-code-flow"){: width="1470" height="888" }
 
 ## Steps to get the access token
 

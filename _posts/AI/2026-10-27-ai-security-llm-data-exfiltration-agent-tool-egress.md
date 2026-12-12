@@ -18,7 +18,7 @@ Prompt injection is usually framed as a language problem: the model read hostile
 
 The useful reframe: the moment the model's confused output becomes a **tool call**, it stops being a language problem and becomes a network problem. Exfiltration requires the agent to *send* something somewhere. If every tool call passes through a deterministic gate that checks the destination, the payload, and the caller's budget, a successful injection degrades into a denied call and an audit entry instead of a breach.
 
-![Screenshot-style panel of an egress gateway decision for an allowed tool call: tool github.create_issue, host api.github.com, content scan clean with no secret pattern and a 412 byte payload, caller support-triage-agent within its daily budget, verdict ALLOW in green with a signed audit-log entry appended](/assets/img/posts/ai/ai-agent-tool-egress-policy-allowed.webp)
+![Screenshot-style panel of an egress gateway decision for an allowed tool call: tool github.create_issue, host api.github.com, content scan clean with no secret pattern and a 412 byte payload, caller support-triage-agent within its daily budget, verdict ALLOW in green with a signed audit-log entry appended](/assets/img/posts/ai/ai-agent-tool-egress-policy-allowed.webp){: width="1200" height="620" }
 
 ## The four controls that hold
 
@@ -30,7 +30,7 @@ The useful reframe: the moment the model's confused output becomes a **tool call
 
 **4. A signed, append-only audit log.** Every decision - allow or deny - is recorded with the caller identity, session, tool, destination, payload hash, and policy version, and the log entry is hash-chained. When something does go wrong, "what did the agent send, and when" is a query, not a forensic reconstruction. It also deters the next class of attacker: a malicious insider *adjusting* the agent's tools, because the log shows who changed what.
 
-![Screenshot-style panel of an egress gateway decision for a denied tool call: tool http.post, host pastebin.example.com, content scan blocked because the host is not on the allowlist and the payload matches the customer e-mail corpus, caller research-agent, verdict DENY in red with a signed audit-log entry appended](/assets/img/posts/ai/ai-agent-tool-egress-policy-denied.webp)
+![Screenshot-style panel of an egress gateway decision for a denied tool call: tool http.post, host pastebin.example.com, content scan blocked because the host is not on the allowlist and the payload matches the customer e-mail corpus, caller research-agent, verdict DENY in red with a signed audit-log entry appended](/assets/img/posts/ai/ai-agent-tool-egress-policy-denied.webp){: width="1200" height="620" }
 
 ## A minimal policy you can read in one sitting
 

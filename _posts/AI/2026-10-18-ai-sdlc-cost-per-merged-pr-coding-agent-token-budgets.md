@@ -53,7 +53,7 @@ The loop re-read full test logs because the tool returned full test logs. The gu
 
 ## What moved
 
-![Bar chart of coding-agent cost per merged PR by week, $31, $29, $33, $27 before the budget rules in week four, then $15, $12, $10, $9; a green line shows merge rate of agent PRs holding between 60 and 67 percent throughout](/assets/img/posts/ai/coding-agent-cost-per-merged-pr-weekly.webp)
+![Bar chart of coding-agent cost per merged PR by week, $31, $29, $33, $27 before the budget rules in week four, then $15, $12, $10, $9; a green line shows merge rate of agent PRs holding between 60 and 67 percent throughout](/assets/img/posts/ai/coding-agent-cost-per-merged-pr-weekly.webp){: width="1400" height="900" }
 
 | Week | Agent PRs opened | Merged | Merge rate | Spend | Cost per merged PR |
 |------|-----------------:|-------:|-----------:|------:|-------------------:|

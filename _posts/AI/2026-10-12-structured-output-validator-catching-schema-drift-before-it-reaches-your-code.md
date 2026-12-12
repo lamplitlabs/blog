@@ -26,7 +26,7 @@ The [Azure OpenAI structured outputs post](/posts/structured-outputs-azure-opena
 
 The tool opens with five schema templates: Simple Object, API Response, Function Call, Chat Completion and Array of Objects. **Function Call** is the shape most tool-calling code expects: a `name` with `minLength: 1`, an `arguments` object with a required `location`, an optional `unit` enum of `celsius`/`fahrenheit`, an integer `count` with `minimum: 1`, and `additionalProperties: false` at the top level. Clicking **Generate Sample Output** fills the right-hand pane with a response that satisfies the schema, which is a quick way to see what "correct" looks like before pasting a real one.
 
-![Screenshot of the Lamplit Labs Structured Output Validator with the Function Call template selected, the generated schema in the JSON Schema pane, a generated sample response in the JSON Output pane and a green "Valid - Output matches schema" banner above both panes](/assets/img/posts/ai/structured-output-validator-function-call-sample.webp)
+![Screenshot of the Lamplit Labs Structured Output Validator with the Function Call template selected, the generated schema in the JSON Schema pane, a generated sample response in the JSON Output pane and a green "Valid - Output matches schema" banner above both panes](/assets/img/posts/ai/structured-output-validator-function-call-sample.webp){: width="1200" height="731" }
 
 The banner above the two panes updates as you type; there is no validate button to press.
 
@@ -34,7 +34,7 @@ The banner above the two panes updates as you type; there is no validate button 
 
 For the walkthrough I used a support-ticket triage schema: `ticket_id` must match `^TCK-[0-9]{5}$`, `priority` is an enum of `low`/`medium`/`high`/`urgent`, `category` is another enum, `sentiment_score` is a number between -1 and 1, `needs_human` is a boolean, `summary` is capped at 120 characters, and `additionalProperties` is `false`. Then I pasted a reply of the kind a model produces when the prompt is slightly loose.
 
-![Screenshot of the Structured Output Validator showing the ticket schema on the left, a model response on the right and a red "Invalid - 4 errors" banner with keyword chips for additionalProperties (1), pattern (1), enum (1) and type (1), followed by a numbered Validation Errors list giving the message, the property path and the keyword for each failure](/assets/img/posts/ai/structured-output-validator-ticket-errors.webp)
+![Screenshot of the Structured Output Validator showing the ticket schema on the left, a model response on the right and a red "Invalid - 4 errors" banner with keyword chips for additionalProperties (1), pattern (1), enum (1) and type (1), followed by a numbered Validation Errors list giving the message, the property path and the keyword for each failure](/assets/img/posts/ai/structured-output-validator-ticket-errors.webp){: width="1200" height="900" }
 
 The result reads **Invalid - 4 errors**, with a chip per keyword so you can see at a glance what kind of drift you are dealing with. Below the panes, the Validation Errors list spells each one out:
 
@@ -49,7 +49,7 @@ The property paths are the part that saves time. On a nested `arguments.filters[
 
 Correcting the four fields - five-digit ticket id, `urgent` instead of `critical`, a numeric score, and dropping the `reasoning` key - turns the banner green.
 
-![Screenshot of the Structured Output Validator with the corrected ticket response pasted in the JSON Output pane and a green "Valid - Output matches schema" banner reading "The JSON output is valid and conforms to the provided schema"](/assets/img/posts/ai/structured-output-validator-ticket-valid.webp)
+![Screenshot of the Structured Output Validator with the corrected ticket response pasted in the JSON Output pane and a green "Valid - Output matches schema" banner reading "The JSON output is valid and conforms to the provided schema"](/assets/img/posts/ai/structured-output-validator-ticket-valid.webp){: width="1200" height="699" }
 
 That loop - paste, read the paths, adjust either the prompt or the schema, paste again - is the whole workflow. It is also a reasonable way to tighten a schema: start permissive, paste a dozen real replies, and add `pattern`, `enum` and `maxLength` constraints one at a time while watching which replies start failing.
 

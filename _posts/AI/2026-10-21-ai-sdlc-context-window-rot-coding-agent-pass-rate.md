@@ -20,7 +20,7 @@ We never set out to measure context rot. We set out to fix bugs. Every seeded ta
 
 Ninety-six tasks, weeks 34 through 41, same model, same seed set. We bucketed every patch attempt by the token count in the window at the moment the agent produced its diff, and plotted pass@1 — did the first patch pass the seeded test.
 
-![Line chart comparing pass@1 across context sizes: a single growing thread degrades from 86% at 8K tokens to 41% at 192K, while fresh sessions holding the same total tokens stay between 80% and 87%.](/assets/img/posts/ai/context-window-rot-pass-rate.webp)
+![Line chart comparing pass@1 across context sizes: a single growing thread degrades from 86% at 8K tokens to 41% at 192K, while fresh sessions holding the same total tokens stay between 80% and 87%.](/assets/img/posts/ai/context-window-rot-pass-rate.webp){: width="1200" height="675" }
 
 The orange line is the uncomfortable one. At 8K tokens the agent passes 86% of tasks. At 64K — a third of the advertised window — it is down to 68%. At 192K it passes 41%, worse than a coin flip on tasks calibrated so a fresh agent passes four out of five. The green dashed line is the control: same tasks, same model, same *total* tokens spent, but spent across short fresh sessions instead of one long thread. It barely moves. The model did not get dumber; the thread got longer.
 
@@ -28,7 +28,7 @@ The orange line is the uncomfortable one. At 8K tokens the agent passes 86% of t
 
 The natural reading is "long conversations confuse models", but that reading did not survive the second cut. We took the 64K-bucket tasks and grouped them by what was filling the window, not how much.
 
-![Bar chart showing pass@1 at 64K tokens by window content: diffs-only baseline 79%, adding CI logs and test output 64%, adding the full tool-call transcript 48%, adding whole-repo file dumps 22%.](/assets/img/posts/ai/context-window-rot-what-fills-window.webp)
+![Bar chart showing pass@1 at 64K tokens by window content: diffs-only baseline 79%, adding CI logs and test output 64%, adding the full tool-call transcript 48%, adding whole-repo file dumps 22%.](/assets/img/posts/ai/context-window-rot-what-fills-window.webp){: width="1200" height="675" }
 
 Diffs only — the retrieval step from our [eval-harness CI post]({% post_url AI/2026-10-19-ai-sdlc-llm-eval-harness-ci-gates-dotnet %}), which hands the agent the failing test and the handful of files it touches — holds the 79% baseline. Add raw CI logs and test output and it drops 15 points: the agent starts quoting failure messages instead of fixing them. Add the full tool-call transcript, every `grep` and `cat` the agent ran, and it drops to 48%: the agent starts treating its own earlier dead ends as facts. Worst of all is whole-repo file dumps at 22% — the agent edits a plausible-looking file it happened to see instead of the right one, which is exactly the failure class the [defect-classes checklist]({% post_url AI/2026-10-19-ai-sdlc-reviewing-ai-generated-code-defect-classes-checklist %}) calls "fixed the wrong file cleanly".
 

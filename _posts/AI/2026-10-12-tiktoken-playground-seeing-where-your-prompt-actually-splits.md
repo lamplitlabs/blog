@@ -31,13 +31,13 @@ Changing the model updates the context-window figure, the per-token price and th
 
 The example chips at the top load representative text. Picking **Code Snippet** with GPT-4 selected gives the stat row below.
 
-![Screenshot of the Tiktoken Playground stat cards after loading the Code Snippet example with GPT-4 selected: 46 tokens, 103 characters, 2.24 average characters per token, $0.001380 input cost, $0.002760 output cost, 0.56% of the context used and 8,146 tokens remaining](/assets/img/posts/ai/tiktoken-playground-code-snippet-stats.webp)
+![Screenshot of the Tiktoken Playground stat cards after loading the Code Snippet example with GPT-4 selected: 46 tokens, 103 characters, 2.24 average characters per token, $0.001380 input cost, $0.002760 output cost, 0.56% of the context used and 8,146 tokens remaining](/assets/img/posts/ai/tiktoken-playground-code-snippet-stats.webp){: width="880" height="380" }
 
 Six short lines of Python come out at 46 tokens for 103 characters - 2.24 characters per token, well under the four-per-token rule. Code is dense in punctuation and whitespace, and both of those are expensive: a colon, a pair of parentheses and an indent each tend to become their own token. If your prompt wraps a function in a fenced block and asks for a review, roughly half of what you pay for is syntax, not meaning. The cost cards use GPT-4's list price per thousand tokens, and the context card shows the snippet occupying about half a percent of the 8K window.
 
 The visualization pane is where it gets useful. Each token is drawn as a coloured span over the original text, and the token list below gives the index, the text and the byte length.
 
-![Screenshot of the Token Visualization pane for the Code Snippet example, with each token rendered as a coloured span over the Python source, followed by the Token List showing index, text and byte size for each token](/assets/img/posts/ai/tiktoken-playground-token-visualization.webp)
+![Screenshot of the Token Visualization pane for the Code Snippet example, with each token rendered as a coloured span over the Python source, followed by the Token List showing index, text and byte size for each token](/assets/img/posts/ai/tiktoken-playground-token-visualization.webp){: width="880" height="650" }
 
 Reading across a line like `def fibonacci(n):`, the keyword and the identifier merge into familiar chunks while `(`, `n`, `)` and `:` are split out individually. This is the thing that is hard to see from a single total: a prompt that *looks* short can be made of many tiny tokens, and trimming it is about removing structure, not words.
 
@@ -45,7 +45,7 @@ Reading across a line like `def fibonacci(n):`, the keyword and the identifier m
 
 The **Multilingual** example is the one I show people who are budgeting a global deployment. It is a one-line greeting repeated in ten scripts: 60 characters.
 
-![Screenshot of the Tiktoken Playground with the Multilingual example loaded: 58 tokens for 60 characters, 1.03 average characters per token, and the visualization showing the Japanese, Chinese, Arabic, Russian, Korean and Greek greetings split into single-character tokens of 2 to 3 bytes each](/assets/img/posts/ai/tiktoken-playground-multilingual.webp)
+![Screenshot of the Tiktoken Playground with the Multilingual example loaded: 58 tokens for 60 characters, 1.03 average characters per token, and the visualization showing the Japanese, Chinese, Arabic, Russian, Korean and Greek greetings split into single-character tokens of 2 to 3 bytes each](/assets/img/posts/ai/tiktoken-playground-multilingual.webp){: width="880" height="1020" }
 
 Sixty characters become 58 tokens, an average of 1.03 characters per token. The Latin-script greetings - `Hello`, `Bonjour`, `Hola`, `Olá` - still merge reasonably, but the Japanese, Chinese, Arabic, Cyrillic, Korean and Greek text is tokenized almost character by character, each one taking 2 or 3 bytes. For an English-centric encoding that is the expected behaviour, and it means the same instruction translated into Japanese can cost two to four times as many tokens as the English original. If you are sizing a context window or a per-request budget for a product that serves several languages, the English measurement is the optimistic one.
 

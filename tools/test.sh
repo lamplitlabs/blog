@@ -640,9 +640,12 @@ check_body_image_alt_length() {
 # width/height on the same images it stayed at 32 px. Kramdown takes the size
 # as an IAL right after the image: ![alt](path){: width="1200" height="630" }
 # (Chirpy also accepts w= and h=). Posts dated after BODY_IMAGE_SIZE_GATE_CUTOFF
-# fail on any unsized body image; older posts are counted, not failed.
+# fail on any unsized body image; older posts are counted, not failed. On
+# 2026-12-12 the 157 unsized images in 64 older posts were back-filled with
+# their real pixel sizes, so the cutoff now sits the day before the oldest post
+# (2024-01-11) and every post is gated.
 report_body_image_dimensions() {
-  local BODY_IMAGE_SIZE_GATE_CUTOFF="2026-12-10"
+  local BODY_IMAGE_SIZE_GATE_CUTOFF="2024-01-10"
   local scan
   scan="$(for f in $_posts; do
     awk -v file="$f" -v cutoff="$BODY_IMAGE_SIZE_GATE_CUTOFF" "$_AWK_STRIP_CODE"'

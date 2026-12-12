@@ -81,7 +81,7 @@ There were 11 repetitions, and the cell order was shuffled in each one. The host
 
 ## Result 1: per-worker counters do not scale until they are padded
 
-![Line chart of total counter-update throughput, in millions per second on a log scale, for 1, 2, 4 and 8 goroutines in the tight loop with atomic counters. Padded to 128 bytes rises from 58.6 to 291.5 million per second. Padded to 64 bytes rises from 63.9 to 215.5. Packed 16-byte slots fall from 60.6 to 28.8, and one shared pair falls from 58.5 to 18.5. Median of 11 runs, 5 million operations per worker.](/assets/img/posts/performance/go-false-sharing-scaling.webp)
+![Line chart of total counter-update throughput, in millions per second on a log scale, for 1, 2, 4 and 8 goroutines in the tight loop with atomic counters. Padded to 128 bytes rises from 58.6 to 291.5 million per second. Padded to 64 bytes rises from 63.9 to 215.5. Packed 16-byte slots fall from 60.6 to 28.8, and one shared pair falls from 58.5 to 18.5. Median of 11 runs, 5 million operations per worker.](/assets/img/posts/performance/go-false-sharing-scaling.webp){: width="1600" height="900" }
 
 With one goroutine, all four layouts run at the same speed (58-64 million updates per second): with no other core, there is nothing to share. Adding goroutines splits the layouts apart:
 
@@ -104,7 +104,7 @@ The `local` layout, which counts in local variables and writes the slot once at 
 
 The tight loop is the extreme case. The hash workload is closer to real code: about 560 instructions of hashing for every two counter updates. False sharing still made it **3.7x slower**:
 
-![Bar chart of instructions per operation and cycles per operation for 8 goroutines on the hash workload, whole process, from /usr/bin/time -l, median of 11 runs. Instructions are almost equal: one shared pair 580, packed 581, padded to 64 bytes 575, padded to 128 bytes 575, local 558. Cycles differ widely: shared 887, packed 673, padded to 64 bytes 242, padded to 128 bytes 187, local 180.](/assets/img/posts/performance/go-false-sharing-cycles-vs-instructions.webp)
+![Bar chart of instructions per operation and cycles per operation for 8 goroutines on the hash workload, whole process, from /usr/bin/time -l, median of 11 runs. Instructions are almost equal: one shared pair 580, packed 581, padded to 64 bytes 575, padded to 128 bytes 575, local 558. Cycles differ widely: shared 887, packed 673, padded to 64 bytes 242, padded to 128 bytes 187, local 180.](/assets/img/posts/performance/go-false-sharing-cycles-vs-instructions.webp){: width="1600" height="760" }
 
 | hash workload, 8 goroutines | ns/op | cycles/op | instructions/op |
 |---|---|---|---|
@@ -122,7 +122,7 @@ Once the slots are padded to 128 bytes, the two atomic adds cost almost nothing:
 
 A CPU profile of the slow layout points straight at the counter updates, which is a useful tell. We profiled the hash workload with 8 goroutines, packed and padded, with the standard `runtime/pprof` CPU profiler, and opened both in `go tool pprof -http`:
 
-![Two pprof web UI top tables at line granularity for the hash workload with 8 goroutines. Packed layout, 16-byte slots, 8 per line: sync/atomic.(*Uint64).Add at sync/atomic/type.go line 195 has 4.71 s flat, 77.59 percent, and main.fnv at main.go line 95 has 1.06 s, 17.46 percent; in the -list report the two atomic adds hold 2.78 s and 2.04 s of 6.07 s of CPU samples, and fnv holds 1.16 s. Padded to 128 bytes: main.fnv at main.go line 95 is the top line with 1.15 s, 83.33 percent, and the same two adds hold 20 ms and 0 of 1.38 s.](/assets/img/posts/performance/go-false-sharing-pprof-top.webp)
+![Two pprof web UI top tables at line granularity for the hash workload with 8 goroutines. Packed layout, 16-byte slots, 8 per line: sync/atomic.(*Uint64).Add at sync/atomic/type.go line 195 has 4.71 s flat, 77.59 percent, and main.fnv at main.go line 95 has 1.06 s, 17.46 percent; in the -list report the two atomic adds hold 2.78 s and 2.04 s of 6.07 s of CPU samples, and fnv holds 1.16 s. Padded to 128 bytes: main.fnv at main.go line 95 is the top line with 1.15 s, 83.33 percent, and the same two adds hold 20 ms and 0 of 1.38 s.](/assets/img/posts/performance/go-false-sharing-pprof-top.webp){: width="1488" height="672" }
 
 In the packed profile, **77.6% of CPU samples** fall on `sync/atomic.(*Uint64).Add`, the two atomic adds of each operation. The hottest line of the 560-instruction hash gets 17.5%. In the padded profile, the hash is on top with 83.3%, and the two adds get 20 ms of 1.38 s.
 
@@ -134,7 +134,7 @@ On arm64, Go compiles `atomic.Uint64.Add` to one `LDADDALD` instruction when the
 
 The obvious objection is that atomics are the slow part and plain fields would be fine. Plain fields are faster, but they suffer from false sharing just as much:
 
-![Bar chart of nanoseconds per operation for 8 goroutines with plain uint64 fields and +=, median of 11 runs. Tight loop: packed slots 1.02 ns, slots padded to 128 bytes 0.31 ns. Hash loop: packed slots 45.0 ns, slots padded to 128 bytes 22.9 ns. Each worker writes only its own slot, so both versions are race-free.](/assets/img/posts/performance/go-false-sharing-plain-vs-padded.webp)
+![Bar chart of nanoseconds per operation for 8 goroutines with plain uint64 fields and +=, median of 11 runs. Tight loop: packed slots 1.02 ns, slots padded to 128 bytes 0.31 ns. Hash loop: packed slots 45.0 ns, slots padded to 128 bytes 22.9 ns. Each worker writes only its own slot, so both versions are race-free.](/assets/img/posts/performance/go-false-sharing-plain-vs-padded.webp){: width="1600" height="640" }
 
 - In the tight loop, plain `+=` on packed slots took **3.3x** as long as on padded slots (1.02 ns against 0.31 ns per operation).
 - In the hash loop, it took **2.0x** as long (45.0 ns against 22.9 ns).
@@ -147,7 +147,7 @@ The Go compiler does not keep the field in a register across the loop: each `c.n
 
 The standard textbook case for padding is a single-producer, single-consumer ring. The producer writes `tail`, the consumer writes `head`, and putting the two on separate cache lines is meant to stop them fighting over one line. We tested three versions with 20 million items through a 1,024-slot ring:
 
-![Bar chart of nanoseconds per item handed from one goroutine to another through a 1,024-slot single-producer single-consumer ring, 20 million items, median of 11 runs. Head and tail side by side: 164 ns. Head and tail each on their own 128-byte line: 171 ns (1.04x, no gain). Own lines plus a cached copy of the other side's index: 93.1 ns (0.57x).](/assets/img/posts/performance/go-false-sharing-spsc-ring.webp)
+![Bar chart of nanoseconds per item handed from one goroutine to another through a 1,024-slot single-producer single-consumer ring, 20 million items, median of 11 runs. Head and tail side by side: 164 ns. Head and tail each on their own 128-byte line: 171 ns (1.04x, no gain). Own lines plus a cached copy of the other side's index: 93.1 ns (0.57x).](/assets/img/posts/performance/go-false-sharing-spsc-ring.webp){: width="1600" height="560" }
 
 | SPSC ring | ns/item | cycles/item |
 |---|---|---|

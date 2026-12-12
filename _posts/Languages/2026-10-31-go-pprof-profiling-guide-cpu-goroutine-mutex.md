@@ -106,7 +106,7 @@ go tool pprof -http=localhost:8081 gateway-demo cpu-slow.pb.gz
 
 `-http` opens the interactive web UI. The flame graph (*View → Flame Graph*) is the fastest way to see where 10 seconds of samples went:
 
-![pprof web UI flame graph of the slow gateway's CPU profile. The left tower is main.redactSlow with regexp.MustCompile and regexp compile frames beneath it. Wide towers on the right belong to runtime.gcBgMarkWorker, runtime.markroot and runtime.scanstack, and a callUpstreamSlow.func1 tower shows GC assist work under runtime.mallocgc. The total reads 47.17 seconds.](/assets/img/posts/languages/go-pprof-guide-cpu-flamegraph.webp)
+![pprof web UI flame graph of the slow gateway's CPU profile. The left tower is main.redactSlow with regexp.MustCompile and regexp compile frames beneath it. Wide towers on the right belong to runtime.gcBgMarkWorker, runtime.markroot and runtime.scanstack, and a callUpstreamSlow.func1 tower shows GC assist work under runtime.mallocgc. The total reads 47.17 seconds.](/assets/img/posts/languages/go-pprof-guide-cpu-flamegraph.webp){: width="1500" height="620" }
 
 There are two stories in this graph:
 
@@ -123,7 +123,7 @@ go tool pprof -http=localhost:8084 gateway-demo goroutine-slow.pb.gz
 
 I took this snapshot after the load generator had stopped and every request had returned. A healthy service should be back to a handful of goroutines:
 
-![pprof web UI flame graph of the goroutine profile taken after load stopped: one single bar covers 318,985 goroutines, 100 percent of them, with the stack main.callUpstreamSlow.func1, runtime.chansend1, runtime.chansend and runtime.gopark.](/assets/img/posts/languages/go-pprof-guide-goroutine-leak.webp)
+![pprof web UI flame graph of the goroutine profile taken after load stopped: one single bar covers 318,985 goroutines, 100 percent of them, with the stack main.callUpstreamSlow.func1, runtime.chansend1, runtime.chansend and runtime.gopark.](/assets/img/posts/languages/go-pprof-guide-goroutine-leak.webp){: width="1500" height="190" }
 
 There are **318,985 goroutines**, every one parked in `chansend` inside `callUpstreamSlow.func1`. The text form says the same thing in a form you can grep or paste into an incident channel:
 
@@ -163,7 +163,7 @@ With the leak gone, the request path gets faster, and more requests per second p
 go tool pprof -http=localhost:8085 gateway-demo mutex-slow.pb.gz   # then View → Source
 ```
 
-![pprof web UI source view of the mutex delay profile for main.(*quotaSlow).charge: the function totals 171.11 seconds of delay, 97.22 percent of all mutex delay, and almost all of it, 171.10 seconds, is attributed to line 75, the closing brace where the deferred q.mu.Unlock runs.](/assets/img/posts/languages/go-pprof-guide-mutex-source.webp)
+![pprof web UI source view of the mutex delay profile for main.(*quotaSlow).charge: the function totals 171.11 seconds of delay, 97.22 percent of all mutex delay, and almost all of it, 171.10 seconds, is attributed to line 75, the closing brace where the deferred q.mu.Unlock runs.](/assets/img/posts/languages/go-pprof-guide-mutex-source.webp){: width="1500" height="440" }
 
 Two things about reading this view trip people up:
 
@@ -201,7 +201,7 @@ Bug 1 gets the obvious fix: compile the patterns once at package init (`var comp
 go tool pprof -top -cum -diff_base=cpu-slow.pb.gz gateway-demo cpu-fast.pb.gz
 ```
 
-![Terminal output of go tool pprof -top -cum with -diff_base comparing the fixed build against the slow build. Negative cumulative values show CPU removed: runtime.scanstack -16.10 s, runtime.mallocgc -12.26 s, main.redactSlow -10.97 s, runtime.gcAssistAlloc -10.11 s, runtime.gcBgMarkWorker -8.77 s, regexp.MustCompile -5.43 s. Small positive rows show new costs: ReplaceAllString +1.33 s and quotaFast.charge +0.61 s.](/assets/img/posts/languages/go-pprof-guide-diff-base.webp)
+![Terminal output of go tool pprof -top -cum with -diff_base comparing the fixed build against the slow build. Negative cumulative values show CPU removed: runtime.scanstack -16.10 s, runtime.mallocgc -12.26 s, main.redactSlow -10.97 s, runtime.gcAssistAlloc -10.11 s, runtime.gcBgMarkWorker -8.77 s, regexp.MustCompile -5.43 s. Small positive rows show new costs: ReplaceAllString +1.33 s and quotaFast.charge +0.61 s.](/assets/img/posts/languages/go-pprof-guide-diff-base.webp){: width="1400" height="558" }
 
 Negative numbers are CPU the fix removed. Positive numbers are CPU it added. Both directions matter here:
 
@@ -214,7 +214,7 @@ Negative numbers are CPU the fix removed. Positive numbers are CPU it added. Bot
 
 Profiles change what they measure, so I ran each build twice for 12 seconds *without* collecting a profile:
 
-![Table of six load runs with 256 workers and 12 seconds each, no profiler attached. The slow build reaches 64,004 and 61,497 requests per second with p99 23.0 and 24.9 ms and leaves about 168,000 goroutines behind. The leak-only fix reaches about 78,000 requests per second with p99 about 5.3 ms. The fully fixed build reaches about 79,700 requests per second with p99 5.08 ms. Both fixed builds end with 3 goroutines.](/assets/img/posts/languages/go-pprof-guide-load-results.webp)
+![Table of six load runs with 256 workers and 12 seconds each, no profiler attached. The slow build reaches 64,004 and 61,497 requests per second with p99 23.0 and 24.9 ms and leaves about 168,000 goroutines behind. The leak-only fix reaches about 78,000 requests per second with p99 about 5.3 ms. The fully fixed build reaches about 79,700 requests per second with p99 5.08 ms. Both fixed builds end with 3 goroutines.](/assets/img/posts/languages/go-pprof-guide-load-results.webp){: width="1400" height="592" }
 
 | Build | Throughput (mean of 2) | p99 (mean of 2) | Goroutines left after load |
 |---|---|---|---|

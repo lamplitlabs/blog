@@ -97,7 +97,7 @@ The harness renders every error the way a log line would show it: anyhow with `{
 
 Before the numbers, here is what each version gives you for one bad line:
 
-![Terminal output of errbench show for the input line ts=17 with tokens=12x. thiserror Display prints only "line 17"; walking source() gives "line 17: field tokens is not a number: 12x: invalid digit found in string"; its Debug output is the nested struct AtLine { line: 17, source: BadNumber { field: tokens, value: 12x, ... } }. anyhow {:#} prints the same one-line chain, and {:?} prints "line 17" with a numbered "Caused by" list. The hybrid prints the same chain and downcast_ref::&lt;ParseError&gt;() returns BadNumber { field: tokens }, while the pure anyhow error's downcast_ref returns None.](/assets/img/posts/languages/rust-error-handling-show.webp)
+![Terminal output of errbench show for the input line ts=17 with tokens=12x. thiserror Display prints only "line 17"; walking source() gives "line 17: field tokens is not a number: 12x: invalid digit found in string"; its Debug output is the nested struct AtLine { line: 17, source: BadNumber { field: tokens, value: 12x, ... } }. anyhow {:#} prints the same one-line chain, and {:?} prints "line 17" with a numbered "Caused by" list. The hybrid prints the same chain and downcast_ref::&lt;ParseError&gt;() returns BadNumber { field: tokens }, while the pure anyhow error's downcast_ref returns None.](/assets/img/posts/languages/rust-error-handling-show.webp){: width="1500" height="560" }
 
 Three things are worth noticing:
 
@@ -107,7 +107,7 @@ Three things are worth noticing:
 
 ## Cost per line, with and without backtraces
 
-![Line chart of median nanoseconds per log line against the share of lines that fail to parse (0, 1, 5, 25 and 100 percent), 200,000 lines, median of 5 runs. Left panel, backtrace capture off: thiserror end to end goes from 347 to 313 ns, the hybrid from 346 to 385, anyhow with .with_context from 343 to 413, and anyhow with .context(format!()) stays highest at 386 to 416. Right panel, RUST_LIB_BACKTRACE=1: the hybrid, anyhow and eager anyhow rise from 343 to 386 ns at 0 percent to 441 to 496 ns at 1 percent, 825 to 939 ns at 5 percent, and 2,778 to 3,174 ns at 25 percent.](/assets/img/posts/languages/rust-error-handling-cost-per-line.webp)
+![Line chart of median nanoseconds per log line against the share of lines that fail to parse (0, 1, 5, 25 and 100 percent), 200,000 lines, median of 5 runs. Left panel, backtrace capture off: thiserror end to end goes from 347 to 313 ns, the hybrid from 346 to 385, anyhow with .with_context from 343 to 413, and anyhow with .context(format!()) stays highest at 386 to 416. Right panel, RUST_LIB_BACKTRACE=1: the hybrid, anyhow and eager anyhow rise from 343 to 386 ns at 0 percent to 441 to 496 ns at 1 percent, 825 to 939 ns at 5 percent, and 2,778 to 3,174 ns at 25 percent.](/assets/img/posts/languages/rust-error-handling-cost-per-line.webp){: width="1500" height="860" }
 
 Read the left panel first, because that is how most services run:
 
@@ -135,7 +135,7 @@ The last row is the fix. `RUST_LIB_BACKTRACE=0` turns capture off for library er
 
 ## What one error costs in memory
 
-![Table of heap allocations and bytes per error, measured with a counting global allocator over 20,000 lines that all fail. Backtrace off: thiserror 0.5 allocations and 4 bytes, the hybrid 2.5 and 142, anyhow with .with_context 4 and 223, anyhow with .context(format!()) 3 and 213 but also 1 allocation on every successful line. Backtrace on: the hybrid 5.5 allocations and 1,710 bytes, anyhow 7 and 1,791, eager anyhow 6 and 1,781. anyhow at 5 percent bad lines by environment: unset 348 ns, RUST_BACKTRACE=1 896 ns, RUST_LIB_BACKTRACE=1 895 ns, both with LIB set to 0 348 ns. Formatting one anyhow error with {:?} takes 0.3 microseconds without a backtrace and 30 microseconds with one, 2.8 ms the first time because of symbolication. Clean release build of a one-file crate: no dependencies 0.2 s, anyhow 0.7 s, thiserror 2.0 s, both 1.9 s; stripped binary 34 KiB larger with anyhow and 0.4 KiB larger with thiserror.](/assets/img/posts/languages/rust-error-handling-allocs-table.webp)
+![Table of heap allocations and bytes per error, measured with a counting global allocator over 20,000 lines that all fail. Backtrace off: thiserror 0.5 allocations and 4 bytes, the hybrid 2.5 and 142, anyhow with .with_context 4 and 223, anyhow with .context(format!()) 3 and 213 but also 1 allocation on every successful line. Backtrace on: the hybrid 5.5 allocations and 1,710 bytes, anyhow 7 and 1,791, eager anyhow 6 and 1,781. anyhow at 5 percent bad lines by environment: unset 348 ns, RUST_BACKTRACE=1 896 ns, RUST_LIB_BACKTRACE=1 895 ns, both with LIB set to 0 348 ns. Formatting one anyhow error with {:?} takes 0.3 microseconds without a backtrace and 30 microseconds with one, 2.8 ms the first time because of symbolication. Clean release build of a one-file crate: no dependencies 0.2 s, anyhow 0.7 s, thiserror 2.0 s, both 1.9 s; stripped binary 34 KiB larger with anyhow and 0.4 KiB larger with thiserror.](/assets/img/posts/languages/rust-error-handling-allocs-table.webp){: width="1500" height="1010" }
 
 The allocation counts explain the timings:
 
@@ -145,7 +145,7 @@ The allocation counts explain the timings:
 
 That text is what your log pipeline receives every time someone writes `error!("{e:?}")`:
 
-![Terminal output of the same anyhow error printed with {:?} and RUST_LIB_BACKTRACE=1: "line 17", a Caused by list with field tokens is not a number 12x and invalid digit found in string, then a Stack backtrace whose frames walk from std backtrace_rs and anyhow's ext_context and with_context through errbench num_anyhow, parse_anyhow and call_anyhow with file and line numbers, followed by a note that 25 more lines were cut: 23 frames and 3,705 bytes for one error.](/assets/img/posts/languages/rust-error-handling-backtrace.webp)
+![Terminal output of the same anyhow error printed with {:?} and RUST_LIB_BACKTRACE=1: "line 17", a Caused by list with field tokens is not a number 12x and invalid digit found in string, then a Stack backtrace whose frames walk from std backtrace_rs and anyhow's ext_context and with_context through errbench num_anyhow, parse_anyhow and call_anyhow with file and line numbers, followed by a note that 25 more lines were cut: 23 frames and 3,705 bytes for one error.](/assets/img/posts/languages/rust-error-handling-backtrace.webp){: width="1500" height="702" }
 
 A backtrace is the right thing to have when an error should never happen: a failed migration, a corrupt state file, a bug. It is the wrong thing to pay for 50,000 times an hour because users send malformed input. That is the practical reason to keep **expected** failures in a typed error, which never captures one, and to keep anyhow for the unexpected ones.
 
@@ -153,7 +153,7 @@ A backtrace is the right thing to have when an error should never happen: a fail
 
 Speed does not decide this choice. Two things do: who reads the error, and whether code has to branch on it. Here is the strongest argument for thiserror in a library. A caller matches on the enum to decide whether to page someone. Then the library adds a variant:
 
-![Terminal output of cargo build after a Truncated(usize) variant was added to the thiserror ParseError enum: rustc error E0004, non-exhaustive patterns, &ParseError::Truncated(_) not covered, pointing at the match in should_page at src/main.rs line 16 and at the new variant on line 11, with a help line suggesting a new match arm.](/assets/img/posts/languages/rust-error-handling-e0004.webp)
+![Terminal output of cargo build after a Truncated(usize) variant was added to the thiserror ParseError enum: rustc error E0004, non-exhaustive patterns, &ParseError::Truncated(_) not covered, pointing at the match in should_page at src/main.rs line 16 and at the new variant on line 11, with a help line suggesting a new match arm.](/assets/img/posts/languages/rust-error-handling-e0004.webp){: width="1500" height="680" }
 
 Every caller that branches on the error gets a compile error that names the new case. With anyhow, the equivalent caller is `if msg.contains("unknown model")`. When the message changes, that code keeps compiling and quietly takes the wrong branch. If your library is public and you want to be able to add variants without breaking callers, mark the enum `#[non_exhaustive]`. Callers then need a `_` arm, so you trade this check for semver room on purpose.
 

@@ -939,7 +939,6 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-04-rag-vs-fine-tuning-enterprise-internal-copilot.md
     _posts/AI/2026-10-07-enterprise-ai-audit-trail-azure-openai-apim.md
     _posts/AI/2026-10-07-enterprise-ai-azure-openai-fine-tuning-vs-rag-knowledge-base.md
-    _posts/AI/2026-10-08-enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load.md
     _posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
     _posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
     _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md

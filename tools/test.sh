@@ -948,7 +948,6 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-13-enterprise-ai-azure-openai-multi-region-failover-apim.md
     _posts/AI/2026-10-14-ai-sdlc-with-copilot-agents.md
     _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md
-    _posts/AI/2026-10-21-enterprise-ai-client-side-rate-limiting-azure-openai-429-storms.md
     _posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
     _posts/AI/2026-10-29-enterprise-ai-llm-assistant-rollout-governance.md
     _posts/Beginner/2026-10-05-Variables_Values_References.md

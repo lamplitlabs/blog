@@ -11,8 +11,6 @@ image:
   alt: "Two bar charts comparing five client strategies against one 60 requests-per-minute Azure OpenAI deployment: completed requests out of 90 are 53, 19, 21, 52 and 90, and 429 responses received are 676, 755, 737, 513 and 0; only the client-side token bucket plus semaphore of four completes every request"
 ---
 
-![Bar charts: completed out of 90 requests 53, 19, 21, 52, 90 and 429s received 676, 755, 737, 513, 0 for strategies A to E](/assets/img/headers/ai/enterprise-ai-client-side-rate-limiting-azure-openai.webp){: width="1200" height="630" }
-
 The [429 retry post](/posts/azure-openai-429-rate-limit-retry-dotnet/) covered what one request should do when Azure OpenAI says no. This post is about what happens when **ninety** of them arrive at once, which is what an enterprise batch job, a nightly document pipeline or a Monday-morning login spike actually looks like. Retrying well per request turns out to be nearly irrelevant: the only strategy that finished the work was the one that never produced a 429 in the first place.
 
 The headline: **against a 60 RPM deployment, every retry-based strategy lost between 40 % and 80 % of the requests after ten attempts each and generated 500-750 rejected calls; a client-side token bucket matched to the quota completed 90/90 with zero 429s and ran at exactly the deployment's limit.**

@@ -9,8 +9,6 @@ image:
   alt: "Bar chart of Azure OpenAI audit coverage: traceable calls 31 percent before and 99.6 percent after, calls with content retained 0 before and 64 percent after under policy scope, audit requests answered within one day 100 percent"
 ---
 
-![Bar chart: traceable LLM calls 31% before and 99.6% after, calls with content retained 0% before and 64% after under policy scope, audit requests answered within one day 100%](/assets/img/headers/ai/enterprise-ai-audit-trail-azure-openai-apim.webp){: width="1200" height="630" }
-
 The [governance controls post]({% post_url AI/2026-10-03-enterprise-ai-governance-azure-openai %}) listed "an audit trail per call" as control number four and spent two paragraphs on it. This is the long version: what we log, where it goes, who can read it, and the numbers after one quarter across 8 applications, 38 teams and 2.4 million calls.
 
 ## The question an auditor actually asks

@@ -11,8 +11,6 @@ image:
   alt: "Two bar charts for one gpt-4o workload at 60 requests per minute around the clock: monthly cost of 13,600 dollars pay-as-you-go, 86,400 hourly PTU, 15,600 reserved PTU and 12,440 for 40 reserved PTU with pay-as-you-go spillover; p95 latency 4.8 seconds pay-as-you-go, 1.7 seconds PTU, 2.4 seconds PTU with spillover"
 ---
 
-![Bar charts: monthly cost $13,600 pay-as-you-go, $86,400 hourly PTU, $15,600 reserved PTU, $12,440 PTU + spillover; p95 latency 4.8 s, 1.7 s, 2.4 s](/assets/img/headers/ai/enterprise-ai-ptu-vs-payg-azure-openai.webp){: width="1200" height="630" }
-
 Every Azure OpenAI cost review I have sat in eventually reaches the same question: *"Should we just buy PTUs?"* The honest answer is "it depends on your utilisation curve", which is true and useless. This post replaces it with numbers from one real, sustained enterprise workload priced five different ways, plus the latency we actually measured at the gateway.
 
 The headline: for a workload that runs around the clock, **hourly PTU is a trap, reserved PTU is roughly cost-neutral with pay-as-you-go but 3x faster at p95, and a small reserved PTU base with pay-as-you-go spillover was both the cheapest and fast enough**.

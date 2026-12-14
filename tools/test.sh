@@ -963,7 +963,6 @@ check_header_not_inline_body_image() {
     _posts/Performance/2026-10-04-node-vs-deno-vs-bun-http-performance.md
     _posts/Performance/2026-10-05-ef-core-query-performance-dotnet.md
     _posts/Performance/2026-10-06-dotnet-json-serialization-performance.md
-    _posts/Performance/2026-10-06-grpc-vs-rest-json-performance-dotnet-go.md
     _posts/Performance/2026-10-07-grpc-server-streaming-vs-rest-long-polling-latency-dotnet.md
     _posts/Performance/2026-10-08-postgres-driver-latency-pg-vs-prisma-vs-drizzle.md
     _posts/Performance/2026-10-24-rust-lto-codegen-units-release-profile.md

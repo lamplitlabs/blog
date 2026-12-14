@@ -15,8 +15,6 @@ The earlier posts in this folder were all .NET: [allocations with Span&lt;T&gt;]
 
 The workload is deliberately boring: compute the sum of squares of 10 million 64-bit integers. It is the shape of a feature-extraction loop, a checksum, a histogram pass, or the inner step of a tokenizer. Five implementations, same machine, same input, timed with [hyperfine](https://github.com/sharkdp/hyperfine).
 
-![Bar chart of mean wall time for a 10 million element sum-of-squares loop across Python, NumPy, Rust and Rust with rayon](/assets/img/headers/performance/python-vs-rust-hot-loop.webp){: width="1200" height="630" }
-
 ## The five implementations
 
 **1. Plain Python `for` loop.** The code everyone writes first.

@@ -15,8 +15,6 @@ So far this folder has covered [Span&lt;T&gt; allocations]({% post_url Performan
 
 The workload is the most common shape of service we write: a `GET /users/:id` that looks up an in-memory record and returns a 1.2 KB JSON body. No database, no TLS, no middleware beyond routing. That isolates the runtime's HTTP server, its JSON encoder and its event loop, which is exactly what you pay for when you switch runtimes.
 
-![Bar chart of requests per second for a 1.2 KB JSON endpoint across Node.js 22, Fastify, Deno 2 and Bun 1.1](/assets/img/headers/performance/node-vs-deno-vs-bun-http.webp){: width="1200" height="630" }
-
 ## The four implementations
 
 **1. Node.js 22, built-in `http` module.** The baseline everyone has somewhere.

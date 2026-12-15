@@ -960,7 +960,6 @@ check_header_not_inline_body_image() {
     _posts/Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput.md
     _posts/Performance/2026-10-01-java-virtual-threads-vs-dotnet-async-throughput.md
     _posts/Performance/2026-10-03-regex-engine-performance-rust-go-dotnet-node.md
-    _posts/Performance/2026-10-04-node-vs-deno-vs-bun-http-performance.md
     _posts/Performance/2026-10-05-ef-core-query-performance-dotnet.md
     _posts/Performance/2026-10-06-dotnet-json-serialization-performance.md
     _posts/Performance/2026-10-07-grpc-server-streaming-vs-rest-long-polling-latency-dotnet.md

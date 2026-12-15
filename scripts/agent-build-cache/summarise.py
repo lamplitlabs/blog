@@ -17,7 +17,7 @@ rows = [json.loads(l) for l in open(os.path.join(work, "runs.jsonl"))]
 envs = [json.loads(l) for l in open(os.path.join(work, "env.jsonl"))]
 env = {**envs[0], "invocations": envs}
 
-SCEN = ["cold", "rerun", "warm_same", "warm_edit", "fleet4_cold", "fleet4_warm"]
+SCEN = ["cold", "rerun", "warm_same", "warm_edit", "fleet4_cold", "fleet4_warm", "release_cold", "release_warm_edit"]
 out = {"env": env, "timing": {}, "race": {}, "cache_mb": {}}
 for lang in ("rust", "go"):
     t = {}
@@ -39,7 +39,7 @@ for lang in ("rust", "go"):
             t[s]["load1_median"] = round(statistics.median(x["load1"] for x in r), 1)
     out["timing"][lang] = t
     c = {}
-    for s in ("cold", "warm_edit", "fleet4_cold"):
+    for s in ("cold", "warm_edit", "fleet4_cold", "release_cold"):
         r = [x["cache_kb"] for x in rows if x["lang"] == lang and x["scenario"] == s]
         if r:
             c[s] = round(statistics.median(r) / 1024)
@@ -59,6 +59,8 @@ for lang in ("rust", "go"):
     t = out["timing"][lang]
     out["timing"][lang]["speedup_cold_over_warm_edit"] = round(t["cold"]["median_s"] / t["warm_edit"]["median_s"], 1)
     out["timing"][lang]["fleet4_cold_over_single_cold"] = round(t["fleet4_cold"]["median_s"] / t["cold"]["median_s"], 2)
+    if "release_cold" in t and "release_warm_edit" in t:
+        t["speedup_release_cold_over_release_warm_edit"] = round(t["release_cold"]["median_s"] / t["release_warm_edit"]["median_s"], 1)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(out, open(OUT, "w"), indent=1)

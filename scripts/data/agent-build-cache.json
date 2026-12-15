@@ -1,0 +1,234 @@
+{
+ "env": {
+  "date": "2026-12-15T04:16:11Z",
+  "cpu": "Apple M2 Pro",
+  "ncpu": 12,
+  "os": "macOS 27.0.1",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "go": "go version go1.27.4 darwin/arm64",
+  "cargo_build_jobs": "4",
+  "load_start": [
+   16.779296875,
+   12.62646484375,
+   7.60693359375
+  ],
+  "reps": 5,
+  "trials": 10,
+  "load_end": [
+   39.3134765625,
+   30.3916015625,
+   27.888671875
+  ],
+  "invocations": [
+   {
+    "date": "2026-12-15T04:16:11Z",
+    "cpu": "Apple M2 Pro",
+    "ncpu": 12,
+    "os": "macOS 27.0.1",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "go": "go version go1.27.4 darwin/arm64",
+    "cargo_build_jobs": "4",
+    "load_start": [
+     16.779296875,
+     12.62646484375,
+     7.60693359375
+    ],
+    "reps": 5,
+    "trials": 10,
+    "load_end": [
+     39.3134765625,
+     30.3916015625,
+     27.888671875
+    ]
+   },
+   {
+    "date": "2026-12-15T04:46:55Z",
+    "cpu": "Apple M2 Pro",
+    "ncpu": 12,
+    "os": "macOS 27.0.1",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "go": "go version go1.27.4 darwin/arm64",
+    "cargo_build_jobs": "4",
+    "load_start": [
+     38.0068359375,
+     30.2685546875,
+     27.85986328125
+    ],
+    "reps": 0,
+    "trials": 10,
+    "load_end": [
+     26.55908203125,
+     28.51220703125,
+     28.7548828125
+    ]
+   }
+  ]
+ },
+ "timing": {
+  "rust": {
+   "cold": {
+    "n": 5,
+    "median_s": 16.63,
+    "min_s": 10.2,
+    "max_s": 20.49,
+    "all_rc_zero": true,
+    "load1_median": 38.1
+   },
+   "rerun": {
+    "n": 5,
+    "median_s": 0.18,
+    "min_s": 0.15,
+    "max_s": 0.27,
+    "all_rc_zero": true,
+    "load1_median": 38.1
+   },
+   "warm_same": {
+    "n": 5,
+    "median_s": 1.91,
+    "min_s": 1.54,
+    "max_s": 2.56,
+    "all_rc_zero": true,
+    "load1_median": 38.1
+   },
+   "warm_edit": {
+    "n": 5,
+    "median_s": 2.12,
+    "min_s": 1.53,
+    "max_s": 2.3,
+    "all_rc_zero": true,
+    "tag_ok": 5,
+    "load1_median": 35.8
+   },
+   "fleet4_cold": {
+    "n": 5,
+    "median_s": 34.99,
+    "min_s": 28.68,
+    "max_s": 39.57,
+    "all_rc_zero": true,
+    "load1_median": 33.1
+   },
+   "fleet4_warm": {
+    "n": 5,
+    "median_s": 3.44,
+    "min_s": 2.7,
+    "max_s": 3.6,
+    "all_rc_zero": true,
+    "tag_ok": 5,
+    "load1_median": 31.7
+   },
+   "speedup_cold_over_warm_edit": 7.8,
+   "fleet4_cold_over_single_cold": 2.1
+  },
+  "go": {
+   "cold": {
+    "n": 5,
+    "median_s": 17.24,
+    "min_s": 12.48,
+    "max_s": 22.94,
+    "all_rc_zero": true,
+    "load1_median": 29.1
+   },
+   "rerun": {
+    "n": 5,
+    "median_s": 0.36,
+    "min_s": 0.23,
+    "max_s": 0.43,
+    "all_rc_zero": true,
+    "load1_median": 29.1
+   },
+   "warm_same": {
+    "n": 5,
+    "median_s": 1.34,
+    "min_s": 0.92,
+    "max_s": 1.46,
+    "all_rc_zero": true,
+    "load1_median": 28.6
+   },
+   "warm_edit": {
+    "n": 5,
+    "median_s": 1.12,
+    "min_s": 0.92,
+    "max_s": 1.4,
+    "all_rc_zero": true,
+    "tag_ok": 5,
+    "load1_median": 28.0
+   },
+   "fleet4_cold": {
+    "n": 5,
+    "median_s": 53.14,
+    "min_s": 48.2,
+    "max_s": 73.75,
+    "all_rc_zero": true,
+    "load1_median": 51.2
+   },
+   "fleet4_warm": {
+    "n": 5,
+    "median_s": 3.25,
+    "min_s": 2.25,
+    "max_s": 3.53,
+    "all_rc_zero": true,
+    "tag_ok": 5,
+    "load1_median": 49.1
+   },
+   "speedup_cold_over_warm_edit": 15.4,
+   "fleet4_cold_over_single_cold": 3.08
+  }
+ },
+ "race": {
+  "rust": {
+   "race": {
+    "trials": 10,
+    "b_tests_failed": 0,
+    "b_program_tag_b": 0,
+    "b_program_tag_a": 10
+   },
+   "control": {
+    "trials": 10,
+    "b_tests_failed": 10,
+    "b_program_tag_b": 10,
+    "b_program_tag_a": 0
+   },
+   "race_touch": {
+    "trials": 10,
+    "b_tests_failed": 10,
+    "b_program_tag_b": 10,
+    "b_program_tag_a": 0
+   }
+  },
+  "go": {
+   "race": {
+    "trials": 10,
+    "b_tests_failed": 10,
+    "b_program_tag_b": 10,
+    "b_program_tag_a": 0
+   },
+   "control": {
+    "trials": 10,
+    "b_tests_failed": 10,
+    "b_program_tag_b": 10,
+    "b_program_tag_a": 0
+   },
+   "race_touch": {
+    "trials": 10,
+    "b_tests_failed": 10,
+    "b_program_tag_b": 10,
+    "b_program_tag_a": 0
+   }
+  }
+ },
+ "cache_mb": {
+  "rust": {
+   "cold": 249,
+   "warm_edit": 296,
+   "fleet4_cold": 1006
+  },
+  "go": {
+   "cold": 179,
+   "warm_edit": 190,
+   "fleet4_cold": 716
+  }
+ }
+}

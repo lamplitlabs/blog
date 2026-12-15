@@ -1,0 +1,11 @@
+[package]
+name = "ledger-store"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+ledger-core = { path = "../core" }
+rusqlite.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true

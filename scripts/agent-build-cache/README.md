@@ -11,7 +11,11 @@ Scripts and sample projects behind the post
   cold, warm, warm with an edit, and four at once; then runs the shared-cache race trials.
   Appends to `<work>/runs.jsonl` and `<work>/env.jsonl`. 5 rounds + 10 trials took ~40 min
   on a loaded M2 Pro.
-- `summarise.py <work>`: medians and ranges into `scripts/data/agent-build-cache.json`.
+- `measure.py <work> --release`: after each Rust round, the same clone/edit/cache steps with
+  `cargo build --release --offline -q` (rows `release_*`, own cache). Run it with
+  `--trials 0 --langs rust`; 5 rounds took ~15 min.
+- `summarise.py <work> [<out.json>]`: medians and ranges into `scripts/data/agent-build-cache.json`
+  (the release run went to `scripts/data/agent-build-cache-release.json`).
 - `race_demo.sh <work>`: one Rust race trial with `cargo test -v`, as captured in the post.
 - `hivefleet_shot.mjs <png>`: screenshot of the build-cache rows of
   https://hivefleet.dev/docs/settings/ (playwright-core, `PLAYWRIGHT_CORE_DIR`, `BROWSER_PATH`).

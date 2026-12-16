@@ -1,0 +1,157 @@
+{
+ "env": {
+  "date": "2026-12-16T08:29:20Z",
+  "cpu": "Apple M2 Pro",
+  "ncpu": 12,
+  "os": "macOS 27.0.1",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "go": "go version go1.27.4 darwin/arm64",
+  "cargo_build_jobs": "4",
+  "load_start": [
+   20.99267578125,
+   16.05615234375,
+   14.46337890625
+  ],
+  "reps": 5,
+  "trials": 0,
+  "release": true,
+  "langs": [
+   "rust"
+  ],
+  "load_end": [
+   26.72509765625,
+   33.80859375,
+   28.18798828125
+  ],
+  "invocations": [
+   {
+    "date": "2026-12-16T08:29:20Z",
+    "cpu": "Apple M2 Pro",
+    "ncpu": 12,
+    "os": "macOS 27.0.1",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "go": "go version go1.27.4 darwin/arm64",
+    "cargo_build_jobs": "4",
+    "load_start": [
+     20.99267578125,
+     16.05615234375,
+     14.46337890625
+    ],
+    "reps": 5,
+    "trials": 0,
+    "release": true,
+    "langs": [
+     "rust"
+    ],
+    "load_end": [
+     26.72509765625,
+     33.80859375,
+     28.18798828125
+    ]
+   }
+  ]
+ },
+ "timing": {
+  "rust": {
+   "cold": {
+    "n": 5,
+    "median_s": 20.6,
+    "min_s": 13.19,
+    "max_s": 26.51,
+    "all_rc_zero": true,
+    "load1_median": 27.2
+   },
+   "rerun": {
+    "n": 5,
+    "median_s": 0.27,
+    "min_s": 0.21,
+    "max_s": 1.25,
+    "all_rc_zero": true,
+    "load1_median": 27.2
+   },
+   "warm_same": {
+    "n": 5,
+    "median_s": 2.02,
+    "min_s": 1.44,
+    "max_s": 3.1,
+    "all_rc_zero": true,
+    "load1_median": 28.3
+   },
+   "warm_edit": {
+    "n": 5,
+    "median_s": 1.97,
+    "min_s": 1.35,
+    "max_s": 3.71,
+    "all_rc_zero": true,
+    "tag_ok": 5,
+    "load1_median": 28.8
+   },
+   "fleet4_cold": {
+    "n": 5,
+    "median_s": 59.06,
+    "min_s": 56.38,
+    "max_s": 80.43,
+    "all_rc_zero": true,
+    "load1_median": 38.7
+   },
+   "fleet4_warm": {
+    "n": 5,
+    "median_s": 6.64,
+    "min_s": 4.4,
+    "max_s": 9.06,
+    "all_rc_zero": true,
+    "tag_ok": 5,
+    "load1_median": 37.8
+   },
+   "release_cold": {
+    "n": 5,
+    "median_s": 58.29,
+    "min_s": 55.03,
+    "max_s": 66.96,
+    "all_rc_zero": true,
+    "load1_median": 29.6
+   },
+   "release_rerun": {
+    "n": 5,
+    "median_s": 0.34,
+    "min_s": 0.25,
+    "max_s": 0.87,
+    "all_rc_zero": true,
+    "load1_median": 29.6
+   },
+   "release_warm_same": {
+    "n": 5,
+    "median_s": 2.67,
+    "min_s": 1.78,
+    "max_s": 3.16,
+    "all_rc_zero": true,
+    "load1_median": 29.6
+   },
+   "release_warm_edit": {
+    "n": 5,
+    "median_s": 1.86,
+    "min_s": 1.39,
+    "max_s": 2.69,
+    "all_rc_zero": true,
+    "tag_ok": 5,
+    "load1_median": 28.2
+   },
+   "speedup_cold_over_warm_edit": 10.5,
+   "fleet4_cold_over_single_cold": 2.87,
+   "release_cold_over_debug_cold": 2.83,
+   "release_speedup_cold_over_warm_edit": 31.3
+  }
+ },
+ "race": {},
+ "cache_mb": {
+  "rust": {
+   "cold": 249,
+   "warm_edit": 296,
+   "fleet4_cold": 995,
+   "release_cold": 153,
+   "release_warm_edit": 153
+  }
+ }
+}

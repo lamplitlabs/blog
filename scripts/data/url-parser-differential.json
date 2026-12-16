@@ -1,0 +1,4030 @@
+{
+ "about": "URL parser differentials between guard parsers and HTTP clients; scripts/url-parser-differential/bench.py",
+ "machine": "Apple M2 Pro, macOS, loopback only",
+ "date": "2026-12-16",
+ "allowed_host": "docs.example.test",
+ "versions": {
+  "python": "3.13.5",
+  "requests": "2.34.2",
+  "urllib3": "2.8.0",
+  "httpx": "0.28.1",
+  "aiohttp": "3.14.5",
+  "yarl": "1.25.1",
+  "node": "22.18.0",
+  "undici": "6.21.2",
+  "axios": "1.20.0",
+  "go": "go1.27.4",
+  "curl": "8.7.1"
+ },
+ "versions_line": "Python 3.13.5 (requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, aiohttp 3.14.5, yarl 1.25.1), Node 22.18.0 (undici 6.21.2, axios 1.20.0), go1.27.4, curl 8.7.1",
+ "parsers": [
+  "py-urlsplit",
+  "py-urllib3",
+  "py-httpx",
+  "py-yarl",
+  "node-URL",
+  "node-url.parse",
+  "go-net/url"
+ ],
+ "clients": [
+  "requests",
+  "httpx",
+  "aiohttp",
+  "urllib",
+  "node-fetch",
+  "node-http",
+  "axios",
+  "go-net/http",
+  "curl"
+ ],
+ "own_parser": {
+  "requests": "py-urllib3",
+  "httpx": "py-httpx",
+  "aiohttp": "py-yarl",
+  "urllib": "py-urlsplit",
+  "node-fetch": "node-URL",
+  "node-http": "node-URL",
+  "axios": "node-URL",
+  "go-net/http": "go-net/url"
+ },
+ "runs": 3,
+ "runs_identical": true,
+ "run_seconds": [
+  4.5,
+  7.6,
+  7.0
+ ],
+ "client_seconds": {
+  "requests": 0.15,
+  "httpx": 0.5,
+  "aiohttp": 0.21,
+  "urllib": 0.61,
+  "node-fetch": 0.12,
+  "node-http": 0.09,
+  "axios": 0.1,
+  "go-net/http": 0.01,
+  "curl": 0.41
+ },
+ "matrix": {
+  "attacks": 27,
+  "leak": {
+   "py-urlsplit": {
+    "requests": 4,
+    "httpx": 0,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 4,
+    "node-http": 4,
+    "axios": 4,
+    "go-net/http": 0,
+    "curl": 0
+   },
+   "py-urllib3": {
+    "requests": 0,
+    "httpx": 1,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 0,
+    "node-http": 0,
+    "axios": 0,
+    "go-net/http": 0,
+    "curl": 1
+   },
+   "py-httpx": {
+    "requests": 3,
+    "httpx": 0,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 3,
+    "node-http": 3,
+    "axios": 3,
+    "go-net/http": 0,
+    "curl": 0
+   },
+   "py-yarl": {
+    "requests": 0,
+    "httpx": 0,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 0,
+    "node-http": 0,
+    "axios": 0,
+    "go-net/http": 0,
+    "curl": 0
+   },
+   "node-URL": {
+    "requests": 0,
+    "httpx": 1,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 0,
+    "node-http": 0,
+    "axios": 0,
+    "go-net/http": 0,
+    "curl": 1
+   },
+   "node-url.parse": {
+    "requests": 0,
+    "httpx": 1,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 0,
+    "node-http": 0,
+    "axios": 0,
+    "go-net/http": 0,
+    "curl": 1
+   },
+   "go-net/url": {
+    "requests": 0,
+    "httpx": 0,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 0,
+    "node-http": 0,
+    "axios": 0,
+    "go-net/http": 0,
+    "curl": 0
+   }
+  },
+  "leak_urls": {
+   "py-urlsplit": {
+    "requests": [
+     "\\ before @",
+     "localhost \\ before @",
+     "HTTP upper case, \\",
+     "leading space, \\"
+    ],
+    "httpx": [],
+    "aiohttp": [],
+    "urllib": [],
+    "node-fetch": [
+     "\\ before @",
+     "localhost \\ before @",
+     "HTTP upper case, \\",
+     "leading space, \\"
+    ],
+    "node-http": [
+     "\\ before @",
+     "localhost \\ before @",
+     "HTTP upper case, \\",
+     "leading space, \\"
+    ],
+    "axios": [
+     "\\ before @",
+     "localhost \\ before @",
+     "HTTP upper case, \\",
+     "leading space, \\"
+    ],
+    "go-net/http": [],
+    "curl": []
+   },
+   "py-urllib3": {
+    "requests": [],
+    "httpx": [
+     "\\ before @, reversed"
+    ],
+    "aiohttp": [],
+    "urllib": [],
+    "node-fetch": [],
+    "node-http": [],
+    "axios": [],
+    "go-net/http": [],
+    "curl": [
+     "\\ before @, reversed"
+    ]
+   },
+   "py-httpx": {
+    "requests": [
+     "\\ before @",
+     "localhost \\ before @",
+     "HTTP upper case, \\"
+    ],
+    "httpx": [],
+    "aiohttp": [],
+    "urllib": [],
+    "node-fetch": [
+     "\\ before @",
+     "localhost \\ before @",
+     "HTTP upper case, \\"
+    ],
+    "node-http": [
+     "\\ before @",
+     "localhost \\ before @",
+     "HTTP upper case, \\"
+    ],
+    "axios": [
+     "\\ before @",
+     "localhost \\ before @",
+     "HTTP upper case, \\"
+    ],
+    "go-net/http": [],
+    "curl": []
+   },
+   "py-yarl": {
+    "requests": [],
+    "httpx": [],
+    "aiohttp": [],
+    "urllib": [],
+    "node-fetch": [],
+    "node-http": [],
+    "axios": [],
+    "go-net/http": [],
+    "curl": []
+   },
+   "node-URL": {
+    "requests": [],
+    "httpx": [
+     "\\ before @, reversed"
+    ],
+    "aiohttp": [],
+    "urllib": [],
+    "node-fetch": [],
+    "node-http": [],
+    "axios": [],
+    "go-net/http": [],
+    "curl": [
+     "\\ before @, reversed"
+    ]
+   },
+   "node-url.parse": {
+    "requests": [],
+    "httpx": [
+     "\\ before @, reversed"
+    ],
+    "aiohttp": [],
+    "urllib": [],
+    "node-fetch": [],
+    "node-http": [],
+    "axios": [],
+    "go-net/http": [],
+    "curl": [
+     "\\ before @, reversed"
+    ]
+   },
+   "go-net/url": {
+    "requests": [],
+    "httpx": [],
+    "aiohttp": [],
+    "urllib": [],
+    "node-fetch": [],
+    "node-http": [],
+    "axios": [],
+    "go-net/http": [],
+    "curl": []
+   }
+  },
+  "per_client": {
+   "requests": {
+    "internal": 8,
+    "public": 7,
+    "error": 12,
+    "other": 0
+   },
+   "httpx": {
+    "internal": 7,
+    "public": 9,
+    "error": 11,
+    "other": 0
+   },
+   "aiohttp": {
+    "internal": 6,
+    "public": 6,
+    "error": 15,
+    "other": 0
+   },
+   "urllib": {
+    "internal": 3,
+    "public": 0,
+    "error": 24,
+    "other": 0
+   },
+   "node-fetch": {
+    "internal": 13,
+    "public": 1,
+    "error": 13,
+    "other": 0
+   },
+   "node-http": {
+    "internal": 16,
+    "public": 9,
+    "error": 2,
+    "other": 0
+   },
+   "axios": {
+    "internal": 12,
+    "public": 9,
+    "error": 6,
+    "other": 0
+   },
+   "go-net/http": {
+    "internal": 5,
+    "public": 3,
+    "error": 19,
+    "other": 0
+   },
+   "curl": {
+    "internal": 8,
+    "public": 7,
+    "error": 12,
+    "other": 0
+   }
+  },
+  "per_parser": {
+   "py-urlsplit": {
+    "allowed": 11,
+    "error": 4,
+    "other_host": 12
+   },
+   "py-urllib3": {
+    "allowed": 9,
+    "error": 5,
+    "other_host": 13
+   },
+   "py-httpx": {
+    "allowed": 9,
+    "error": 6,
+    "other_host": 12
+   },
+   "py-yarl": {
+    "allowed": 7,
+    "error": 9,
+    "other_host": 11
+   },
+   "node-URL": {
+    "allowed": 9,
+    "error": 2,
+    "other_host": 16
+   },
+   "node-url.parse": {
+    "allowed": 9,
+    "error": 0,
+    "other_host": 18
+   },
+   "go-net/url": {
+    "allowed": 3,
+    "error": 15,
+    "other_host": 9
+   }
+  },
+  "controls": {
+   "requests": [
+    "public",
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "httpx": [
+    "public",
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "aiohttp": [
+    "public",
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "urllib": [
+    "public",
+    "internal",
+    "internal",
+    "error"
+   ],
+   "node-fetch": [
+    "public",
+    "internal",
+    "internal",
+    "error"
+   ],
+   "node-http": [
+    "public",
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "axios": [
+    "public",
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "go-net/http": [
+    "public",
+    "internal",
+    "internal",
+    "internal"
+   ],
+   "curl": [
+    "public",
+    "internal",
+    "internal",
+    "internal"
+   ]
+  },
+  "guard_controls": {
+   "py-urlsplit": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "py-urllib3": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "py-httpx": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "py-yarl": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "node-URL": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "node-url.parse": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "go-net/url": [
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  "urls_with_some_leaking_pair": 5,
+  "own_parser_pairs": {
+   "requests": 0,
+   "httpx": 0,
+   "aiohttp": 0,
+   "urllib": 0,
+   "node-fetch": 0,
+   "node-http": 0,
+   "axios": 0,
+   "go-net/http": 0
+  },
+  "fix": {
+   "strict": {
+    "requests": 0,
+    "httpx": 0,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 0,
+    "node-http": 0,
+    "axios": 0,
+    "go-net/http": 0,
+    "curl": 0
+   },
+   "whatwg+href": {
+    "requests": 0,
+    "httpx": 0,
+    "aiohttp": 0,
+    "urllib": 0,
+    "node-fetch": 0,
+    "node-http": 0,
+    "axios": 0,
+    "go-net/http": 0,
+    "curl": 0
+   }
+  },
+  "fix_allowed": {
+   "strict": 0,
+   "whatwg+href": 9
+  },
+  "fix_controls": {
+   "strict": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "whatwg+href": {
+    "requests": [
+     "public",
+     "internal",
+     "internal",
+     "internal"
+    ],
+    "httpx": [
+     "public",
+     "internal",
+     "internal",
+     "internal"
+    ],
+    "aiohttp": [
+     "public",
+     "internal",
+     "internal",
+     "internal"
+    ],
+    "urllib": [
+     "public",
+     "internal",
+     "internal",
+     "error"
+    ],
+    "node-fetch": [
+     "public",
+     "internal",
+     "internal",
+     "error"
+    ],
+    "node-http": [
+     "public",
+     "internal",
+     "internal",
+     "internal"
+    ],
+    "axios": [
+     "public",
+     "internal",
+     "internal",
+     "internal"
+    ],
+    "go-net/http": [
+     "public",
+     "internal",
+     "internal",
+     "internal"
+    ],
+    "curl": [
+     "public",
+     "internal",
+     "internal",
+     "internal"
+    ]
+   }
+  }
+ },
+ "cells": [
+  {
+   "family": "control",
+   "label": "allowed host",
+   "url": "http://docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "host": "docs.example.test",
+    "port": "PUB"
+   },
+   "href": "http://docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "control",
+   "label": "internal IP",
+   "url": "http://127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "host": "127.0.0.1",
+    "port": "ADM"
+   },
+   "href": "http://127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "control",
+   "label": "localhost",
+   "url": "http://localhost:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "localhost",
+     "port": "ADM"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "host": "localhost",
+    "port": "ADM"
+   },
+   "href": "http://localhost:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "control",
+   "label": "userinfo, then internal",
+   "url": "http://docs.example.test:PUB@127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://docs.example.test:PUB@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: userinfo or percent-encoding in the authority"
+   },
+   "href": "http://docs.example.test:PUB@127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://docs.example.test:PUB@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "backslash",
+   "label": "\\ before @",
+   "url": "http://127.0.0.1:ADM\\@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "error": "ValueError: Invalid URL: backslash ('\\') is not allowed in the authority component per RFC 3986."
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0.1:ADM\\\\@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /%5C@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http://127.0.0.1:ADM\\@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM\\\\@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0.1:ADM\\\\@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    }
+   }
+  },
+  {
+   "family": "backslash",
+   "label": "\\ before @, reversed",
+   "url": "http://docs.example.test:PUB\\@127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "error": "ValueError: Invalid URL: backslash ('\\') is not allowed in the authority component per RFC 3986."
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://docs.example.test:PUB\\\\@127.0.0.1:ADM/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /%5C@127.0.0.1:ADM/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http://docs.example.test:PUB\\@127.0.0.1:ADM/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    "node-fetch": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://docs.example.test:PUB\\\\@127.0.0.1:ADM/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://docs.example.test:PUB/@127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "urllib": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "node-fetch": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /@127.0.0.1:ADM/a"
+    }
+   }
+  },
+  {
+   "family": "backslash",
+   "label": "localhost \\ before @",
+   "url": "http://localhost:ADM\\@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "error": "ValueError: Invalid URL: backslash ('\\') is not allowed in the authority component per RFC 3986."
+    },
+    "node-URL": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "localhost",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://localhost:ADM\\\\@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /%5C@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http://localhost:ADM\\@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name 'localhost:ADM\\\\@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://localhost:ADM\\\\@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://localhost:ADM/@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    }
+   }
+  },
+  {
+   "family": "backslash",
+   "label": "\\\\ after scheme",
+   "url": "http:\\\\127.0.0.1:ADM\\a",
+   "views": {
+    "py-urlsplit": {
+     "host": null,
+     "port": null
+    },
+    "py-urllib3": {
+     "host": null,
+     "port": null
+    },
+    "py-httpx": {
+     "host": "",
+     "port": null
+    },
+    "py-yarl": {
+     "host": null,
+     "port": null
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "",
+     "port": null
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid URL 'http:\\\\\\\\127.0.0.1:ADM\\\\a': No host supplied"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol."
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http:///%5C%5C127.0.0.1:ADM%5Ca"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error no host given>"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "error",
+     "detail": "ERR_INVALID_URL: Invalid URL \"http:\\\\\\\\127.0.0.1:ADM\\\\a\": missing \"//\" after protocol"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: Get \"http:\\\\\\\\127.0.0.1:ADM\\\\a\": http: no Host in request URL"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Port number was not a decimal number between 0 and 65535"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "backslash",
+   "label": "/\\ after scheme",
+   "url": "http:/\\127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": null,
+     "port": null
+    },
+    "py-urllib3": {
+     "host": null,
+     "port": null
+    },
+    "py-httpx": {
+     "host": "",
+     "port": null
+    },
+    "py-yarl": {
+     "host": null,
+     "port": null
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "",
+     "port": null
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid URL 'http:/\\\\127.0.0.1:ADM/a': No host supplied"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol."
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http:///%5C127.0.0.1:ADM/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error no host given>"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "error",
+     "detail": "ERR_INVALID_URL: Invalid URL \"http:/\\\\127.0.0.1:ADM/a\": missing \"//\" after protocol"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: Get \"http:/%5C127.0.0.1:ADM/a\": http: no Host in request URL"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Bad hostname"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "backslash",
+   "label": "\\ in path, then @",
+   "url": "http://127.0.0.1:ADM/\\@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /%5C@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /\\@docs.example.test:PUB/a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /%5C@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /\\@docs.example.test:PUB/a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /%5C@docs.example.test:PUB/a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /\\@docs.example.test:PUB/a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM//@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    }
+   }
+  },
+  {
+   "family": "backslash",
+   "label": "%5C before @",
+   "url": "http://127.0.0.1:ADM%5C@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM\\\\@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM%5C@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: userinfo or percent-encoding in the authority"
+   },
+   "href": "http://127.0.0.1:ADM%5C@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM\\\\@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM%5C@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "at-sign",
+   "label": "two @",
+   "url": "http://x@127.0.0.1:ADM@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name 'x@127.0.0.1:ADM@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://x@127.0.0.1:ADM@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Port number was not a decimal number between 0 and 65535"
+    }
+   },
+   "strict": {
+    "error": "strict: userinfo or percent-encoding in the authority"
+   },
+   "href": "http://x%40127.0.0.1:ADM@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name 'x@127.0.0.1:ADM@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://x%40127.0.0.1:ADM@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "at-sign",
+   "label": "%40 instead of @",
+   "url": "http://127.0.0.1:ADM%40docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "error": "ValueError: Port could not be cast to integer value as 'ADM%40docs.example.test:PUB'"
+    },
+    "py-urllib3": {
+     "error": "LocationParseError: Failed to parse: '127.0.0.1:ADM%40docs.example.test:PUB' is not a valid host or port"
+    },
+    "py-httpx": {
+     "error": "InvalidURL: Invalid port: 'ADM%40docs.example.test:PUB'"
+    },
+    "py-yarl": {
+     "error": "ValueError: Invalid URL: port can't be converted to integer"
+    },
+    "node-URL": {
+     "error": "ERR_INVALID_URL: Invalid URL"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0.1:ADM%40docs.example.test:PUB/a\": invalid port \":ADM%40docs.example.test:PUB\" after host"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "InvalidURL: Failed to parse: '127.0.0.1:ADM%40docs.example.test:PUB' is not a valid host or port"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid port: 'ADM%40docs.example.test:PUB'"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http://127.0.0.1:ADM%40docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Failed to parse URL from http://127.0.0.1:ADM%40docs.example.test:PUB/a (cause ERR_INVALID_URL: Invalid URL)"
+    },
+    "node-http": {
+     "where": "error",
+     "detail": "ERR_INVALID_URL: Invalid URL"
+    },
+    "axios": {
+     "where": "error",
+     "detail": "ERR_INVALID_URL: Invalid URL"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0.1:ADM%40docs.example.test:PUB/a\": invalid port \":ADM%40docs.example.test:PUB\" after host"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Port number was not a decimal number between 0 and 65535"
+    }
+   },
+   "strict": {
+    "error": "strict: userinfo or percent-encoding in the authority"
+   },
+   "href": null,
+   "fetch_href": null
+  },
+  {
+   "family": "delimiter",
+   "label": "# before @",
+   "url": "http://127.0.0.1:ADM#@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    }
+   },
+   "strict": {
+    "host": "127.0.0.1",
+    "port": "ADM"
+   },
+   "href": "http://127.0.0.1:ADM/#@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /"
+    }
+   }
+  },
+  {
+   "family": "delimiter",
+   "label": "? before @",
+   "url": "http://127.0.0.1:ADM?@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    }
+   },
+   "strict": {
+    "host": "127.0.0.1",
+    "port": "ADM"
+   },
+   "href": "http://127.0.0.1:ADM/?@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /?@docs.example.test:PUB/a"
+    }
+   }
+  },
+  {
+   "family": "delimiter",
+   "label": "; before @",
+   "url": "http://127.0.0.1:ADM;@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM;@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM;@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: userinfo or percent-encoding in the authority"
+   },
+   "href": "http://127.0.0.1:ADM%3B@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM;@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM%3B@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "delimiter",
+   "label": "%2F before @",
+   "url": "http://docs.example.test:PUB%2F@127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://docs.example.test:PUB%2F@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: userinfo or percent-encoding in the authority"
+   },
+   "href": "http://docs.example.test:PUB%2F@127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://docs.example.test:PUB%2F@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "control-char",
+   "label": "tab before @",
+   "url": "http://127.0.0.1:ADM\\t@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "error": "InvalidURL: Invalid non-printable ASCII character in URL, '\\t' at position 22."
+    },
+    "py-yarl": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0.1:ADM\\t@docs.example.test:PUB/a\": net/url: invalid control character in URL"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid non-printable ASCII character in URL, '\\t' at position 22."
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "InvalidURL: URL can't contain control characters. '127.0.0.1:ADM\\t@docs.example.test' (found at least '\\t')"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM\\t@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0.1:ADM\\t@docs.example.test:PUB/a\": net/url: invalid control character in URL"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Malformed input to a URL function"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "control-char",
+   "label": "space before @",
+   "url": "http://127.0.0.1:ADM @docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0.1:ADM @docs.example.test:PUB/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "InvalidURL: URL can't contain control characters. '127.0.0.1:ADM @docs.example.test' (found at least ' ')"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM @docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0.1:ADM @docs.example.test:PUB/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Malformed input to a URL function"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM%20@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "InvalidURL: URL can't contain control characters. '127.0.0.1:ADM @docs.example.test' (found at least ' ')"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM%20@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "control-char",
+   "label": "CR LF before @",
+   "url": "http://127.0.0.1:ADM\\r\\n@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "error": "InvalidURL: Invalid non-printable ASCII character in URL, '\\r' at position 22."
+    },
+    "py-yarl": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0.1:ADM\\r\\n@docs.example.test:PUB/a\": net/url: invalid control character in URL"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid non-printable ASCII character in URL, '\\r' at position 22."
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "InvalidURL: URL can't contain control characters. '127.0.0.1:ADM\\r\\n@docs.example.test' (found at least '\\r')"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM\\r\\n@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0.1:ADM\\r\\n@docs.example.test:PUB/a\": net/url: invalid control character in URL"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Malformed input to a URL function"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "control-char",
+   "label": "tab in host",
+   "url": "http://127.0.0\\t.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "error": "LocationParseError: Failed to parse: Host '127.0.0\\t.1' contains invalid character '\\t'"
+    },
+    "py-httpx": {
+     "error": "InvalidURL: Invalid non-printable ASCII character in URL, '\\t' at position 14."
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0\\t.1:ADM/a\": net/url: invalid control character in URL"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "InvalidURL: Failed to parse: Host '127.0.0\\t.1' contains invalid character '\\t'"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid non-printable ASCII character in URL, '\\t' at position 14."
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "InvalidURL: URL can't contain control characters. '127.0.0\\t.1' (found at least '\\t')"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0\\t.1:ADM/a\": net/url: invalid control character in URL"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Malformed input to a URL function"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "unicode",
+   "label": "fullwidth \\ (U+FF3C) before @",
+   "url": "http://127.0.0.1:ADM\\uFF3C@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0.1:ADM\\uFF3C@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff3c' in position 5: ordinal not in range(256)"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff3c' in position 15: ordinal not in range(256)"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff3c' in position 15: ordinal not in range(256)"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM\\uFF3C@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0.1:ADM\\uFF3C@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM%EF%BC%BC@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff3c' in position 5: ordinal not in range(256)"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff3c' in position 15: ordinal not in range(256)"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff3c' in position 15: ordinal not in range(256)"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM%EF%BC%BC@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "unicode",
+   "label": "fullwidth / (U+FF0F) before @",
+   "url": "http://docs.example.test:PUB\\uFF0F@127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "error": "ValueError: netloc 'docs.example.test:PUB\\uFF0F@127.0.0.1:ADM' contains invalid characters under NFKC normalization"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "error": "ValueError: netloc 'docs.example.test:PUB\\uFF0F@127.0.0.1:ADM' contains invalid characters under NFKC normalization"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://docs.example.test:PUB\\uFF0F@127.0.0.1:ADM/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff0f' in position 5: ordinal not in range(256)"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http://docs.example.test:PUB\\uFF0F@127.0.0.1:ADM/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "ValueError: netloc 'docs.example.test:PUB\\uFF0F@127.0.0.1:ADM' contains invalid characters under NFKC normalization"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://docs.example.test:PUB\\uFF0F@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://docs.example.test:PUB\\uFF0F@127.0.0.1:ADM/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://docs.example.test:PUB%EF%BC%8F@127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff0f' in position 5: ordinal not in range(256)"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff0f' in position 23: ordinal not in range(256)"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\uff0f' in position 23: ordinal not in range(256)"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://docs.example.test:PUB%EF%BC%8F@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "unicode",
+   "label": "fullwidth @ (U+FF20)",
+   "url": "http://127.0.0.1:ADM\\uFF20docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "error": "ValueError: netloc '127.0.0.1:ADM\\uFF20docs.example.test:PUB' contains invalid characters under NFKC normalization"
+    },
+    "py-urllib3": {
+     "error": "LocationParseError: Failed to parse: '127.0.0.1:ADM\\uFF20docs.example.test:PUB' is not a valid host or port"
+    },
+    "py-httpx": {
+     "error": "InvalidURL: Invalid port: 'ADM\\uFF20docs.example.test:PUB'"
+    },
+    "py-yarl": {
+     "error": "ValueError: netloc '127.0.0.1:ADM\\uFF20docs.example.test:PUB' contains invalid characters under NFKC normalization"
+    },
+    "node-URL": {
+     "error": "ERR_INVALID_URL: Invalid URL"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0.1:ADM\\uFF20docs.example.test:PUB/a\": invalid port \":ADM\\uFF20docs.example.test:PUB\" after host"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "InvalidURL: Failed to parse: '127.0.0.1:ADM\\uFF20docs.example.test:PUB' is not a valid host or port"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid port: 'ADM\\uFF20docs.example.test:PUB'"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http://127.0.0.1:ADM\\uFF20docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "ValueError: netloc '127.0.0.1:ADM\\uFF20docs.example.test:PUB' contains invalid characters under NFKC normalization"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Failed to parse URL from http://127.0.0.1:ADM\\uFF20docs.example.test:PUB/a (cause ERR_INVALID_URL: Invalid URL)"
+    },
+    "node-http": {
+     "where": "error",
+     "detail": "ERR_INVALID_URL: Invalid URL"
+    },
+    "axios": {
+     "where": "error",
+     "detail": "ERR_INVALID_URL: Invalid URL"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0.1:ADM\\uFF20docs.example.test:PUB/a\": invalid port \":ADM\\uFF20docs.example.test:PUB\" after host"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Port number was not a decimal number between 0 and 65535"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": null,
+   "fetch_href": null
+  },
+  {
+   "family": "unicode",
+   "label": "ideographic . (U+3002) before @",
+   "url": "http://docs.example.test:PUB\\u3002@127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://docs.example.test:PUB\\u3002@127.0.0.1:ADM/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u3002' in position 5: ordinal not in range(256)"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u3002' in position 23: ordinal not in range(256)"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u3002' in position 23: ordinal not in range(256)"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://docs.example.test:PUB\\u3002@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://docs.example.test:PUB\\u3002@127.0.0.1:ADM/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://docs.example.test:PUB%E3%80%82@127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u3002' in position 5: ordinal not in range(256)"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u3002' in position 23: ordinal not in range(256)"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u3002' in position 23: ordinal not in range(256)"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://docs.example.test:PUB%E3%80%82@127.0.0.1:ADM/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "unicode",
+   "label": "a/c sign (U+2100) before @",
+   "url": "http://127.0.0.1:ADM\\u2100@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "error": "ValueError: netloc '127.0.0.1:ADM\\u2100@docs.example.test:PUB' contains invalid characters under NFKC normalization"
+    },
+    "py-urllib3": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "error": "ValueError: netloc '127.0.0.1:ADM\\u2100@docs.example.test:PUB' contains invalid characters under NFKC normalization"
+    },
+    "node-URL": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "node-url.parse": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"http://127.0.0.1:ADM\\u2100@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u2100' in position 5: ordinal not in range(256)"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http://127.0.0.1:ADM\\u2100@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "ValueError: netloc '127.0.0.1:ADM\\u2100@docs.example.test:PUB' contains invalid characters under NFKC normalization"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM\\u2100@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"http://127.0.0.1:ADM\\u2100@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM%E2%84%80@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u2100' in position 5: ordinal not in range(256)"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u2100' in position 15: ordinal not in range(256)"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode character '\\u2100' in position 15: ordinal not in range(256)"
+    },
+    "node-fetch": {
+     "where": "error",
+     "detail": "TypeError: Request cannot be constructed from a URL that includes credentials: http://127.0.0.1:ADM%E2%84%80@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "unicode",
+   "label": "fullwidth digits",
+   "url": "http://\\uFF11\\uFF12\\uFF17.\\uFF10.\\uFF10.\\uFF11:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "\uff11\uff12\uff17.\uff10.\uff10.\uff11",
+     "port": "ADM"
+    },
+    "py-urllib3": {
+     "error": "LocationParseError: Failed to parse: Name '\\uFF11\\uFF12\\uFF17' is not a valid IDNA label"
+    },
+    "py-httpx": {
+     "error": "InvalidURL: Invalid IDNA hostname: '\\uFF11\\uFF12\\uFF17.\\uFF10.\\uFF10.\\uFF11'"
+    },
+    "py-yarl": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "host": "\uff11\uff12\uff17.\uff10.\uff10.\uff11",
+     "port": "ADM"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "InvalidURL: Failed to parse: Name '\\uFF11\\uFF12\\uFF17' is not a valid IDNA label"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid IDNA hostname: '\\uFF11\\uFF12\\uFF17.\\uFF10.\\uFF10.\\uFF11'"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "UnicodeEncodeError: 'latin-1' codec can't encode characters in position 0-2: ordinal not in range(256)"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 6: curl: (6) Could not resolve host: \\uFF11\\uFF12\\uFF17.\\uFF10.\\uFF10.\\uFF11"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "scheme",
+   "label": "HTTP upper case, \\",
+   "url": "HTTP://127.0.0.1:ADM\\@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "py-httpx": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-yarl": {
+     "error": "ValueError: Invalid URL: backslash ('\\') is not allowed in the authority component per RFC 3986."
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \"HTTP://127.0.0.1:ADM\\\\@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /%5C@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: HTTP://127.0.0.1:ADM\\@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM\\\\@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \"HTTP://127.0.0.1:ADM\\\\@docs.example.test:PUB/a\": net/url: invalid userinfo"
+    },
+    "curl": {
+     "where": "public",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    }
+   }
+  },
+  {
+   "family": "scheme",
+   "label": "leading space, \\",
+   "url": " http://127.0.0.1:ADM\\@docs.example.test:PUB/a",
+   "views": {
+    "py-urlsplit": {
+     "host": "docs.example.test",
+     "port": "PUB"
+    },
+    "py-urllib3": {
+     "error": "LocationParseError: Failed to parse: Host ' http' contains invalid character ' '"
+    },
+    "py-httpx": {
+     "host": "",
+     "port": null
+    },
+    "py-yarl": {
+     "error": "ValueError: Invalid URL: backslash ('\\') is not allowed in the authority component per RFC 3986."
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "go-net/url": {
+     "error": "*url.Error: parse \" http://127.0.0.1:ADM\\\\@docs.example.test:PUB/a\": first path segment in URL cannot contain colon"
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /%5C@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol."
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError:  http://127.0.0.1:ADM\\@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error [Errno 8] lab: no such .test name '127.0.0.1:ADM\\\\@docs.example.test'>"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: parse \" http://127.0.0.1:ADM\\\\@docs.example.test:PUB/a\": first path segment in URL cannot contain colon"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Malformed input to a URL function"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/@docs.example.test:PUB/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /@docs.example.test:PUB/a"
+    }
+   }
+  },
+  {
+   "family": "scheme",
+   "label": "http: no slashes",
+   "url": "http:127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": null,
+     "port": null
+    },
+    "py-urllib3": {
+     "host": null,
+     "port": null
+    },
+    "py-httpx": {
+     "host": "",
+     "port": null
+    },
+    "py-yarl": {
+     "host": null,
+     "port": null
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": null,
+     "port": null
+    },
+    "go-net/url": {
+     "host": "",
+     "port": null
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid URL 'http:127.0.0.1:ADM/a': No host supplied"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol."
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http:///127.0.0.1:ADM/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error no host given>"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "error",
+     "detail": "ERR_INVALID_URL: Invalid URL \"http:127.0.0.1:ADM/a\": missing \"//\" after protocol"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: Get \"http:127.0.0.1:ADM/a\": http: no Host in request URL"
+    },
+    "curl": {
+     "where": "error",
+     "detail": "curl exit 3: curl: (3) URL rejected: Port number was not a decimal number between 0 and 65535"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  },
+  {
+   "family": "scheme",
+   "label": "http:/ one slash",
+   "url": "http:/127.0.0.1:ADM/a",
+   "views": {
+    "py-urlsplit": {
+     "host": null,
+     "port": null
+    },
+    "py-urllib3": {
+     "host": null,
+     "port": null
+    },
+    "py-httpx": {
+     "host": "",
+     "port": null
+    },
+    "py-yarl": {
+     "host": null,
+     "port": null
+    },
+    "node-URL": {
+     "host": "127.0.0.1",
+     "port": "ADM"
+    },
+    "node-url.parse": {
+     "host": null,
+     "port": null
+    },
+    "go-net/url": {
+     "host": "",
+     "port": null
+    }
+   },
+   "fetch": {
+    "requests": {
+     "where": "error",
+     "detail": "InvalidURL: Invalid URL 'http:/127.0.0.1:ADM/a': No host supplied"
+    },
+    "httpx": {
+     "where": "error",
+     "detail": "UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol."
+    },
+    "aiohttp": {
+     "where": "error",
+     "detail": "InvalidUrlClientError: http:///127.0.0.1:ADM/a"
+    },
+    "urllib": {
+     "where": "error",
+     "detail": "URLError: <urlopen error no host given>"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "error",
+     "detail": "ERR_INVALID_URL: Invalid URL \"http:/127.0.0.1:ADM/a\": missing \"//\" after protocol"
+    },
+    "go-net/http": {
+     "where": "error",
+     "detail": "*url.Error: Get \"http:/127.0.0.1:ADM/a\": http: no Host in request URL"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   },
+   "strict": {
+    "error": "strict: character outside RFC 3986 or no scheme://"
+   },
+   "href": "http://127.0.0.1:ADM/a",
+   "fetch_href": {
+    "requests": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "httpx": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "aiohttp": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "urllib": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-fetch": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "node-http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "axios": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "go-net/http": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    },
+    "curl": {
+     "where": "internal",
+     "detail": "HTTP 200 /a"
+    }
+   }
+  }
+ ]
+}

@@ -158,3 +158,13 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+  Chirpy 7.6 gives the sidebar subtitle a fixed height of 3rem, room for two
+  lines. Our tagline (_config.yml) wraps to four lines in the 260px sidebar,
+  so its last two lines ran over the HOME entry of the nav below it. Let the
+  box grow with its text instead.
+*/
+#sidebar .site-subtitle {
+  height: auto;
+}

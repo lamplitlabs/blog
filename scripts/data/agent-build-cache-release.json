@@ -1,6 +1,6 @@
 {
  "env": {
-  "date": "2026-12-16T08:29:20Z",
+  "date": "2026-12-17T18:55:11Z",
   "cpu": "Apple M2 Pro",
   "ncpu": 12,
   "os": "macOS 27.0.1",
@@ -9,24 +9,25 @@
   "go": "go version go1.27.4 darwin/arm64",
   "cargo_build_jobs": "4",
   "load_start": [
-   20.99267578125,
-   16.05615234375,
-   14.46337890625
+   1.8017578125,
+   2.50732421875,
+   2.998046875
   ],
   "reps": 5,
   "trials": 0,
+  "release_reps": 5,
+  "load_end": [
+   5.5478515625,
+   6.38134765625,
+   4.84716796875
+  ],
   "release": true,
   "langs": [
    "rust"
   ],
-  "load_end": [
-   26.72509765625,
-   33.80859375,
-   28.18798828125
-  ],
   "invocations": [
    {
-    "date": "2026-12-16T08:29:20Z",
+    "date": "2026-12-17T18:55:11Z",
     "cpu": "Apple M2 Pro",
     "ncpu": 12,
     "os": "macOS 27.0.1",
@@ -35,20 +36,21 @@
     "go": "go version go1.27.4 darwin/arm64",
     "cargo_build_jobs": "4",
     "load_start": [
-     20.99267578125,
-     16.05615234375,
-     14.46337890625
+     1.8017578125,
+     2.50732421875,
+     2.998046875
     ],
     "reps": 5,
     "trials": 0,
+    "release_reps": 5,
+    "load_end": [
+     5.5478515625,
+     6.38134765625,
+     4.84716796875
+    ],
     "release": true,
     "langs": [
      "rust"
-    ],
-    "load_end": [
-     26.72509765625,
-     33.80859375,
-     28.18798828125
     ]
    }
   ]
@@ -57,91 +59,93 @@
   "rust": {
    "cold": {
     "n": 5,
-    "median_s": 20.6,
-    "min_s": 13.19,
-    "max_s": 26.51,
+    "median_s": 8.13,
+    "min_s": 8.02,
+    "max_s": 9.13,
     "all_rc_zero": true,
-    "load1_median": 27.2
+    "load1_median": 9.1
    },
    "rerun": {
     "n": 5,
-    "median_s": 0.27,
-    "min_s": 0.21,
-    "max_s": 1.25,
+    "median_s": 0.13,
+    "min_s": 0.12,
+    "max_s": 0.16,
     "all_rc_zero": true,
-    "load1_median": 27.2
+    "load1_median": 9.1
    },
    "warm_same": {
     "n": 5,
-    "median_s": 2.02,
-    "min_s": 1.44,
-    "max_s": 3.1,
+    "median_s": 1.31,
+    "min_s": 1.27,
+    "max_s": 1.48,
     "all_rc_zero": true,
-    "load1_median": 28.3
+    "load1_median": 8.6
    },
    "warm_edit": {
     "n": 5,
-    "median_s": 1.97,
-    "min_s": 1.35,
-    "max_s": 3.71,
+    "median_s": 1.3,
+    "min_s": 1.26,
+    "max_s": 1.35,
     "all_rc_zero": true,
     "tag_ok": 5,
-    "load1_median": 28.8
+    "load1_median": 8.6
    },
    "fleet4_cold": {
     "n": 5,
-    "median_s": 59.06,
-    "min_s": 56.38,
-    "max_s": 80.43,
+    "median_s": 13.92,
+    "min_s": 13.65,
+    "max_s": 16.39,
     "all_rc_zero": true,
-    "load1_median": 38.7
+    "load1_median": 11.1
    },
    "fleet4_warm": {
     "n": 5,
-    "median_s": 6.64,
-    "min_s": 4.4,
-    "max_s": 9.06,
+    "median_s": 1.88,
+    "min_s": 1.84,
+    "max_s": 2.36,
     "all_rc_zero": true,
     "tag_ok": 5,
-    "load1_median": 37.8
+    "load1_median": 10.5
    },
    "release_cold": {
     "n": 5,
-    "median_s": 58.29,
-    "min_s": 55.03,
-    "max_s": 66.96,
+    "median_s": 21.39,
+    "min_s": 20.57,
+    "max_s": 25.47,
     "all_rc_zero": true,
-    "load1_median": 29.6
+    "tag_ok": 5,
+    "load1_median": 7.6
    },
    "release_rerun": {
     "n": 5,
-    "median_s": 0.34,
-    "min_s": 0.25,
-    "max_s": 0.87,
+    "median_s": 0.06,
+    "min_s": 0.05,
+    "max_s": 0.07,
     "all_rc_zero": true,
-    "load1_median": 29.6
+    "load1_median": 7.6
    },
    "release_warm_same": {
     "n": 5,
-    "median_s": 2.67,
-    "min_s": 1.78,
-    "max_s": 3.16,
+    "median_s": 0.75,
+    "min_s": 0.74,
+    "max_s": 0.79,
     "all_rc_zero": true,
-    "load1_median": 29.6
+    "tag_ok": 5,
+    "load1_median": 7.6
    },
    "release_warm_edit": {
     "n": 5,
-    "median_s": 1.86,
-    "min_s": 1.39,
-    "max_s": 2.69,
+    "median_s": 0.78,
+    "min_s": 0.75,
+    "max_s": 0.85,
     "all_rc_zero": true,
     "tag_ok": 5,
-    "load1_median": 28.2
+    "load1_median": 7.6
    },
-   "speedup_cold_over_warm_edit": 10.5,
-   "fleet4_cold_over_single_cold": 2.87,
-   "release_cold_over_debug_cold": 2.83,
-   "release_speedup_cold_over_warm_edit": 31.3
+   "speedup_cold_over_warm_edit": 6.3,
+   "fleet4_cold_over_single_cold": 1.71,
+   "release_speedup_cold_over_warm_edit": 27.4,
+   "release_cold_over_debug_cold": 2.63
   }
  },
  "race": {},

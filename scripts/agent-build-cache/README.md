@@ -16,6 +16,10 @@ Scripts and sample projects behind the post
   checking the release binary prints the clone's tag. One round took ~2 min (cold 120 s, warm edit
   3.5 s at load 36).
 - `summarise.py <work>`: medians and ranges into `scripts/data/agent-build-cache.json`.
+  The post's two release rows come from `scripts/data/agent-build-cache-release.json`, a 16 December
+  run (5 rounds, `--trials 0 --langs rust`) made with an earlier form of `--release-reps N` that ran
+  each release round right after a debug round; it also holds `release_cold_over_debug_cold` (2.83),
+  which today's `summarise.py` does not write.
 - `race_demo.sh <work>`: one Rust race trial with `cargo test -v`, as captured in the post.
 - `hivefleet_shot.mjs <png>`: screenshot of the build-cache rows of
   https://hivefleet.dev/docs/settings/ (playwright-core, `PLAYWRIGHT_CORE_DIR`, `BROWSER_PATH`).

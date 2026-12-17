@@ -86,8 +86,6 @@ rustflags = ["-C", "target-cpu=native"]
 
 p99 fell to 17.6 ms — another 17% — as the hash inner loop and the JSON serializer both got vectorized. Cumulative, from 38.4 ms to 17.6 ms is a 54% reduction, with zero changes to application code.
 
-![Bar chart of Rust dedup prefilter p99 latency across five cargo release profiles, dropping from 412 ms in debug to 38.4 ms at default release and down to 17.6 ms with lto fat codegen-units 1 and target-cpu native](/assets/img/posts/performance/rust-lto-codegen-units-p99-latency.webp){: width="1200" height="630" }
-
 The debug column is there for scale and as a warning: a `cargo build` (dev) binary of the same service runs a 412 ms p99, eleven times slower than even default release. If you have ever benchmarked a dev build and concluded Rust is slow, this is why.
 
 ## Throughput tells the same story

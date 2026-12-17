@@ -20,6 +20,14 @@ with coding agents), [AI security](/categories/security/), and
 [model-training](/tags/model-training/) notes) for adapting models to your
 own data.
 
+We also write about what Lamplit Labs builds, in [Lamplit-tools](/categories/lamplit-tools/).
+That includes [Hive](https://hivefleet.dev/), our open-source agent harness for an AI-native
+SDLC: agents plan, write and check the work against the project's own tests, and a
+recursive self-improvement (RSI) loop measures each change before it is kept. Hive drafts
+and checks this blog; [how its RSI loop works]({% post_url AI/2026-10-25-hive-self-improving-rsi-agent-harness %})
+and [why we automated in steps]({% post_url AI/2026-10-12-hive-automation-evolution %})
+are good places to start.
+
 Browse [All Posts](/all-posts/), the [Archives](/archives/), or jump straight to a
 [Tag](/tags/) or [Category](/categories/) that matches what you're working on.
 

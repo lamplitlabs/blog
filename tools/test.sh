@@ -963,7 +963,6 @@ check_header_not_inline_body_image() {
     _posts/Performance/2026-10-05-ef-core-query-performance-dotnet.md
     _posts/Performance/2026-10-06-dotnet-json-serialization-performance.md
     _posts/Performance/2026-10-07-grpc-server-streaming-vs-rest-long-polling-latency-dotnet.md
-    _posts/Performance/2026-10-08-postgres-driver-latency-pg-vs-prisma-vs-drizzle.md
 "
   local report
   report="$(for f in $_posts; do

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure what a build cache does for agents that verify in throwaway clones.
 
-    python3 scripts/agent-build-cache/measure.py <work-dir> [--reps N] [--release]
+    python3 scripts/agent-build-cache/measure.py <work-dir> [--reps N] [--release-reps N]
 
 Every "agent" gets a fresh copy of rustsvc/ or gosvc/ (new paths, new file
 times, like a git clone) and runs the project's verify command:
@@ -18,11 +18,12 @@ Scenarios, per language, REPS interleaved rounds:
   fleet4_cold four clones verify at once, each with its own empty cache
   fleet4_warm four clones verify at once, each in its own warm lane
 
-With --release, every Rust round is followed by a release round on the same
-host load: the same clone, edit and cache steps (release_cold, release_rerun,
-release_warm_same, release_warm_edit), with `cargo build --release --offline
--q` in place of `cargo test` and a cache of its own. Go has no release
-profile, so Go rounds are unchanged.
+Opt-in, Rust only, --release-reps N rounds (default 0) of the release build
+an agent pays when its verify step ships a binary:
+
+  release_cold       new clone, empty cache, cargo build --release --offline -q
+  release_warm_edit  new clone, a one-line edit in core, the release cache
+                     release_cold just built
 
 Plus the correctness trial `race`, run TRIALS times per language: clone B is
 copied and edited (its CLONE_TAG changes and its score function is broken,
@@ -105,13 +106,11 @@ VERIFY = {
     "rust": ["cargo", "test", "--offline", "-q"],
     "go": ["go", "test", "./..."],
 }
+RELEASE = ["cargo", "build", "--release", "--offline", "-q"]
 RUN = {
     "rust": ["cargo", "run", "--offline", "-q", "-p", "ledger-cli"],
     "go": ["go", "run", "./cmd/ledger"],
 }
-# --release: Rust only (Go has no release profile).
-VERIFY_RELEASE = ["cargo", "build", "--release", "--offline", "-q"]
-RUN_RELEASE = ["cargo", "run", "--release", "--offline", "-q", "-p", "ledger-cli"]
 
 
 def du_kb(path):
@@ -121,13 +120,54 @@ def du_kb(path):
     return int(out.split()[0])
 
 
-def verify(lang, clone, cache, cmd=None):
+def verify(lang, clone, cache):
     """Run the verify command; return wall seconds, exit code, output."""
     t0 = time.perf_counter()
-    p = subprocess.run(cmd or VERIFY[lang], cwd=clone, env=env_for(lang, cache), capture_output=True, text=True)
+    p = subprocess.run(VERIFY[lang], cwd=clone, env=env_for(lang, cache), capture_output=True, text=True)
     wall = time.perf_counter() - t0
     out = p.stdout + p.stderr
     return wall, p.returncode, out
+
+
+def release_build(clone, cache):
+    """Run the release build (Rust); return wall seconds, exit code, output."""
+    t0 = time.perf_counter()
+    p = subprocess.run(RELEASE, cwd=clone, env=env_for("rust", cache), capture_output=True, text=True)
+    wall = time.perf_counter() - t0
+    return wall, p.returncode, p.stdout + p.stderr
+
+
+def release_tag(clone, cache):
+    """CLONE_TAG printed by the release binary the build just wrote."""
+    exe = os.path.join(cache, "release", "ledger-cli")
+    p = subprocess.run([exe], cwd=clone, capture_output=True, text=True)
+    try:
+        return json.loads(p.stdout.strip().splitlines()[-1])["clone_tag"]
+    except Exception:
+        return "error: " + (p.stdout + p.stderr)[-200:]
+
+
+def release_round(work, rnd, fh):
+    """release_cold and release_warm_edit: the same clone/edit/cache steps as
+    cold and warm_edit, with cargo build --release instead of cargo test."""
+    lang = "rust"
+    base = os.path.join(work, lang, f"release-r{rnd}")
+    fresh(base)
+    os.makedirs(base)
+    cache = os.path.join(base, "cache-release")
+
+    # release_cold: new clone, empty cache.
+    c1 = copy_clone(lang, os.path.join(base, "clone-1"))
+    wall, rc, out = release_build(c1, cache)
+    log(fh, {"lang": lang, "round": rnd, "scenario": "release_cold", "wall_s": wall, "rc": rc, "tag_ok": release_tag(c1, cache) == "base", "cache_kb": du_kb(cache)})
+
+    # release_warm_edit: a sibling clone with a one-line edit in core, warm cache.
+    c2 = copy_clone(lang, os.path.join(base, "clone-2"))
+    edit(lang, c2, f"release-edit-{rnd}")
+    wall, rc, out = release_build(c2, cache)
+    log(fh, {"lang": lang, "round": rnd, "scenario": "release_warm_edit", "wall_s": wall, "rc": rc, "tag_ok": release_tag(c2, cache) == f"release-edit-{rnd}", "cache_kb": du_kb(cache)})
+
+    shutil.rmtree(base)
 
 
 def compiled_units(lang, out):
@@ -136,8 +176,8 @@ def compiled_units(lang, out):
     return None
 
 
-def program_tag(lang, clone, cache, cmd=None):
-    p = subprocess.run(cmd or RUN[lang], cwd=clone, env=env_for(lang, cache), capture_output=True, text=True)
+def program_tag(lang, clone, cache):
+    p = subprocess.run(RUN[lang], cwd=clone, env=env_for(lang, cache), capture_output=True, text=True)
     try:
         return json.loads(p.stdout.strip().splitlines()[-1])["clone_tag"]
     except Exception:
@@ -218,36 +258,6 @@ def one_round(lang, work, rnd, fh):
     shutil.rmtree(base)
 
 
-def release_round(work, rnd, fh):
-    """The cold/rerun/warm_same/warm_edit steps of one_round for Rust, with
-    `cargo build --release` and a cache of its own."""
-    lang = "rust"
-    base = os.path.join(work, lang, f"release-r{rnd}")
-    fresh(base)
-    os.makedirs(base)
-    cache = os.path.join(base, "cache-shared")
-    common = {"lang": lang, "round": rnd, "profile": "release"}
-
-    c1 = copy_clone(lang, os.path.join(base, "clone-1"))
-    wall, rc, out = verify(lang, c1, cache, VERIFY_RELEASE)
-    log(fh, {**common, "scenario": "release_cold", "wall_s": wall, "rc": rc, "cache_kb": du_kb(cache)})
-
-    wall, rc, out = verify(lang, c1, cache, VERIFY_RELEASE)
-    log(fh, {**common, "scenario": "release_rerun", "wall_s": wall, "rc": rc})
-
-    c2 = copy_clone(lang, os.path.join(base, "clone-2"))
-    wall, rc, out = verify(lang, c2, cache, VERIFY_RELEASE)
-    log(fh, {**common, "scenario": "release_warm_same", "wall_s": wall, "rc": rc, "cache_kb": du_kb(cache)})
-
-    c3 = copy_clone(lang, os.path.join(base, "clone-3"))
-    edit(lang, c3, f"edit-{rnd}")
-    wall, rc, out = verify(lang, c3, cache, VERIFY_RELEASE)
-    tag = program_tag(lang, c3, cache, RUN_RELEASE)
-    log(fh, {**common, "scenario": "release_warm_edit", "wall_s": wall, "rc": rc, "tag_ok": tag == f"edit-{rnd}", "cache_kb": du_kb(cache)})
-
-    shutil.rmtree(base)
-
-
 def touch_sources(clone):
     """The mitigation: give every source file of the clone the time now."""
     now = time.time()
@@ -288,10 +298,10 @@ def main():
     ap.add_argument("work")
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--trials", type=int, default=5)
+    ap.add_argument("--release-reps", type=int, default=0,
+                    help="rounds of release_cold/release_warm_edit (Rust, cargo build --release); 0 skips them")
     ap.add_argument("--langs", default="rust,go")
     ap.add_argument("--orders", default="race,control,race_touch")
-    ap.add_argument("--release", action="store_true",
-                    help="after each Rust round, run the same steps with cargo build --release --offline -q")
     a = ap.parse_args()
     work = os.path.abspath(a.work)
     os.makedirs(work, exist_ok=True)
@@ -312,15 +322,15 @@ def main():
         "load_start": os.getloadavg(),
         "reps": a.reps,
         "trials": a.trials,
-        "release": a.release,
-        "langs": langs,
+        "release_reps": a.release_reps,
     }
     with open(os.path.join(work, "runs.jsonl"), "a") as fh:
         for rnd in range(1, a.reps + 1):
             for lang in langs:
                 one_round(lang, work, rnd, fh)
-                if a.release and lang == "rust":
-                    release_round(work, rnd, fh)
+        if "rust" in langs:
+            for rnd in range(1, a.release_reps + 1):
+                release_round(work, rnd, fh)
         for i in range(1, a.trials + 1):
             for lang in langs:
                 for order in a.orders.split(","):

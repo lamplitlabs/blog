@@ -42,8 +42,6 @@ Each measurement copies the project into a new folder, which acts as the "clone"
 | Cache built by a sibling clone, same code | 1.91 s (1.5-2.6) | 1.34 s (0.9-1.5) |
 | Same, plus a one-line edit in the core code | 2.12 s (1.5-2.3) | 1.12 s (0.9-1.4) |
 | Same clone, run again, nothing changed | 0.18 s | 0.36 s |
-| `--release` build, empty cache | 58.29 s (55.0-67.0) | n/a |
-| `--release` build, sibling cache + edit | 1.86 s (1.4-2.7) | n/a |
 
 Three things stand out:
 
@@ -52,6 +50,20 @@ Three things stand out:
 3. **Go caches test results too, but not across clones.** In the same clone the rerun printed `(cached)` for all three test packages. In a sibling clone it printed none: the test result cache keys on the package's files and folder, so a new folder means a real test run. That is what you want from an agent's verify step anyway.
 
 For an agent fleet that verifies a few hundred times a day, 15 s a run adds up to an hour or more of machine time each day. The time also lands in the slowest part of the loop: the agent waits on the build with its context already loaded.
+
+## Debug against release, same run
+
+Some agents verify with a release build, for example when a benchmark or an end-to-end test needs optimised code. On 17 December the harness ran 5 debug rounds and then 5 release rounds of the Rust project in one invocation (`--reps 5 --release-reps 5 --trials 0 --langs rust`). The release rounds do the same clone, rerun and edit steps with `cargo build --release --offline -q` and their own cache folder, and every release binary printed its own clone's tag. The machine was quieter than in the main run, with a load average of 2 at the start and 2-14 during the rounds (medians 8-11), so these seconds are lower than the table above. Compare the two columns with each other, not with that table. Each cell is the median of 5 rounds, with the fastest and slowest round in brackets.
+
+| Rust, new clone | Debug, `cargo test` | Release build |
+| --- | ---: | ---: |
+| Empty cache | 8.13 s (8.0-9.1) | 21.39 s (20.6-25.5) |
+| Sibling clone's cache, same code | 1.31 s (1.3-1.5) | 0.75 s (0.74-0.79) |
+| Same, plus a one-line edit | 1.30 s (1.3-1.4) | 0.78 s (0.75-0.85) |
+| Same clone, run again | 0.13 s | 0.06 s |
+| Cache size | 249-296 MB | 153 MB |
+
+A cold release build cost 2.6 times a cold debug build (21.39 s against 8.13 s). The 16 December run of the same steps at a load average of about 30 gave 2.8 times (58.29 s against 20.60 s), so the ratio held while the absolute seconds moved with the load. With a warm cache the order flips: the release build with an edit took 0.78 s, less than the debug verify's 1.30 s. A release cache recompiles only the three workspace crates, like the debug one, and the release step builds one binary and runs no tests. The warm cache saved 27 times the build time for release (21.39 s down to 0.78 s), against 6 times for debug in the same run. The longer the cold build, the more a sibling's cache saves. Go has no release profile, so there is no Go column.
 
 ## Four agents at once
 
@@ -105,7 +117,7 @@ Hive is open source (MIT) and installs as one binary from [hivefleet.dev](https:
 - **Small projects.** Real services have more of their own code, so a warm build with an edit takes longer than 2 s. A larger dependency graph also makes cold builds slower, so the gap tends to grow.
 - **Offline on purpose.** Both builds run with dependencies already on disk (`--offline`, `GOPROXY=off`). A real fresh clone may also download crates or modules, and this post does not time that.
 - **The race is about Cargo's local crates.** Registry crates have a version in their fingerprint and are not affected. The trial needs B's files to be older than A's build output. In a fleet that happens when one agent clones while another is still building into the same folder.
-- **Mostly debug builds.** The chart and the fleet numbers are `cargo test` and `go test` builds, as in an agent's verify step. The two release rows come from a second run of the same harness on 16 December: 5 rounds at a load average of about 30, with `cargo build --release --offline -q` in place of `cargo test` and the clone, edit and cache steps unchanged. That run used an earlier form of the release option, which ran each release round right after a debug round; the committed script now does the same steps with `--release-reps N`, after the debug rounds. In that run the debug cold build took 20.60 s, so a cold release build costs about 2.8 times as much. The 2.8 is `release_cold_over_debug_cold` in the committed `scripts/data/agent-build-cache-release.json`; today's `summarise.py` does not write that key, so divide the two cold medians to check it. With a warm cache and the same one-line edit, a release build is as cheap as the debug verify (1.86 s against 1.97 s in the same run), because only the three workspace crates are compiled again. The release cache is also smaller, 153 MB against 249 MB, because it holds no debug info and no test binaries. Go has no release profile, so its column has no number for those rows.
+- **Debug and release ran at different times.** The chart, the first table and the fleet numbers are `cargo test` and `go test` builds from the main run, at a load average of about 30. The release table comes from a separate 17 December invocation at a load average of 2-14, with its own debug rounds for comparison. Its ratios (2.6x cold release over cold debug, 27x cold over warm release) are the numbers to carry over; its absolute seconds are not comparable with the main run's.
 
 ## Reproduce it
 
@@ -114,14 +126,14 @@ From the repository root, with Rust and Go installed and the dependencies in the
 ```bash
 python3 scripts/agent-build-cache/measure.py /tmp/abc --reps 5 --trials 10   # about 40 minutes
 python3 scripts/agent-build-cache/summarise.py /tmp/abc  # writes scripts/data/agent-build-cache.json
-python3 scripts/agent-build-cache/measure.py /tmp/abc-rel --reps 5 --release-reps 5 --trials 0 --langs rust   # the --release rows, about 2 minutes per release round
-python3 scripts/agent-build-cache/summarise.py /tmp/abc-rel  # also writes scripts/data/agent-build-cache.json; compare its release_* rows with agent-build-cache-release.json
+python3 scripts/agent-build-cache/measure.py /tmp/abc-rel --reps 5 --release-reps 5 --trials 0 --langs rust   # the debug-against-release table, about 5 minutes at low load
+python3 scripts/agent-build-cache/summarise.py /tmp/abc-rel --out scripts/data/agent-build-cache-release.json
 bash scripts/agent-build-cache/race_demo.sh /tmp/abc-demo > race-demo.txt
 node scripts/agent-build-cache/hivefleet_shot.mjs hivefleet-settings.png   # optional, needs playwright-core
 python3 scripts/agent-build-cache/gen_images.py --demo race-demo.txt --shot hivefleet-settings.png
 ```
 
-`scripts/data/agent-build-cache.json` holds the summary this post was drawn from, with the host details and load averages of each run. `--release-reps N` adds N Rust rounds of `cargo build --release --offline -q` (`release_cold` and `release_warm_edit`: same clone, edit and cache steps, its own cache) after the debug rounds. `scripts/data/agent-build-cache-release.json` holds the 16 December release run the two release rows and the 2.8x ratio were taken from, release rows beside the debug rows of the same rounds.
+`scripts/data/agent-build-cache.json` holds the summary this post was drawn from, with the host details and load averages of each run. `--release-reps N` adds N Rust rounds of `cargo build --release --offline -q` (`release_cold`, `release_rerun`, `release_warm_same` and `release_warm_edit`: the same clone, edit and cache steps, with a cache of their own) after the debug rounds. `scripts/data/agent-build-cache-release.json` holds the 17 December run behind the release table, release rows beside the debug rows of the same invocation, with `release_cold_over_debug_cold` (2.63) and `release_speedup_cold_over_warm_edit` (27.4).
 
 ## Related
 

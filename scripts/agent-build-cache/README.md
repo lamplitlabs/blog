@@ -11,15 +11,16 @@ Scripts and sample projects behind the post
   cold, warm, warm with an edit, and four at once; then runs the shared-cache race trials.
   Appends to `<work>/runs.jsonl` and `<work>/env.jsonl`. 5 rounds + 10 trials took ~40 min
   on a loaded M2 Pro.
-  `--release-reps N` (default 0) adds Rust-only `release_cold` and `release_warm_edit` rounds:
-  the same fresh-clone, one-line-edit and shared-cache steps with `cargo build --release --offline -q`,
-  checking the release binary prints the clone's tag. One round took ~2 min (cold 120 s, warm edit
-  3.5 s at load 36).
-- `summarise.py <work>`: medians and ranges into `scripts/data/agent-build-cache.json`.
-  The post's two release rows come from `scripts/data/agent-build-cache-release.json`, a 16 December
-  run (5 rounds, `--trials 0 --langs rust`) made with an earlier form of `--release-reps N` that ran
-  each release round right after a debug round; it also holds `release_cold_over_debug_cold` (2.83),
-  which today's `summarise.py` does not write.
+  `--release-reps N` (default 0) adds Rust-only release rounds after the debug rounds:
+  `release_cold`, `release_rerun`, `release_warm_same` and `release_warm_edit`, the same
+  fresh-clone, rerun, sibling-cache and one-line-edit steps with `cargo build --release --offline -q`
+  and a cache of their own, checking the release binary prints the clone's tag.
+  `--reps 5 --release-reps 5 --trials 0 --langs rust` took 4 min 42 s at load 2-14 (17 December).
+- `summarise.py <work> [--out PATH]`: medians and ranges into `scripts/data/agent-build-cache.json`
+  (or PATH). Only the languages and scenarios present in the run are written. With release rounds it
+  adds `release_speedup_cold_over_warm_edit` and, when debug rounds ran too,
+  `release_cold_over_debug_cold`. The post's release table is
+  `summarise.py <work> --out scripts/data/agent-build-cache-release.json` of the 17 December run.
 - `race_demo.sh <work>`: one Rust race trial with `cargo test -v`, as captured in the post.
 - `hivefleet_shot.mjs <png>`: screenshot of the build-cache rows of
   https://hivefleet.dev/docs/settings/ (playwright-core, `PLAYWRIGHT_CORE_DIR`, `BROWSER_PATH`).

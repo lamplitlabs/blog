@@ -22,8 +22,14 @@ Opt-in, Rust only, --release-reps N rounds (default 0) of the release build
 an agent pays when its verify step ships a binary:
 
   release_cold       new clone, empty cache, cargo build --release --offline -q
-  release_warm_edit  new clone, a one-line edit in core, the release cache
+  release_rerun      the same clone builds again with no change
+  release_warm_same  new clone of the same code, the release cache
                      release_cold just built
+  release_warm_edit  new clone, a one-line edit in core, the same cache
+
+The release rounds run after the debug rounds and use their own cache, so
+run them with --reps N too: summarise.py divides release_cold by the debug
+cold of the same invocation (release_cold_over_debug_cold).
 
 Plus the correctness trial `race`, run TRIALS times per language: clone B is
 copied and edited (its CLONE_TAG changes and its score function is broken,
@@ -161,11 +167,20 @@ def release_round(work, rnd, fh):
     wall, rc, out = release_build(c1, cache)
     log(fh, {"lang": lang, "round": rnd, "scenario": "release_cold", "wall_s": wall, "rc": rc, "tag_ok": release_tag(c1, cache) == "base", "cache_kb": du_kb(cache)})
 
-    # release_warm_edit: a sibling clone with a one-line edit in core, warm cache.
+    # release_rerun: same clone, no change.
+    wall, rc, out = release_build(c1, cache)
+    log(fh, {"lang": lang, "round": rnd, "scenario": "release_rerun", "wall_s": wall, "rc": rc})
+
+    # release_warm_same: a sibling clone of the same code, same cache.
     c2 = copy_clone(lang, os.path.join(base, "clone-2"))
-    edit(lang, c2, f"release-edit-{rnd}")
     wall, rc, out = release_build(c2, cache)
-    log(fh, {"lang": lang, "round": rnd, "scenario": "release_warm_edit", "wall_s": wall, "rc": rc, "tag_ok": release_tag(c2, cache) == f"release-edit-{rnd}", "cache_kb": du_kb(cache)})
+    log(fh, {"lang": lang, "round": rnd, "scenario": "release_warm_same", "wall_s": wall, "rc": rc, "tag_ok": release_tag(c2, cache) == "base", "cache_kb": du_kb(cache)})
+
+    # release_warm_edit: a sibling clone with a one-line edit in core, warm cache.
+    c3 = copy_clone(lang, os.path.join(base, "clone-3"))
+    edit(lang, c3, f"release-edit-{rnd}")
+    wall, rc, out = release_build(c3, cache)
+    log(fh, {"lang": lang, "round": rnd, "scenario": "release_warm_edit", "wall_s": wall, "rc": rc, "tag_ok": release_tag(c3, cache) == f"release-edit-{rnd}", "cache_kb": du_kb(cache)})
 
     shutil.rmtree(base)
 
@@ -299,7 +314,7 @@ def main():
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--trials", type=int, default=5)
     ap.add_argument("--release-reps", type=int, default=0,
-                    help="rounds of release_cold/release_warm_edit (Rust, cargo build --release); 0 skips them")
+                    help="rounds of release_cold/rerun/warm_same/warm_edit (Rust, cargo build --release); 0 skips them")
     ap.add_argument("--langs", default="rust,go")
     ap.add_argument("--orders", default="race,control,race_touch")
     a = ap.parse_args()
@@ -323,6 +338,8 @@ def main():
         "reps": a.reps,
         "trials": a.trials,
         "release_reps": a.release_reps,
+        "release": a.release_reps > 0,
+        "langs": langs,
     }
     with open(os.path.join(work, "runs.jsonl"), "a") as fh:
         for rnd in range(1, a.reps + 1):

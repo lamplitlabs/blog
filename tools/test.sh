@@ -957,7 +957,6 @@ check_header_not_inline_body_image() {
     _posts/Languages/2026-10-06-python-vs-typescript-internal-cli-tool.md
     _posts/Languages/2026-10-22-go-sync-pool-string-interning-tokenizer-sidecar.md
     _posts/Performance/2026-09-30-dotnet-cache-latency-memory-vs-redis-hybridcache.md
-    _posts/Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput.md
     _posts/Performance/2026-10-05-ef-core-query-performance-dotnet.md
     _posts/Performance/2026-10-07-grpc-server-streaming-vs-rest-long-polling-latency-dotnet.md
 "

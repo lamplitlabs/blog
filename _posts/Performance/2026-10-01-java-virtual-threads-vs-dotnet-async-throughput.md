@@ -16,8 +16,6 @@ The [Go vs .NET concurrency post]({% post_url Performance/2026-09-30-go-vs-dotne
 
 The workload is deliberately boring: an HTTP endpoint that waits 20 ms on a downstream call (a stub service on localhost that sleeps 20 ms before answering) and returns 140 bytes of JSON. Nothing is CPU-bound, so the only thing being measured is how each runtime handles 1,000 connections that are each blocked most of the time. With 1,000 connections and a 20 ms wait the theoretical ceiling is 1,000 / 0.020 s = **50,000 req/s**; a runtime that gets close is not wasting threads.
 
-![Bar chart of requests per second for Java platform threads, Java virtual threads, .NET sync-over-async, .NET async/await and Go goroutines at 1,000 connections](/assets/img/headers/performance/java-virtual-threads-vs-dotnet-async.webp){: width="1200" height="630" }
-
 ## The six servers
 
 **Java 21, platform threads (Tomcat, default pool).** Spring Boot 3.3 with `server.tomcat.threads.max=200` (the default). The handler calls the downstream with `HttpClient.send(...)`, which blocks the Tomcat worker thread.

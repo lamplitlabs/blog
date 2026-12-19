@@ -956,7 +956,6 @@ check_header_not_inline_body_image() {
     _posts/Beginner/2026-10-09-Retries_Timeouts_And_Rate_Limits.md
     _posts/Languages/2026-10-06-python-vs-typescript-internal-cli-tool.md
     _posts/Performance/2026-10-05-ef-core-query-performance-dotnet.md
-    _posts/Performance/2026-10-07-grpc-server-streaming-vs-rest-long-polling-latency-dotnet.md
 "
   local report
   report="$(for f in $_posts; do

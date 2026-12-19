@@ -15,7 +15,7 @@ After allocations in hot loops (see [the Span&lt;T&gt; post]({% post_url Perform
 
 This post takes one realistic query, an order list page with its lines and customer, and applies four changes one at a time: `AsNoTracking()`, `AsSplitQuery()`, a projection to a DTO, and a compiled query. Every step is measured with [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet) against a local SQL Server 2022 container on .NET 8 and EF Core 8. Absolute numbers depend on your hardware and data; the *ratios* are what travel.
 
-![Bar chart of mean EF Core query time per request across four tuning steps](/assets/img/headers/performance/ef-core-query-performance.webp){: width="1200" height="630" }
+![Diagram of the rows each step reads back for 500 orders: the Include query returns 2,500 wide rows with order and customer columns repeated on every line, AsSplitQuery returns 500 order rows plus 2,500 line rows, and the DTO projection returns 500 narrow rows](/assets/img/posts/performance/ef-core-result-set-shape-per-step.webp){: width="1200" height="630" }
 
 ## The model and the data
 

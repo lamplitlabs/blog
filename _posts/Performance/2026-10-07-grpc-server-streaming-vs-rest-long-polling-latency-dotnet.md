@@ -9,8 +9,6 @@ image:
   alt: "Bar chart of p99 event latency at 5,000 concurrent clients: gRPC server-streaming 14 ms, REST long-poll over HTTP/2 61 ms, REST long-poll over HTTP/1.1 148 ms, REST short-poll every 250 ms 412 ms"
 ---
 
-![Bar chart of p99 event latency at 5,000 concurrent clients: gRPC server-streaming 14 ms, REST long-poll over HTTP/2 61 ms, REST long-poll over HTTP/1.1 148 ms, REST short-poll every 250 ms 412 ms](/assets/img/headers/performance/grpc-streaming-vs-rest-polling-dotnet.webp){: width="1200" height="630" }
-
 The [gRPC vs REST JSON post]({% post_url Performance/2026-10-06-grpc-vs-rest-json-performance-dotnet-go %}) measured a request/response call. The question that followed in the comments and in two architecture reviews since was different: "we push order status updates to thousands of clients - does gRPC streaming actually beat the long-polling endpoint we already have?" That is a server-push problem, not a request problem, and the numbers are not the same. So I measured it.
 
 ## The service

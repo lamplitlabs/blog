@@ -944,11 +944,9 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-12-automation-evolution-manual-api-ai.md
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-data-residency-compliance-checklist.md
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.md
-    _posts/AI/2026-10-13-enterprise-ai-azure-openai-multi-region-failover-apim.md
     _posts/AI/2026-10-14-ai-sdlc-with-copilot-agents.md
     _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md
     _posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
-    _posts/AI/2026-10-29-enterprise-ai-llm-assistant-rollout-governance.md
     _posts/Beginner/2026-10-05-Variables_Values_References.md
     _posts/Beginner/2026-10-06-How_Language_Models_Work.md
     _posts/Beginner/2026-10-07-Calling_A_Model_From_Code.md

@@ -11,8 +11,6 @@ image:
   alt: "Four-step card for the AI SDLC with Copilot agents: spec issue with acceptance criteria, agent pull request with tests and log, review where the agent self-checks and the human sees three threads, merge once scope diff, tests and scan are green; footer notes 35 agent PRs over 6 weeks, 24 merged, 8 reworked, 3 closed"
 ---
 
-![Four steps of the agent-driven lifecycle: a spec issue with acceptance criteria and non-goals, a Copilot agent pull request with tests and attached log, a review stage where the agent self-checks against the spec and the human sees only open threads, and a merge stage gated on scope diff, tests and scanning](/assets/img/headers/ai/ai-sdlc-with-copilot-agents.webp){: width="1200" height="630" }
-
 The earlier AI SDLC posts here took one stage each: [where coding agents fit and the hand-off points]({% post_url AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points %}), [the merge gates for agent pull requests]({% post_url AI/2026-10-12-ai-sdlc-gating-ai-coding-agent-pull-requests-before-merge %}) and [the code-review agent workflow]({% post_url AI/2026-10-13-ai-sdlc-code-review-agent-workflow %}). Readers asked for the whole thing on one issue, start to finish, with what it actually looks like on screen. This is that post: one real-shaped feature on a .NET order API, taken from the written spec to a merged pull request with GitHub Copilot's coding agent doing the typing and a human doing the deciding.
 
 The numbers at the end are from six weeks of running this on two internal services, not a vendor demo.

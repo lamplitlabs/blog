@@ -18,8 +18,6 @@ This post lays out the governance model that works in practice: a four-stage rol
 
 ## The rollout pipeline
 
-![Diagram of a four-stage LLM assistant rollout pipeline - sandbox, pilot, scale and fleet - where each stage shows its scope, its data boundary and its exit gate, with one shared control plane for identity, policy, budgets, audit log and eval gates underneath](/assets/img/headers/ai/enterprise-ai-llm-assistant-rollout.webp){: width="1200" height="630" }
-
 Each stage has an owner, a data boundary and an exit gate. Nothing moves to the next stage on enthusiasm; it moves on evidence.
 
 **1. Sandbox.** One team, no real data. The assistant runs against synthetic cases or public documents. The point of this stage is not to prove value - it is to find out what the team actually wants the assistant to do, in writing, before real data is involved. Exit gate: a written use-case definition and a first eval set, even a small one.

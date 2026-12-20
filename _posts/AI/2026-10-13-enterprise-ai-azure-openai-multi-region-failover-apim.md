@@ -11,8 +11,6 @@ image:
   alt: "Four-step card: two Azure OpenAI deployments in two regions behind one APIM backend pool; circuit breaker trips on 429 and 5xx so the priority-2 region takes traffic; health probe closes the circuit and traffic returns; game day result of region pulled for 30 minutes with 0.3 percent errors and p95 up 410 ms"
 ---
 
-![Four steps of the failover design: one APIM backend pool over two regional Azure OpenAI deployments, circuit breaker on 429 and 5xx, automatic return when the probe passes, and the game-day result](/assets/img/headers/ai/enterprise-ai-azure-openai-multi-region-failover-apim.webp){: width="1200" height="630" }
-
 The [PTU vs pay-as-you-go post]({% post_url AI/2026-10-08-enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load %}) ended with an APIM backend pool that spills PTU overflow to a pay-as-you-go deployment in the same region. That handles *our* traffic growing. It does nothing when the *region* has a bad afternoon: a capacity incident in West Europe in September returned `429` with `Retry-After: 60` for eleven minutes to every deployment there, and our [retry-with-backoff client]({% post_url AI/2026-09-29-azure-openai-429-rate-limit-retry-dotnet %}) did exactly what it was told, which was to wait. Users saw a spinner for a minute and then an error.
 
 This post is the design we run now: two deployments in two regions, one APIM backend pool, a circuit breaker that stops sending traffic to a region that is failing, and a game day that proved it. All numbers are from our gateway (about 6 700 requests in the 30-minute window), not a vendor slide.

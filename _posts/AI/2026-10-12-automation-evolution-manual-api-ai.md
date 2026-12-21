@@ -11,8 +11,6 @@ image:
   alt: "Three-stage diagram of the automation evolution: 1 manual process with people and spreadsheets and a 4 percent known error rate, 2 scripted or API integration with a data contract, idempotent writes, logs and retries handling 70 percent of volume deterministically, 3 AI-assisted automation where the model handles the 30 percent tail behind a confidence gate and human review; a red box below shows the skipped path from manual straight to AI automates everything, where 3 of 3 pilots stalled before production"
 ---
 
-![Three stages: manual process, scripted/API integration with a data contract and logging, AI-assisted automation behind a confidence gate; the skipped path from manual straight to "AI automates everything" stalled 3 of 3 pilots](/assets/img/headers/ai/automation-evolution-manual-api-ai.webp){: width="1200" height="630" }
-
 The pitch deck says *"AI will automate the invoice process"*. The process in question is a shared mailbox, a spreadsheet of vendor-to-account mappings that lives on one clerk's laptop, and a monthly reconciliation that finds the mistakes. Nobody has measured how many mistakes. There is no API on either end. And the plan is to put a language model in the middle of it.
 
 I have now watched three of these pilots stall at the same place, in three different organisations, for the same reason. They jumped from stage 1 to stage 3 of an evolution that has three stages, and the stage they skipped is the one that makes the other two measurable:

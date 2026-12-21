@@ -1411,6 +1411,19 @@ check_glightbox_before_bundle() {
   echo "glightbox-load-coverage: $missing/$total built pages ($posts posts) load post.min.js/page.min.js without GLightbox before it (rule: a <script src> containing 'glightbox' precedes the bundle's <script> tag; any >0 fails)"
 }
 
+# feed.xml must parse as XML: a post description holding "<|im_start|>" once
+# reached the Atom feed unescaped and strict readers rejected the whole feed.
+check_feed_well_formed() {
+  local feed="$SITE_DIR$_baseurl/feed.xml"
+  if ! python3 -c 'import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])' "$feed" 2>/tmp/feed-xml-err.$$; then
+    echo "error: $feed is not well-formed XML: $(cat /tmp/feed-xml-err.$$)" >&2
+    rm -f /tmp/feed-xml-err.$$
+    exit 1
+  fi
+  rm -f /tmp/feed-xml-err.$$
+  echo "feed-well-formed: $feed parses as XML"
+}
+
 # A markdown link that reaches the built HTML as text, e.g. "[Title](/posts/slug/)",
 # means kramdown never parsed it: an include emitted markdown into a layout
 # (post-nav.html's category footer printed "- another post tagged X" on 182
@@ -1710,6 +1723,7 @@ main() {
   rm -f "$_build_log"
 
   check_glightbox_before_bundle
+  check_feed_well_formed
   check_raw_markdown_links
   check_product_ads
 

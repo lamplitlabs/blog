@@ -52,7 +52,7 @@ permalink: /feed.xml
   {% endif %}
 
   {% capture post_summary %}{% include post-summary.html max_length=400 %}{% endcapture %}
-  <summary>{{ post_summary | xml_escape }}</summary>
+  <summary>{{ post_summary | strip | xml_escape }}</summary>
 
   </entry>
 {% endfor %}

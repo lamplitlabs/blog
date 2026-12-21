@@ -13,8 +13,6 @@ image:
 
 Every internal-copilot pitch I have reviewed this year ends in the same argument: "we should fine-tune a model on our documents" versus "we should just put a vector index in front of GPT-4o". Both camps are usually arguing about the wrong axis. For an *internal* copilot (HR policy, engineering runbooks, sales playbooks, support macros) the decision is rarely about answer quality. It is about four operational properties: **what it costs per month, how long the user waits, how stale the answers are allowed to be, and who is allowed to see what**. This post puts numbers and a decision table on each.
 
-![RAG vs fine-tuning side-by-side for an internal copilot](/assets/img/headers/ai/rag-vs-fine-tuning-internal-copilot.webp){: width="1200" height="630" }
-
 ## The scenario
 
 To keep the comparison honest, fix the use case:

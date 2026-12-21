@@ -1,0 +1,2345 @@
+{
+ "source": "scripts/go-json-v2/run.sh + summarise.py",
+ "go": "go version go1.27.4 darwin/arm64",
+ "host": "Apple M2 Pro, macOS, shared build host",
+ "behaviour": [
+  {
+   "case": "case-insensitive name",
+   "difference": "struct fields match JSON names case-insensitively",
+   "option": "MatchCaseInsensitiveNames",
+   "legacy_v1": "{Path:/etc/passwd}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{Path:}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{Path:/etc/passwd}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{Path:/etc/passwd}",
+   "dropping_changes_it": [
+    "MatchCaseInsensitiveNames"
+   ]
+  },
+  {
+   "case": "name without the underscore",
+   "difference": "only case is folded, not _ or -",
+   "option": "MatchCaseSensitiveDelimiter",
+   "legacy_v1": "{Retries:0 DryRun:false Owner:<nil> Tags:[]}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{Retries:0 DryRun:false Owner:<nil> Tags:[]}",
+   "v2_differs": false,
+   "v2_is_error": false,
+   "v2_plus_option": "{Retries:0 DryRun:false Owner:<nil> Tags:[]}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{Retries:0 DryRun:true Owner:<nil> Tags:[]}",
+   "dropping_changes_it": [
+    "MatchCaseSensitiveDelimiter"
+   ]
+  },
+  {
+   "case": "duplicate names",
+   "difference": "duplicate object names are allowed",
+   "option": "jsontext.AllowDuplicateNames",
+   "legacy_v1": "{Path:/etc/passwd}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{Path:docs/a.md} ERR jsontext: duplicate object member name \"path\"",
+   "v2_differs": true,
+   "v2_is_error": true,
+   "v2_plus_option": "{Path:/etc/passwd}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{Path:docs/a.md} ERR jsontext: duplicate object member name \"path\"",
+   "dropping_changes_it": [
+    "jsontext.AllowDuplicateNames"
+   ]
+  },
+  {
+   "case": "invalid UTF-8",
+   "difference": "invalid UTF-8 is replaced with U+FFFD",
+   "option": "jsontext.AllowInvalidUTF8",
+   "legacy_v1": "\"caf�\"",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "\"\" ERR jsontext: invalid UTF-8 within \"/text\" after offset 12",
+   "v2_differs": true,
+   "v2_is_error": true,
+   "v2_plus_option": "\"caf�\"",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "\"\" ERR jsontext: invalid UTF-8 within \"/text\" after offset 12",
+   "dropping_changes_it": [
+    "jsontext.AllowInvalidUTF8"
+   ]
+  },
+  {
+   "case": "omitempty on bool/int/pointer",
+   "difference": "omitempty omits false, 0 and nil pointers",
+   "option": "OmitEmptyWithLegacySemantics",
+   "legacy_v1": "{}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{\"retries\":0,\"dry_run\":false}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{\"retries\":0,\"dry_run\":false}",
+   "dropping_changes_it": [
+    "OmitEmptyWithLegacySemantics"
+   ]
+  },
+  {
+   "case": "string tag on a string",
+   "difference": "`string` quotes strings and bools too",
+   "option": "StringifyWithLegacySemantics",
+   "legacy_v1": "{\"name\":\"\\\"x\\\"\",\"id\":\"42\"}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "ERR json: cannot marshal from Go string within \"/name\": invalid use of `string` tag option",
+   "v2_differs": true,
+   "v2_is_error": true,
+   "v2_plus_option": "{\"name\":\"\\\"x\\\"\",\"id\":\"42\"}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "ERR json: cannot marshal from Go string within \"/name\": invalid use of `string` tag option",
+   "dropping_changes_it": [
+    "StringifyWithLegacySemantics"
+   ]
+  },
+  {
+   "case": "nil slice and map",
+   "difference": "nil slice/map marshal as null",
+   "option": "FormatNilSliceAsNull+FormatNilMapAsNull",
+   "legacy_v1": "{\"items\":null,\"meta\":null}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{\"items\":[],\"meta\":{}}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{\"items\":null,\"meta\":null}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{\"items\":[],\"meta\":{}}",
+   "dropping_changes_it": [
+    "FormatNilMapAsNull",
+    "FormatNilSliceAsNull"
+   ]
+  },
+  {
+   "case": "array of wrong length",
+   "difference": "arrays unmarshal from any length",
+   "option": "UnmarshalArrayFromAnyLength",
+   "legacy_v1": "{C:[255 128 0]}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{C:[255 128 0]} ERR json: cannot unmarshal JSON array into Go [3]int within \"/c\": too many array elements",
+   "v2_differs": true,
+   "v2_is_error": true,
+   "v2_plus_option": "{C:[255 128 0]}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{C:[255 128 0]} ERR json: cannot unmarshal JSON array into Go [3]int within \"/c\": too many array elements",
+   "dropping_changes_it": [
+    "UnmarshalArrayFromAnyLength"
+   ]
+  },
+  {
+   "case": "byte array",
+   "difference": "[N]byte marshals as an array of numbers",
+   "option": "FormatByteArrayAsArray",
+   "legacy_v1": "{\"sum\":[222,173,190,239]}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{\"sum\":\"3q2+7w==\"}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{\"sum\":[222,173,190,239]}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{\"sum\":\"3q2+7w==\"}",
+   "dropping_changes_it": [
+    "FormatByteArrayAsArray"
+   ]
+  },
+  {
+   "case": "slice of a named byte type",
+   "difference": "[]myByte is base64 like []byte",
+   "option": "FormatBytesWithLegacySemantics",
+   "legacy_v1": "{\"raw\":\"aGk=\"}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{\"raw\":[104,105]}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{\"raw\":\"aGk=\"}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{\"raw\":[104,105]}",
+   "dropping_changes_it": [
+    "FormatBytesWithLegacySemantics"
+   ]
+  },
+  {
+   "case": "RawMessage with escapes",
+   "difference": "raw strings are written as given",
+   "option": "jsontext.PreserveRawStrings",
+   "legacy_v1": "{\"raw\":\"\\u0041\\/b\"}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{\"raw\":\"A/b\"}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{\"raw\":\"\\u0041\\/b\"}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{\"raw\":\"A/b\"}",
+   "dropping_changes_it": [
+    "jsontext.PreserveRawStrings"
+   ]
+  },
+  {
+   "case": "pointer-receiver MarshalJSON",
+   "difference": "pointer methods run only on addressable values",
+   "option": "CallMethodsWithLegacySemantics",
+   "legacy_v1": "{\"total\":{}}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{\"total\":\"19.99 EUR\"}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "ERR json: cannot marshal from Go main.money within \"/total\": Go struct has no exported fields",
+   "v2_plus_option_restores": false,
+   "v2_plus_case_insensitive_only": "{\"total\":\"19.99 EUR\"}",
+   "dropping_changes_it": [
+    "CallMethodsWithLegacySemantics",
+    "ReportErrorsWithLegacySemantics"
+   ]
+  },
+  {
+   "case": "MarshalJSON on a map key",
+   "difference": "map keys never call MarshalJSON",
+   "option": "CallMethodsWithLegacySemantics",
+   "legacy_v1": "{\"eu\":1}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{\"EU\":1}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{\"eu\":1}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{\"EU\":1}",
+   "dropping_changes_it": [
+    "CallMethodsWithLegacySemantics"
+   ]
+  },
+  {
+   "case": "map key order",
+   "difference": "maps marshal in sorted key order",
+   "option": "Deterministic",
+   "legacy_v1": "20/20 runs sorted",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "0/20 runs sorted",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "20/20 runs sorted",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "0/20 runs sorted",
+   "dropping_changes_it": [
+    "Deterministic"
+   ]
+  },
+  {
+   "case": "HTML characters",
+   "difference": "<, >, & and U+2028 are escaped",
+   "option": "jsontext.EscapeForHTML+EscapeForJS",
+   "legacy_v1": "{\"text\":\"\\u003cb\\u003ea\\u0026b\\u003c/b\\u003e\\u2028\"}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{\"text\":\"<b>a&b</b> \"}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{\"text\":\"\\u003cb\\u003ea\\u0026b\\u003c/b\\u003e\\u2028\"}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{\"text\":\"<b>a&b</b> \"}",
+   "dropping_changes_it": [
+    "jsontext.EscapeForHTML",
+    "jsontext.EscapeForJS"
+   ]
+  },
+  {
+   "case": "null into a set field",
+   "difference": "null into a non-empty value is inconsistent",
+   "option": "MergeWithLegacySemantics",
+   "legacy_v1": "{N:7}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{N:0}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{N:7}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{N:0}",
+   "dropping_changes_it": [
+    "MergeWithLegacySemantics"
+   ]
+  },
+  {
+   "case": "merge into slice and map",
+   "difference": "slice elements merge, map values replace",
+   "option": "MergeWithLegacySemantics",
+   "legacy_v1": "{List:[{A:1 B:2}] Map:map[x:{A:0 B:2}]}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "{List:[{A:0 B:2}] Map:map[x:{A:1 B:2}]}",
+   "v2_differs": true,
+   "v2_is_error": false,
+   "v2_plus_option": "{List:[{A:1 B:2}] Map:map[x:{A:0 B:2}]}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "{List:[{A:0 B:2}] Map:map[x:{A:1 B:2}]}",
+   "dropping_changes_it": [
+    "MergeWithLegacySemantics"
+   ]
+  },
+  {
+   "case": "time.Duration",
+   "difference": "Duration is a number of nanoseconds",
+   "option": "FormatDurationAsNano",
+   "legacy_v1": "{\"after\":1500000000}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "ERR json: cannot marshal from Go time.Duration within \"/after\": no default representation",
+   "v2_differs": true,
+   "v2_is_error": true,
+   "v2_plus_option": "{\"after\":1500000000}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "ERR json: cannot marshal from Go time.Duration within \"/after\": no default representation",
+   "dropping_changes_it": [
+    "FormatDurationAsNano"
+   ]
+  },
+  {
+   "case": "struct with only unexported fields",
+   "difference": "malformed types never error",
+   "option": "ReportErrorsWithLegacySemantics",
+   "legacy_v1": "{}",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "ERR json: cannot marshal from Go main.secretOnly: Go struct has no exported fields",
+   "v2_differs": true,
+   "v2_is_error": true,
+   "v2_plus_option": "{}",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "ERR json: cannot marshal from Go main.secretOnly: Go struct has no exported fields",
+   "dropping_changes_it": [
+    "ReportErrorsWithLegacySemantics"
+   ]
+  },
+  {
+   "case": "RFC 3339 comma fraction",
+   "difference": "time.Time parses loose RFC 3339",
+   "option": "ParseTimeWithLooseRFC3339",
+   "legacy_v1": "2026-12-21T10:00:00.5Z",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "0001-01-01T00:00:00Z ERR json: cannot unmarshal JSON string into Go time.Time within \"/at\": parsing time \"2026-12-21T10:00:00,5Z\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \",\" as \".\"",
+   "v2_differs": true,
+   "v2_is_error": true,
+   "v2_plus_option": "2026-12-21T10:00:00.5Z",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "0001-01-01T00:00:00Z ERR json: cannot unmarshal JSON string into Go time.Time within \"/at\": parsing time \"2026-12-21T10:00:00,5Z\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \",\" as \".\"",
+   "dropping_changes_it": [
+    "ParseTimeWithLooseRFC3339"
+   ]
+  },
+  {
+   "case": "base64 with a newline",
+   "difference": "base64 ignores \\r and \\n",
+   "option": "ParseBytesWithLooseRFC4648",
+   "legacy_v1": "\"hello\"",
+   "v1_on_v2_same": true,
+   "v2_default_options_v1_same": true,
+   "v2": "\"\" ERR json: cannot unmarshal JSON string into Go []uint8 within \"/data\": illegal character '\\n' at offset 4",
+   "v2_differs": true,
+   "v2_is_error": true,
+   "v2_plus_option": "\"hello\"",
+   "v2_plus_option_restores": true,
+   "v2_plus_case_insensitive_only": "\"\" ERR json: cannot unmarshal JSON string into Go []uint8 within \"/data\": illegal character '\\n' at offset 4",
+   "dropping_changes_it": [
+    "ParseBytesWithLooseRFC4648"
+   ]
+  }
+ ],
+ "behaviour_summary": {
+  "payloads": 21,
+  "v1_on_v2_same_as_legacy": 21,
+  "v2_differs_from_legacy": 20,
+  "v2_errors_where_legacy_did_not": 8,
+  "v2_plus_one_option_restores": 19
+ },
+ "drop_one_option_changes": {
+  "CallMethodsWithLegacySemantics": 2,
+  "Deterministic": 1,
+  "FormatByteArrayAsArray": 1,
+  "FormatBytesWithLegacySemantics": 1,
+  "FormatDurationAsNano": 1,
+  "FormatNilMapAsNull": 1,
+  "FormatNilSliceAsNull": 1,
+  "MatchCaseInsensitiveNames": 1,
+  "MatchCaseSensitiveDelimiter": 1,
+  "MergeWithLegacySemantics": 2,
+  "OmitEmptyWithLegacySemantics": 1,
+  "ParseBytesWithLooseRFC4648": 1,
+  "ParseTimeWithLooseRFC3339": 1,
+  "ReportErrorsWithLegacySemantics": 2,
+  "StringifyWithLegacySemantics": 1,
+  "UnmarshalArrayFromAnyLength": 1,
+  "jsontext.AllowDuplicateNames": 1,
+  "jsontext.AllowInvalidUTF8": 1,
+  "jsontext.EscapeForHTML": 1,
+  "jsontext.EscapeForJS": 1,
+  "jsontext.PreserveRawStrings": 1
+ },
+ "error_texts": [
+  {
+   "input": "syntax: trailing comma",
+   "legacy": "invalid character '}' looking for beginning of object key string",
+   "v1_on_v2": "invalid character '}' looking for beginning of object key string",
+   "same": true
+  },
+  {
+   "input": "syntax: truncated",
+   "legacy": "unexpected end of JSON input",
+   "v1_on_v2": "unexpected end of JSON input",
+   "same": true
+  },
+  {
+   "input": "syntax: bare word",
+   "legacy": "invalid character 'o' in literal null (expecting 'u')",
+   "v1_on_v2": "invalid character 'o' in literal null (expecting 'u')",
+   "same": true
+  },
+  {
+   "input": "syntax: single quotes",
+   "legacy": "invalid character '\\'' looking for beginning of object key string",
+   "v1_on_v2": "invalid character '\\'' looking for beginning of object key string",
+   "same": true
+  },
+  {
+   "input": "syntax: trailing data",
+   "legacy": "invalid character 'x' after top-level value",
+   "v1_on_v2": "invalid character 'x' after top-level value",
+   "same": true
+  },
+  {
+   "input": "type: string into int",
+   "legacy": "json: cannot unmarshal string into Go struct field withInt.n of type int",
+   "v1_on_v2": "json: cannot unmarshal string into Go struct field withInt.n of type int",
+   "same": true
+  },
+  {
+   "input": "type: float into int",
+   "legacy": "json: cannot unmarshal number 7.5 into Go struct field withInt.n of type int",
+   "v1_on_v2": "json: cannot unmarshal number 7.5 into Go struct field withInt.n of type int",
+   "same": true
+  },
+  {
+   "input": "type: overflow int",
+   "legacy": "json: cannot unmarshal number 99999999999999999999 into Go struct field withInt.n of type int",
+   "v1_on_v2": "json: cannot unmarshal number 99999999999999999999 into Go struct field withInt.n of type int",
+   "same": true
+  },
+  {
+   "input": "type: object into string",
+   "legacy": "json: cannot unmarshal object into Go struct field pathArgs.path of type string",
+   "v1_on_v2": "json: cannot unmarshal object into Go struct field pathArgs.path of type string",
+   "same": true
+  },
+  {
+   "input": "type: array into struct",
+   "legacy": "json: cannot unmarshal array into Go value of type main.pathArgs",
+   "v1_on_v2": "json: cannot unmarshal array into Go value of type main.pathArgs",
+   "same": true
+  },
+  {
+   "input": "type: number into bool field",
+   "legacy": "json: cannot unmarshal number into Go struct field flags.dry_run of type bool",
+   "v1_on_v2": "json: cannot unmarshal number into Go struct field flags.dry_run of type bool",
+   "same": true
+  },
+  {
+   "input": "type: string tag not a number",
+   "legacy": "json: invalid use of ,string struct tag, trying to unmarshal \"abc\" into int64",
+   "v1_on_v2": "json: cannot unmarshal number abc into Go struct field quoted.id of type int64",
+   "same": false
+  },
+  {
+   "input": "time: not RFC 3339",
+   "legacy": "parsing time \"21/12/2026\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"21/12/2026\" as \"2006\"",
+   "v1_on_v2": "parsing time \"21/12/2026\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"21/12/2026\" as \"2006\"",
+   "same": true
+  },
+  {
+   "input": "base64: bad alphabet",
+   "legacy": "illegal base64 data at input byte 0",
+   "v1_on_v2": "json: cannot unmarshal string into Go struct field blob.data of type []uint8: illegal base64 data at input byte 0",
+   "same": false
+  },
+  {
+   "input": "nil pointer target",
+   "legacy": "json: Unmarshal(nil)",
+   "v1_on_v2": "json: Unmarshal(nil)",
+   "same": true
+  }
+ ],
+ "error_texts_same": 13,
+ "binary_bytes": {
+  "size-legacy": 2994370,
+  "size-new": 3784626,
+  "size-legacy-stripped": 1974018,
+  "size-new-stripped": 2494786
+ },
+ "corpus_bytes": {
+  "string_escaped": 42062,
+  "twitter_status": 631514,
+  "synthea_fhir": 2008494,
+  "golang_source": 1940472,
+  "string_unicode": 18124,
+  "canada_geometry": 270403,
+  "citm_catalog": 1727204
+ },
+ "bench": [
+  {
+   "build": "legacy-v1",
+   "op": "Decoder",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 2645276.5,
+   "ns_min": 2581652.0,
+   "ns_max": 3636774.0,
+   "bytes_median": 1395417.0,
+   "allocs_median": 1656.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Decoder",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 11063216.0,
+   "ns_min": 10826414.0,
+   "ns_max": 15433810.0,
+   "bytes_median": 5412504.0,
+   "allocs_median": 16751.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Decoder",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 16596013.5,
+   "ns_min": 16158038.0,
+   "ns_max": 22924196.0,
+   "bytes_median": 7744816.0,
+   "allocs_median": 27186.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Decoder",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 272323.0,
+   "ns_min": 259205.0,
+   "ns_max": 371098.0,
+   "bytes_median": 192944.0,
+   "allocs_median": 194.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Decoder",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 89005.5,
+   "ns_min": 82906.0,
+   "ns_max": 116481.0,
+   "bytes_median": 83040.0,
+   "allocs_median": 75.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Decoder",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 14654694.0,
+   "ns_min": 14316260.0,
+   "ns_max": 18563228.0,
+   "bytes_median": 7782039.0,
+   "allocs_median": 29358.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Decoder",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 4400151.0,
+   "ns_min": 4210826.0,
+   "ns_max": 5362997.0,
+   "bytes_median": 2760865.0,
+   "allocs_median": 7071.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Marshal",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 741156.0,
+   "ns_min": 731622.0,
+   "ns_max": 999815.0,
+   "bytes_median": 280770.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Marshal",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 684325.0,
+   "ns_min": 663392.0,
+   "ns_max": 918028.0,
+   "bytes_median": 558146.0,
+   "allocs_median": 890.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Marshal",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 2665918.0,
+   "ns_min": 2605542.0,
+   "ns_max": 3694618.0,
+   "bytes_median": 1973080.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Marshal",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 25653.5,
+   "ns_min": 25092.0,
+   "ns_max": 35589.0,
+   "bytes_median": 18441.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Marshal",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 25673.0,
+   "ns_min": 25053.0,
+   "ns_max": 35089.0,
+   "bytes_median": 18441.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Marshal",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 6792051.0,
+   "ns_min": 6632508.0,
+   "ns_max": 9260037.0,
+   "bytes_median": 4131961.5,
+   "allocs_median": 18012.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Marshal",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 555581.5,
+   "ns_min": 541418.0,
+   "ns_max": 746206.0,
+   "bytes_median": 515031.0,
+   "allocs_median": 141.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "canada_geometry",
+   "target": "any",
+   "n": 10,
+   "ns_median": 2532935.0,
+   "ns_min": 2431115.0,
+   "ns_max": 4525539.0,
+   "bytes_median": 1339422.0,
+   "allocs_median": 52215.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 2590145.5,
+   "ns_min": 2493280.0,
+   "ns_max": 4516166.0,
+   "bytes_median": 348722.0,
+   "allocs_median": 1642.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "citm_catalog",
+   "target": "any",
+   "n": 10,
+   "ns_median": 10750259.0,
+   "ns_min": 10447417.0,
+   "ns_max": 15297036.0,
+   "bytes_median": 5131245.0,
+   "allocs_median": 95865.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 10324271.5,
+   "ns_min": 10093582.0,
+   "ns_max": 16749775.0,
+   "bytes_median": 1221068.5,
+   "allocs_median": 16748.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "golang_source",
+   "target": "any",
+   "n": 10,
+   "ns_median": 15615844.5,
+   "ns_min": 15167244.0,
+   "ns_max": 21573325.0,
+   "bytes_median": 7916597.5,
+   "allocs_median": 271264.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 16153365.5,
+   "ns_min": 15771871.0,
+   "ns_max": 22347967.0,
+   "bytes_median": 3551604.0,
+   "allocs_median": 27170.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "string_escaped",
+   "target": "any",
+   "n": 10,
+   "ns_median": 257320.0,
+   "ns_min": 252336.0,
+   "ns_max": 365130.0,
+   "bytes_median": 74048.0,
+   "allocs_median": 314.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 257379.0,
+   "ns_min": 250557.0,
+   "ns_max": 348921.0,
+   "bytes_median": 63713.0,
+   "allocs_median": 185.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "string_unicode",
+   "target": "any",
+   "n": 10,
+   "ns_median": 82230.5,
+   "ns_min": 80165.0,
+   "ns_max": 98779.0,
+   "bytes_median": 29680.0,
+   "allocs_median": 196.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 80274.5,
+   "ns_min": 78702.0,
+   "ns_max": 100554.0,
+   "bytes_median": 19320.0,
+   "allocs_median": 67.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "synthea_fhir",
+   "target": "any",
+   "n": 10,
+   "ns_median": 13808663.0,
+   "ns_min": 13546975.0,
+   "ns_max": 18737583.0,
+   "bytes_median": 7411681.5,
+   "allocs_median": 136015.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 14064391.0,
+   "ns_min": 13640825.0,
+   "ns_max": 22442369.0,
+   "bytes_median": 3598223.0,
+   "allocs_median": 29426.5
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "twitter_status",
+   "target": "any",
+   "n": 10,
+   "ns_median": 4242189.0,
+   "ns_min": 4100743.0,
+   "ns_max": 5807062.0,
+   "bytes_median": 2076682.5,
+   "allocs_median": 32125.0
+  },
+  {
+   "build": "legacy-v1",
+   "op": "Unmarshal",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 4086428.0,
+   "ns_min": 3959828.0,
+   "ns_max": 5770106.0,
+   "bytes_median": 666310.5,
+   "allocs_median": 7064.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Decoder",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 2095891.0,
+   "ns_min": 2031864.0,
+   "ns_max": 2908052.0,
+   "bytes_median": 1397884.0,
+   "allocs_median": 1647.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Decoder",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 4646305.5,
+   "ns_min": 4536331.0,
+   "ns_max": 6441547.0,
+   "bytes_median": 5199064.5,
+   "allocs_median": 7450.5
+  },
+  {
+   "build": "new-v1",
+   "op": "Decoder",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 10704733.0,
+   "ns_min": 10487920.0,
+   "ns_max": 14481780.0,
+   "bytes_median": 7435716.5,
+   "allocs_median": 13975.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Decoder",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 357129.0,
+   "ns_min": 334750.0,
+   "ns_max": 458236.0,
+   "bytes_median": 192194.0,
+   "allocs_median": 183.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Decoder",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 87244.5,
+   "ns_min": 82518.0,
+   "ns_max": 113166.0,
+   "bytes_median": 82486.0,
+   "allocs_median": 64.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Decoder",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 7308521.5,
+   "ns_min": 6970879.0,
+   "ns_max": 9487060.0,
+   "bytes_median": 7363574.0,
+   "allocs_median": 13671.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Decoder",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 2581668.0,
+   "ns_min": 2475585.0,
+   "ns_max": 3535079.0,
+   "bytes_median": 2667978.5,
+   "allocs_median": 3088.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Marshal",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 777757.0,
+   "ns_min": 758779.0,
+   "ns_max": 1093840.0,
+   "bytes_median": 281177.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Marshal",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 1021160.5,
+   "ns_min": 1000086.0,
+   "ns_max": 1382440.0,
+   "bytes_median": 579265.5,
+   "allocs_median": 447.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Marshal",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 3448921.0,
+   "ns_min": 3386592.0,
+   "ns_max": 4719740.0,
+   "bytes_median": 2044621.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Marshal",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 25697.0,
+   "ns_min": 25036.0,
+   "ns_max": 36292.0,
+   "bytes_median": 18442.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Marshal",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 25722.5,
+   "ns_min": 24858.0,
+   "ns_max": 35424.0,
+   "bytes_median": 18442.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Marshal",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 6758892.0,
+   "ns_min": 6619358.0,
+   "ns_max": 9170899.0,
+   "bytes_median": 3532815.0,
+   "allocs_median": 2588.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Marshal",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 756917.0,
+   "ns_min": 740531.0,
+   "ns_max": 1012633.0,
+   "bytes_median": 515728.0,
+   "allocs_median": 89.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "canada_geometry",
+   "target": "any",
+   "n": 10,
+   "ns_median": 3428378.0,
+   "ns_min": 3303932.0,
+   "ns_max": 4042903.0,
+   "bytes_median": 1309821.0,
+   "allocs_median": 59853.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 1751878.0,
+   "ns_min": 1688909.0,
+   "ns_max": 2161268.0,
+   "bytes_median": 348337.5,
+   "allocs_median": 1629.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "citm_catalog",
+   "target": "any",
+   "n": 10,
+   "ns_median": 8792133.5,
+   "ns_min": 8248985.0,
+   "ns_max": 10554784.0,
+   "bytes_median": 5547708.0,
+   "allocs_median": 114244.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 3530024.0,
+   "ns_min": 3424556.0,
+   "ns_max": 4502045.0,
+   "bytes_median": 1000967.0,
+   "allocs_median": 7397.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "golang_source",
+   "target": "any",
+   "n": 10,
+   "ns_median": 22075748.5,
+   "ns_min": 20547995.0,
+   "ns_max": 29986358.0,
+   "bytes_median": 7816404.0,
+   "allocs_median": 257790.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 8900447.0,
+   "ns_min": 8358393.0,
+   "ns_max": 12948263.0,
+   "bytes_median": 3238025.0,
+   "allocs_median": 13949.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "string_escaped",
+   "target": "any",
+   "n": 10,
+   "ns_median": 289187.0,
+   "ns_min": 267176.0,
+   "ns_max": 436201.0,
+   "bytes_median": 71331.0,
+   "allocs_median": 325.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 271681.5,
+   "ns_min": 253668.0,
+   "ns_max": 345472.0,
+   "bytes_median": 60644.5,
+   "allocs_median": 168.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "string_unicode",
+   "target": "any",
+   "n": 10,
+   "ns_median": 67180.0,
+   "ns_min": 62709.0,
+   "ns_max": 98730.0,
+   "bytes_median": 27216.5,
+   "allocs_median": 207.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 56216.5,
+   "ns_min": 53007.0,
+   "ns_max": 81250.0,
+   "bytes_median": 16501.5,
+   "allocs_median": 50.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "synthea_fhir",
+   "target": "any",
+   "n": 10,
+   "ns_median": 13026656.0,
+   "ns_min": 11951422.0,
+   "ns_max": 16464079.0,
+   "bytes_median": 7814903.5,
+   "allocs_median": 163146.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 5863231.5,
+   "ns_min": 5520438.0,
+   "ns_max": 9005352.0,
+   "bytes_median": 3170622.0,
+   "allocs_median": 13673.5
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "twitter_status",
+   "target": "any",
+   "n": 10,
+   "ns_median": 3987066.5,
+   "ns_min": 3781207.0,
+   "ns_max": 5243596.0,
+   "bytes_median": 2066938.0,
+   "allocs_median": 38277.0
+  },
+  {
+   "build": "new-v1",
+   "op": "Unmarshal",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 1883858.5,
+   "ns_min": 1822951.0,
+   "ns_max": 2728483.0,
+   "bytes_median": 569241.0,
+   "allocs_median": 3063.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Decoder",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 1524169.5,
+   "ns_min": 1441175.0,
+   "ns_max": 1799530.0,
+   "bytes_median": 348272.5,
+   "allocs_median": 1629.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Decoder",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 2829499.0,
+   "ns_min": 2625458.0,
+   "ns_max": 4819758.0,
+   "bytes_median": 998945.5,
+   "allocs_median": 7286.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Decoder",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 7198631.5,
+   "ns_min": 6931338.0,
+   "ns_max": 11649293.0,
+   "bytes_median": 3238065.0,
+   "allocs_median": 13948.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Decoder",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 193795.5,
+   "ns_min": 184717.0,
+   "ns_max": 311742.0,
+   "bytes_median": 61194.0,
+   "allocs_median": 180.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Decoder",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 31471.5,
+   "ns_min": 29409.0,
+   "ns_max": 54905.0,
+   "bytes_median": 16552.5,
+   "allocs_median": 51.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Decoder",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 4824766.0,
+   "ns_min": 4442033.0,
+   "ns_max": 7915223.0,
+   "bytes_median": 3174429.0,
+   "allocs_median": 14564.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Decoder",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 1490833.0,
+   "ns_min": 1380156.0,
+   "ns_max": 2734479.0,
+   "bytes_median": 567681.5,
+   "allocs_median": 2982.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Marshal",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 832644.5,
+   "ns_min": 759430.0,
+   "ns_max": 1608079.0,
+   "bytes_median": 281388.5,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Marshal",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 1036981.0,
+   "ns_min": 968062.0,
+   "ns_max": 2557574.0,
+   "bytes_median": 517374.0,
+   "allocs_median": 125.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Marshal",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 3667173.5,
+   "ns_min": 3416827.0,
+   "ns_max": 6230863.0,
+   "bytes_median": 2059565.5,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Marshal",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 27825.0,
+   "ns_min": 25534.0,
+   "ns_max": 43325.0,
+   "bytes_median": 18442.0,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Marshal",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 27434.0,
+   "ns_min": 25219.0,
+   "ns_max": 35832.0,
+   "bytes_median": 18442.5,
+   "allocs_median": 1.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Marshal",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 7039288.5,
+   "ns_min": 6521997.0,
+   "ns_max": 9504857.0,
+   "bytes_median": 3475276.5,
+   "allocs_median": 2557.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Marshal",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 801065.0,
+   "ns_min": 731826.0,
+   "ns_max": 1063088.0,
+   "bytes_median": 506248.5,
+   "allocs_median": 49.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "canada_geometry",
+   "target": "any",
+   "n": 10,
+   "ns_median": 1827734.0,
+   "ns_min": 1757228.0,
+   "ns_max": 2234063.0,
+   "bytes_median": 1011729.5,
+   "allocs_median": 37898.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 1471612.0,
+   "ns_min": 1445180.0,
+   "ns_max": 1933309.0,
+   "bytes_median": 348192.0,
+   "allocs_median": 1628.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "citm_catalog",
+   "target": "any",
+   "n": 10,
+   "ns_median": 4410453.5,
+   "ns_min": 4191810.0,
+   "ns_max": 6944584.0,
+   "bytes_median": 4966387.5,
+   "allocs_median": 81007.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 2649517.0,
+   "ns_min": 2534298.0,
+   "ns_max": 3312832.0,
+   "bytes_median": 998823.0,
+   "allocs_median": 7284.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "golang_source",
+   "target": "any",
+   "n": 10,
+   "ns_median": 10942124.0,
+   "ns_min": 10289038.0,
+   "ns_max": 23947885.0,
+   "bytes_median": 6991304.0,
+   "allocs_median": 218841.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 7017491.5,
+   "ns_min": 6679498.0,
+   "ns_max": 9134595.0,
+   "bytes_median": 3237833.0,
+   "allocs_median": 13947.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "string_escaped",
+   "target": "any",
+   "n": 10,
+   "ns_median": 204710.0,
+   "ns_min": 188141.0,
+   "ns_max": 293689.0,
+   "bytes_median": 71048.5,
+   "allocs_median": 299.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 194940.5,
+   "ns_min": 183255.0,
+   "ns_max": 328596.0,
+   "bytes_median": 60613.0,
+   "allocs_median": 168.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "string_unicode",
+   "target": "any",
+   "n": 10,
+   "ns_median": 36882.0,
+   "ns_min": 34523.0,
+   "ns_max": 53530.0,
+   "bytes_median": 26937.0,
+   "allocs_median": 181.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 31374.0,
+   "ns_min": 30183.0,
+   "ns_max": 46725.0,
+   "bytes_median": 16502.0,
+   "allocs_median": 50.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "synthea_fhir",
+   "target": "any",
+   "n": 10,
+   "ns_median": 6723602.5,
+   "ns_min": 5820915.0,
+   "ns_max": 9167216.0,
+   "bytes_median": 6921241.0,
+   "allocs_median": 117465.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 4629852.5,
+   "ns_min": 4215728.0,
+   "ns_max": 6583147.0,
+   "bytes_median": 3174266.5,
+   "allocs_median": 14563.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "twitter_status",
+   "target": "any",
+   "n": 10,
+   "ns_median": 2429019.5,
+   "ns_min": 2072198.0,
+   "ns_max": 5583160.0,
+   "bytes_median": 1999203.0,
+   "allocs_median": 28100.0
+  },
+  {
+   "build": "new-v2",
+   "op": "Unmarshal",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "n": 10,
+   "ns_median": 1539430.0,
+   "ns_min": 1315335.0,
+   "ns_max": 2661966.0,
+   "bytes_median": 567603.0,
+   "allocs_median": 2981.0
+  }
+ ],
+ "bench_ratios": [
+  {
+   "op": "Decoder",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "legacy_ns": 2645276.5,
+   "v1_on_v2_speedup": 1.26212503417401,
+   "v2_api_speedup": 1.7355527059162383,
+   "legacy_allocs": 1656.0,
+   "v1_on_v2_allocs": 1647.0,
+   "legacy_bytes": 1395417.0,
+   "v1_on_v2_bytes": 1397884.0
+  },
+  {
+   "op": "Decoder",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "legacy_ns": 11063216.0,
+   "v1_on_v2_speedup": 2.3810780414675703,
+   "v2_api_speedup": 3.9099557907601312,
+   "legacy_allocs": 16751.0,
+   "v1_on_v2_allocs": 7450.5,
+   "legacy_bytes": 5412504.0,
+   "v1_on_v2_bytes": 5199064.5
+  },
+  {
+   "op": "Decoder",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "legacy_ns": 16596013.5,
+   "v1_on_v2_speedup": 1.5503435256161924,
+   "v2_api_speedup": 2.30544006871306,
+   "legacy_allocs": 27186.0,
+   "v1_on_v2_allocs": 13975.0,
+   "legacy_bytes": 7744816.0,
+   "v1_on_v2_bytes": 7435716.5
+  },
+  {
+   "op": "Decoder",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "legacy_ns": 272323.0,
+   "v1_on_v2_speedup": 0.7625339863186692,
+   "v2_api_speedup": 1.4052080672667837,
+   "legacy_allocs": 194.0,
+   "v1_on_v2_allocs": 183.0,
+   "legacy_bytes": 192944.0,
+   "v1_on_v2_bytes": 192194.0
+  },
+  {
+   "op": "Decoder",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "legacy_ns": 89005.5,
+   "v1_on_v2_speedup": 1.020184653473858,
+   "v2_api_speedup": 2.8281302130499024,
+   "legacy_allocs": 75.0,
+   "v1_on_v2_allocs": 64.0,
+   "legacy_bytes": 83040.0,
+   "v1_on_v2_bytes": 82486.0
+  },
+  {
+   "op": "Decoder",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "legacy_ns": 14654694.0,
+   "v1_on_v2_speedup": 2.0051516575548147,
+   "v2_api_speedup": 3.037389585318749,
+   "legacy_allocs": 29358.0,
+   "v1_on_v2_allocs": 13671.0,
+   "legacy_bytes": 7782039.0,
+   "v1_on_v2_bytes": 7363574.0
+  },
+  {
+   "op": "Decoder",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "legacy_ns": 4400151.0,
+   "v1_on_v2_speedup": 1.7043829803057557,
+   "v2_api_speedup": 2.9514714257062997,
+   "legacy_allocs": 7071.0,
+   "v1_on_v2_allocs": 3088.0,
+   "legacy_bytes": 2760865.0,
+   "v1_on_v2_bytes": 2667978.5
+  },
+  {
+   "op": "Marshal",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "legacy_ns": 741156.0,
+   "v1_on_v2_speedup": 0.952940314262681,
+   "v2_api_speedup": 0.8901229756516736,
+   "legacy_allocs": 1.0,
+   "v1_on_v2_allocs": 1.0,
+   "legacy_bytes": 280770.0,
+   "v1_on_v2_bytes": 281177.0
+  },
+  {
+   "op": "Marshal",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "legacy_ns": 684325.0,
+   "v1_on_v2_speedup": 0.6701444092285199,
+   "v2_api_speedup": 0.659920480703118,
+   "legacy_allocs": 890.0,
+   "v1_on_v2_allocs": 447.0,
+   "legacy_bytes": 558146.0,
+   "v1_on_v2_bytes": 579265.5
+  },
+  {
+   "op": "Marshal",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "legacy_ns": 2665918.0,
+   "v1_on_v2_speedup": 0.7729716047424687,
+   "v2_api_speedup": 0.7269680586424395,
+   "legacy_allocs": 1.0,
+   "v1_on_v2_allocs": 1.0,
+   "legacy_bytes": 1973080.0,
+   "v1_on_v2_bytes": 2044621.0
+  },
+  {
+   "op": "Marshal",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "legacy_ns": 25653.5,
+   "v1_on_v2_speedup": 0.9983071953924583,
+   "v2_api_speedup": 0.921958670260557,
+   "legacy_allocs": 1.0,
+   "v1_on_v2_allocs": 1.0,
+   "legacy_bytes": 18441.0,
+   "v1_on_v2_bytes": 18442.0
+  },
+  {
+   "op": "Marshal",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "legacy_ns": 25673.0,
+   "v1_on_v2_speedup": 0.9980756147341822,
+   "v2_api_speedup": 0.9358095793540862,
+   "legacy_allocs": 1.0,
+   "v1_on_v2_allocs": 1.0,
+   "legacy_bytes": 18441.0,
+   "v1_on_v2_bytes": 18442.0
+  },
+  {
+   "op": "Marshal",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "legacy_ns": 6792051.0,
+   "v1_on_v2_speedup": 1.0049059816313088,
+   "v2_api_speedup": 0.9648774872630949,
+   "legacy_allocs": 18012.0,
+   "v1_on_v2_allocs": 2588.0,
+   "legacy_bytes": 4131961.5,
+   "v1_on_v2_bytes": 3532815.0
+  },
+  {
+   "op": "Marshal",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "legacy_ns": 555581.5,
+   "v1_on_v2_speedup": 0.7340058421200739,
+   "v2_api_speedup": 0.6935535817942364,
+   "legacy_allocs": 141.0,
+   "v1_on_v2_allocs": 89.0,
+   "legacy_bytes": 515031.0,
+   "v1_on_v2_bytes": 515728.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "canada_geometry",
+   "target": "any",
+   "legacy_ns": 2532935.0,
+   "v1_on_v2_speedup": 0.73881438977849,
+   "v2_api_speedup": 1.3858334965591272,
+   "legacy_allocs": 52215.0,
+   "v1_on_v2_allocs": 59853.0,
+   "legacy_bytes": 1339422.0,
+   "v1_on_v2_bytes": 1309821.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "canada_geometry",
+   "target": "concrete",
+   "legacy_ns": 2590145.5,
+   "v1_on_v2_speedup": 1.4784965048936056,
+   "v2_api_speedup": 1.7600736471298142,
+   "legacy_allocs": 1642.0,
+   "v1_on_v2_allocs": 1629.0,
+   "legacy_bytes": 348722.0,
+   "v1_on_v2_bytes": 348337.5
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "citm_catalog",
+   "target": "any",
+   "legacy_ns": 10750259.0,
+   "v1_on_v2_speedup": 1.2227133493821494,
+   "v2_api_speedup": 2.4374497996634585,
+   "legacy_allocs": 95865.0,
+   "v1_on_v2_allocs": 114244.0,
+   "legacy_bytes": 5131245.0,
+   "v1_on_v2_bytes": 5547708.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "citm_catalog",
+   "target": "concrete",
+   "legacy_ns": 10324271.5,
+   "v1_on_v2_speedup": 2.9247029198668337,
+   "v2_api_speedup": 3.8966617311759086,
+   "legacy_allocs": 16748.0,
+   "v1_on_v2_allocs": 7397.0,
+   "legacy_bytes": 1221068.5,
+   "v1_on_v2_bytes": 1000967.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "golang_source",
+   "target": "any",
+   "legacy_ns": 15615844.5,
+   "v1_on_v2_speedup": 0.7073755392710693,
+   "v2_api_speedup": 1.4271310122239522,
+   "legacy_allocs": 271264.0,
+   "v1_on_v2_allocs": 257790.0,
+   "legacy_bytes": 7916597.5,
+   "v1_on_v2_bytes": 7816404.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "golang_source",
+   "target": "concrete",
+   "legacy_ns": 16153365.5,
+   "v1_on_v2_speedup": 1.814893735112405,
+   "v2_api_speedup": 2.301871758590659,
+   "legacy_allocs": 27170.0,
+   "v1_on_v2_allocs": 13949.0,
+   "legacy_bytes": 3551604.0,
+   "v1_on_v2_bytes": 3238025.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "string_escaped",
+   "target": "any",
+   "legacy_ns": 257320.0,
+   "v1_on_v2_speedup": 0.8898048667471221,
+   "v2_api_speedup": 1.256997704069171,
+   "legacy_allocs": 314.0,
+   "v1_on_v2_allocs": 325.0,
+   "legacy_bytes": 74048.0,
+   "v1_on_v2_bytes": 71331.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "string_escaped",
+   "target": "concrete",
+   "legacy_ns": 257379.0,
+   "v1_on_v2_speedup": 0.9473556351831096,
+   "v2_api_speedup": 1.32029516698685,
+   "legacy_allocs": 185.0,
+   "v1_on_v2_allocs": 168.0,
+   "legacy_bytes": 63713.0,
+   "v1_on_v2_bytes": 60644.5
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "string_unicode",
+   "target": "any",
+   "legacy_ns": 82230.5,
+   "v1_on_v2_speedup": 1.2240324501339686,
+   "v2_api_speedup": 2.2295564231874625,
+   "legacy_allocs": 196.0,
+   "v1_on_v2_allocs": 207.0,
+   "legacy_bytes": 29680.0,
+   "v1_on_v2_bytes": 27216.5
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "string_unicode",
+   "target": "concrete",
+   "legacy_ns": 80274.5,
+   "v1_on_v2_speedup": 1.4279526473544244,
+   "v2_api_speedup": 2.5586313508000256,
+   "legacy_allocs": 67.0,
+   "v1_on_v2_allocs": 50.0,
+   "legacy_bytes": 19320.0,
+   "v1_on_v2_bytes": 16501.5
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "synthea_fhir",
+   "target": "any",
+   "legacy_ns": 13808663.0,
+   "v1_on_v2_speedup": 1.0600312927584792,
+   "v2_api_speedup": 2.0537595730860057,
+   "legacy_allocs": 136015.0,
+   "v1_on_v2_allocs": 163146.0,
+   "legacy_bytes": 7411681.5,
+   "v1_on_v2_bytes": 7814903.5
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "synthea_fhir",
+   "target": "concrete",
+   "legacy_ns": 14064391.0,
+   "v1_on_v2_speedup": 2.3987439349785182,
+   "v2_api_speedup": 3.0377622181268196,
+   "legacy_allocs": 29426.5,
+   "v1_on_v2_allocs": 13673.5,
+   "legacy_bytes": 3598223.0,
+   "v1_on_v2_bytes": 3170622.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "twitter_status",
+   "target": "any",
+   "legacy_ns": 4242189.0,
+   "v1_on_v2_speedup": 1.0639875206495804,
+   "v2_api_speedup": 1.7464614837386032,
+   "legacy_allocs": 32125.0,
+   "v1_on_v2_allocs": 38277.0,
+   "legacy_bytes": 2076682.5,
+   "v1_on_v2_bytes": 2066938.0
+  },
+  {
+   "op": "Unmarshal",
+   "corpus": "twitter_status",
+   "target": "concrete",
+   "legacy_ns": 4086428.0,
+   "v1_on_v2_speedup": 2.169179903904672,
+   "v2_api_speedup": 2.654507187725327,
+   "legacy_allocs": 7064.0,
+   "v1_on_v2_allocs": 3063.0,
+   "legacy_bytes": 666310.5,
+   "v1_on_v2_bytes": 569241.0
+  }
+ ],
+ "bench_geomean_speedup": {
+  "Decoder/concrete/v1_on_v2_speedup": 1.4326385144239007,
+  "Decoder/concrete/v2_api_speedup": 2.4677779932702975,
+  "Marshal/concrete/v1_on_v2_speedup": 0.8651529450622708,
+  "Marshal/concrete/v2_api_speedup": 0.8187093035368133,
+  "Unmarshal/any/v1_on_v2_speedup": 0.9660041565842964,
+  "Unmarshal/any/v2_api_speedup": 1.7408744403376897,
+  "Unmarshal/concrete/v1_on_v2_speedup": 1.7737574180172035,
+  "Unmarshal/concrete/v2_api_speedup": 2.3780298434435134
+ },
+ "option_cost": [
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "AllowDuplicateNames",
+   "ns_median": 1080962.0,
+   "speed_vs_full_v1": 0.9325286180272757,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "AllowInvalidUTF8",
+   "ns_median": 1099178.0,
+   "speed_vs_full_v1": 0.9170743955937982,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "Deterministic",
+   "ns_median": 963533.0,
+   "speed_vs_full_v1": 1.046179009956068,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "EscapeForHTML+JS",
+   "ns_median": 1002754.0,
+   "speed_vs_full_v1": 1.005259515294878,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "MatchCaseInsensitiveNames",
+   "ns_median": 1005871.0,
+   "speed_vs_full_v1": 1.0021444101679042,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "MergeWithLegacySemantics",
+   "ns_median": 1005191.0,
+   "speed_vs_full_v1": 1.0028223491853787,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "PreserveRawStrings",
+   "ns_median": 1009215.0,
+   "speed_vs_full_v1": 0.9988238383297909,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "all_(plain_v2)",
+   "ns_median": 963376.0,
+   "speed_vs_full_v1": 1.0463495042434108,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "none",
+   "ns_median": 1017636.0,
+   "speed_vs_full_v1": 0.9905585101156013,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "Marshal",
+   "dropped": "none-again",
+   "ns_median": 998420.0,
+   "speed_vs_full_v1": 1.0096232046633682,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "AllowDuplicateNames",
+   "ns_median": 6045444.0,
+   "speed_vs_full_v1": 1.3993267492015475,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "AllowInvalidUTF8",
+   "ns_median": 9288474.0,
+   "speed_vs_full_v1": 0.9107579458154267,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "Deterministic",
+   "ns_median": 8490583.0,
+   "speed_vs_full_v1": 0.9963451861903947,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "EscapeForHTML+JS",
+   "ns_median": 8515749.0,
+   "speed_vs_full_v1": 0.993400756645129,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "MatchCaseInsensitiveNames",
+   "ns_median": 8410879.0,
+   "speed_vs_full_v1": 1.0057868505776864,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "MergeWithLegacySemantics",
+   "ns_median": 8493969.0,
+   "speed_vs_full_v1": 0.9959480073449761,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "PreserveRawStrings",
+   "ns_median": 9060985.0,
+   "speed_vs_full_v1": 0.9336238278730182,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "all_(plain_v2)",
+   "ns_median": 4174333.0,
+   "speed_vs_full_v1": 2.026563645018258,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "none",
+   "ns_median": 8514576.0,
+   "speed_vs_full_v1": 0.9935376112680185,
+   "n": 5
+  },
+  {
+   "corpus": "citm_catalog",
+   "op": "UnmarshalAny",
+   "dropped": "none-again",
+   "ns_median": 8404527.0,
+   "speed_vs_full_v1": 1.0065470073449703,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "AllowDuplicateNames",
+   "ns_median": 3446964.0,
+   "speed_vs_full_v1": 0.9892631602766957,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "AllowInvalidUTF8",
+   "ns_median": 3382248.0,
+   "speed_vs_full_v1": 1.0081917411141939,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "Deterministic",
+   "ns_median": 3426522.0,
+   "speed_vs_full_v1": 0.9951649223323241,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "EscapeForHTML+JS",
+   "ns_median": 3416519.0,
+   "speed_vs_full_v1": 0.9980785998848536,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "MatchCaseInsensitiveNames",
+   "ns_median": 3399956.0,
+   "speed_vs_full_v1": 1.0029407733511846,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "MergeWithLegacySemantics",
+   "ns_median": 3389160.0,
+   "speed_vs_full_v1": 1.0061355911199235,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "PreserveRawStrings",
+   "ns_median": 3380099.0,
+   "speed_vs_full_v1": 1.0088327294555575,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "all_(plain_v2)",
+   "ns_median": 3442801.0,
+   "speed_vs_full_v1": 0.9904593672419637,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "none",
+   "ns_median": 3429663.0,
+   "speed_vs_full_v1": 0.9942535170365135,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "Marshal",
+   "dropped": "none-again",
+   "ns_median": 3390246.0,
+   "speed_vs_full_v1": 1.0058132949644363,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "AllowDuplicateNames",
+   "ns_median": 13718557.0,
+   "speed_vs_full_v1": 1.5159397960004102,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "AllowInvalidUTF8",
+   "ns_median": 20606628.0,
+   "speed_vs_full_v1": 1.009214438189499,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "Deterministic",
+   "ns_median": 20659336.0,
+   "speed_vs_full_v1": 1.0066396374017055,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "EscapeForHTML+JS",
+   "ns_median": 20703109.0,
+   "speed_vs_full_v1": 1.0045112789581507,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "MatchCaseInsensitiveNames",
+   "ns_median": 20992771.0,
+   "speed_vs_full_v1": 0.9906508530960492,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "MergeWithLegacySemantics",
+   "ns_median": 20618292.0,
+   "speed_vs_full_v1": 1.0086435142154355,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "PreserveRawStrings",
+   "ns_median": 20784786.0,
+   "speed_vs_full_v1": 1.0005638980358036,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "all_(plain_v2)",
+   "ns_median": 10475434.0,
+   "speed_vs_full_v1": 1.9852644291396424,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "none",
+   "ns_median": 20815565.0,
+   "speed_vs_full_v1": 0.9990844111125496,
+   "n": 5
+  },
+  {
+   "corpus": "golang_source",
+   "op": "UnmarshalAny",
+   "dropped": "none-again",
+   "ns_median": 20777448.0,
+   "speed_vs_full_v1": 1.000917268569268,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "AllowDuplicateNames",
+   "ns_median": 746615.0,
+   "speed_vs_full_v1": 1.0056829825278089,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "AllowInvalidUTF8",
+   "ns_median": 753626.0,
+   "speed_vs_full_v1": 0.9963270906258542,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "Deterministic",
+   "ns_median": 752737.0,
+   "speed_vs_full_v1": 0.997503776219317,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "EscapeForHTML+JS",
+   "ns_median": 744412.0,
+   "speed_vs_full_v1": 1.0086591833554537,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "MatchCaseInsensitiveNames",
+   "ns_median": 749485.0,
+   "speed_vs_full_v1": 1.0018319245882172,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "MergeWithLegacySemantics",
+   "ns_median": 743153.0,
+   "speed_vs_full_v1": 1.0103679861347528,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "PreserveRawStrings",
+   "ns_median": 742578.0,
+   "speed_vs_full_v1": 1.0111503438022673,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "all_(plain_v2)",
+   "ns_median": 737013.0,
+   "speed_vs_full_v1": 1.018785286012594,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "none",
+   "ns_median": 747189.0,
+   "speed_vs_full_v1": 1.0049104041949226,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "Marshal",
+   "dropped": "none-again",
+   "ns_median": 754527.0,
+   "speed_vs_full_v1": 0.9951373509496678,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "AllowDuplicateNames",
+   "ns_median": 3098475.0,
+   "speed_vs_full_v1": 1.2583553199557846,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "AllowInvalidUTF8",
+   "ns_median": 3847269.0,
+   "speed_vs_full_v1": 1.0134416127388026,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "Deterministic",
+   "ns_median": 3932658.0,
+   "speed_vs_full_v1": 0.9914369619733016,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "EscapeForHTML+JS",
+   "ns_median": 3854678.0,
+   "speed_vs_full_v1": 1.0114936967497674,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "MatchCaseInsensitiveNames",
+   "ns_median": 3899931.0,
+   "speed_vs_full_v1": 0.9997567905688588,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "MergeWithLegacySemantics",
+   "ns_median": 3828696.0,
+   "speed_vs_full_v1": 1.018357816865063,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "PreserveRawStrings",
+   "ns_median": 3892830.0,
+   "speed_vs_full_v1": 1.0015804697353854,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "all_(plain_v2)",
+   "ns_median": 2111387.0,
+   "speed_vs_full_v1": 1.8466451200087903,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "none",
+   "ns_median": 3860494.0,
+   "speed_vs_full_v1": 1.0099698380569948,
+   "n": 5
+  },
+  {
+   "corpus": "twitter_status",
+   "op": "UnmarshalAny",
+   "dropped": "none-again",
+   "ns_median": 3937471.0,
+   "speed_vs_full_v1": 0.990225070864014,
+   "n": 5
+  }
+ ]
+}

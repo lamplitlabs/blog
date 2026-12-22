@@ -936,7 +936,6 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-03-ai-sdlc-dotnet-teams.md
     _posts/AI/2026-10-03-enterprise-ai-governance-azure-openai.md
     _posts/AI/2026-10-04-enterprise-ai-canary-rollout-llm-model-prompt-rollback.md
-    _posts/AI/2026-10-04-rag-vs-fine-tuning-enterprise-internal-copilot.md
     _posts/AI/2026-10-07-enterprise-ai-azure-openai-fine-tuning-vs-rag-knowledge-base.md
     _posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
     _posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
@@ -945,7 +944,6 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.md
     _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md
     _posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
-    _posts/AI/2026-10-29-enterprise-ai-llm-assistant-rollout-governance.md
     _posts/Beginner/2026-10-06-How_Language_Models_Work.md
     _posts/Beginner/2026-10-07-Calling_A_Model_From_Code.md
     _posts/Beginner/2026-10-08-Grounding_A_Model_With_Your_Documents.md

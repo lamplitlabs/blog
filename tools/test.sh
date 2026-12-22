@@ -943,7 +943,6 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-data-residency-compliance-checklist.md
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.md
-    _posts/AI/2026-10-13-enterprise-ai-azure-openai-multi-region-failover-apim.md
     _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md
     _posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
     _posts/AI/2026-10-29-enterprise-ai-llm-assistant-rollout-governance.md

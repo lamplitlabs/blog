@@ -941,7 +941,6 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
     _posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
     _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
-    _posts/AI/2026-10-12-automation-evolution-manual-api-ai.md
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-data-residency-compliance-checklist.md
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.md
     _posts/AI/2026-10-13-enterprise-ai-azure-openai-multi-region-failover-apim.md

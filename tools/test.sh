@@ -947,7 +947,6 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md
     _posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
     _posts/AI/2026-10-29-enterprise-ai-llm-assistant-rollout-governance.md
-    _posts/Beginner/2026-10-05-Variables_Values_References.md
     _posts/Beginner/2026-10-06-How_Language_Models_Work.md
     _posts/Beginner/2026-10-07-Calling_A_Model_From_Code.md
     _posts/Beginner/2026-10-08-Grounding_A_Model_With_Your_Documents.md

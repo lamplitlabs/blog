@@ -1,0 +1,1068 @@
+{
+ "env": [
+  {
+   "git": "git version 2.54.0 (Apple Git-157)",
+   "machine": "arm64",
+   "os": "macOS-27.0.1-arm64-arm-64bit",
+   "cpus": 12,
+   "load_start": [
+    23.3,
+    28.3,
+    26.4
+   ],
+   "reps": 5,
+   "op_timeout": 120,
+   "repos": [
+    "blog",
+    "brew"
+   ],
+   "strategies": [
+    "full",
+    "depth1",
+    "blobless",
+    "blobless_bf",
+    "treeless",
+    "reference",
+    "worktree"
+   ],
+   "started": "2026-12-23T07:07:29+0100"
+  }
+ ],
+ "reference": {
+  "blog": {
+   "log_path": 43,
+   "blame": {
+    "lines": 1790,
+    "distinct": 14
+   },
+   "lastmod": [
+    250,
+    143
+   ]
+  },
+  "brew": {
+   "log_path": 246,
+   "blame": {
+    "lines": 1156,
+    "distinct": 108
+   },
+   "describe": "7.0.15-21-gba575c5237"
+  }
+ },
+ "repos": {
+  "blog": {
+   "full": {
+    "clone": {
+     "n": 5,
+     "median_s": 12.536,
+     "min_s": 9.296,
+     "max_s": 18.842,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb": 279736,
+     "tree_kb": 367256
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.065,
+     "min_s": 0.034,
+     "max_s": 0.089,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 43,
+     "expected": 43
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.085,
+     "min_s": 0.032,
+     "max_s": 0.101,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "distinct_commits": 14,
+     "distinct_expected": 14,
+     "same_commit": 1790,
+     "lines": 1790
+    },
+    "lastmod": {
+     "n": 5,
+     "median_s": 0.088,
+     "min_s": 0.05,
+     "max_s": 0.101,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "posts": 250,
+     "multi": 143,
+     "posts_expected": 250,
+     "multi_expected": 143
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.351,
+     "min_s": 0.233,
+     "max_s": 0.373,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb_after": 279836,
+     "shallow_after": "false",
+     "commits_after": 339,
+     "fetch_seconds": 0.0536,
+     "fetch_median_s": 0.142
+    },
+    "total": {
+     "median_s": 13.034,
+     "n": 5,
+     "min_s": 9.772,
+     "max_s": 19.365
+    }
+   },
+   "depth1": {
+    "clone": {
+     "n": 5,
+     "median_s": 5.208,
+     "min_s": 1.82,
+     "max_s": 7.957,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb": 82368,
+     "tree_kb": 169888
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.03,
+     "min_s": 0.017,
+     "max_s": 0.061,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 0,
+     "value": 1,
+     "expected": 43
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.028,
+     "min_s": 0.018,
+     "max_s": 0.116,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 0,
+     "distinct_commits": 1,
+     "distinct_expected": 14,
+     "same_commit": 0,
+     "lines": 1790
+    },
+    "lastmod": {
+     "n": 5,
+     "median_s": 0.044,
+     "min_s": 0.016,
+     "max_s": 0.122,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 0,
+     "posts": 237,
+     "multi": 0,
+     "posts_expected": 250,
+     "multi_expected": 143
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.584,
+     "min_s": 0.346,
+     "max_s": 0.732,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb_after": 83496,
+     "shallow_after": "true",
+     "commits_after": 24,
+     "fetch_seconds": 0.0961,
+     "fetch_median_s": 0.231
+    },
+    "total": {
+     "median_s": 5.912,
+     "n": 5,
+     "min_s": 2.456,
+     "max_s": 8.879
+    }
+   },
+   "blobless": {
+    "clone": {
+     "n": 5,
+     "median_s": 4.721,
+     "min_s": 1.686,
+     "max_s": 9.281,
+     "timeouts": 0,
+     "fetches_median": 1,
+     "correct": 5,
+     "git_kb": 76332,
+     "tree_kb": 163852
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.037,
+     "min_s": 0.016,
+     "max_s": 0.064,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 43,
+     "expected": 43
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 4.244,
+     "min_s": 1.97,
+     "max_s": 5.635,
+     "timeouts": 0,
+     "fetches_median": 38,
+     "correct": 5,
+     "distinct_commits": 14,
+     "distinct_expected": 14,
+     "same_commit": 1790,
+     "lines": 1790
+    },
+    "lastmod": {
+     "n": 5,
+     "median_s": 0.333,
+     "min_s": 0.2,
+     "max_s": 0.505,
+     "timeouts": 0,
+     "fetches_median": 2,
+     "correct": 5,
+     "posts": 250,
+     "multi": 143,
+     "posts_expected": 250,
+     "multi_expected": 143
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.417,
+     "min_s": 0.272,
+     "max_s": 0.668,
+     "timeouts": 0,
+     "fetches_median": 2,
+     "correct": 5,
+     "git_kb_after": 78432,
+     "shallow_after": "false",
+     "commits_after": 339,
+     "fetch_seconds": 0.0808,
+     "fetch_median_s": 0.081
+    },
+    "total": {
+     "median_s": 10.471,
+     "n": 5,
+     "min_s": 4.144,
+     "max_s": 16.153
+    }
+   },
+   "blobless_bf": {
+    "clone": {
+     "n": 5,
+     "median_s": 3.361,
+     "min_s": 1.855,
+     "max_s": 7.901,
+     "timeouts": 0,
+     "fetches_median": 1,
+     "correct": 5,
+     "git_kb": 84408,
+     "tree_kb": 171928
+    },
+    "backfill": {
+     "n": 5,
+     "median_s": 8.112,
+     "min_s": 2.582,
+     "max_s": 8.803,
+     "timeouts": 0,
+     "fetches_median": 1,
+     "correct": 5,
+     "git_kb": 281412
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.042,
+     "min_s": 0.019,
+     "max_s": 0.073,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 43,
+     "expected": 43
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.079,
+     "min_s": 0.033,
+     "max_s": 0.103,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "distinct_commits": 14,
+     "distinct_expected": 14,
+     "same_commit": 1790,
+     "lines": 1790
+    },
+    "lastmod": {
+     "n": 5,
+     "median_s": 0.057,
+     "min_s": 0.034,
+     "max_s": 0.099,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "posts": 250,
+     "multi": 143,
+     "posts_expected": 250,
+     "multi_expected": 143
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.444,
+     "min_s": 0.169,
+     "max_s": 0.555,
+     "timeouts": 0,
+     "fetches_median": 2,
+     "correct": 5,
+     "git_kb_after": 282180,
+     "shallow_after": "false",
+     "commits_after": 339,
+     "fetch_seconds": 0.0302,
+     "fetch_median_s": 0.064
+    },
+    "total": {
+     "median_s": 12.249,
+     "n": 5,
+     "min_s": 4.692,
+     "max_s": 17.534
+    }
+   },
+   "treeless": {
+    "clone": {
+     "n": 5,
+     "median_s": 5.748,
+     "min_s": 2.803,
+     "max_s": 6.171,
+     "timeouts": 0,
+     "fetches_median": 2,
+     "correct": 5,
+     "git_kb": 83200,
+     "tree_kb": 170720
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 21.811,
+     "min_s": 9.908,
+     "max_s": 25.077,
+     "timeouts": 0,
+     "fetches_median": 146,
+     "correct": 5,
+     "value": 43,
+     "expected": 43
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 8.213,
+     "min_s": 2.463,
+     "max_s": 9.281,
+     "timeouts": 0,
+     "fetches_median": 38,
+     "correct": 5,
+     "distinct_commits": 14,
+     "distinct_expected": 14,
+     "same_commit": 1790,
+     "lines": 1790
+    },
+    "lastmod": {
+     "n": 5,
+     "median_s": 12.399,
+     "min_s": 4.35,
+     "max_s": 17.297,
+     "timeouts": 0,
+     "fetches_median": 58,
+     "correct": 5,
+     "posts": 250,
+     "multi": 143,
+     "posts_expected": 250,
+     "multi_expected": 143
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 1.012,
+     "min_s": 0.478,
+     "max_s": 1.351,
+     "timeouts": 0,
+     "fetches_median": 3,
+     "correct": 5,
+     "git_kb_after": 98884,
+     "shallow_after": "false",
+     "commits_after": 339,
+     "fetch_seconds": 0.0388,
+     "fetch_median_s": 0.136
+    },
+    "total": {
+     "median_s": 49.279,
+     "n": 5,
+     "min_s": 20.003,
+     "max_s": 59.177
+    }
+   },
+   "reference": {
+    "clone": {
+     "n": 5,
+     "median_s": 2.797,
+     "min_s": 1.323,
+     "max_s": 4.055,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb": 304,
+     "tree_kb": 87824
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.031,
+     "min_s": 0.029,
+     "max_s": 0.049,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 43,
+     "expected": 43
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.094,
+     "min_s": 0.031,
+     "max_s": 0.141,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "distinct_commits": 14,
+     "distinct_expected": 14,
+     "same_commit": 1790,
+     "lines": 1790
+    },
+    "lastmod": {
+     "n": 5,
+     "median_s": 0.051,
+     "min_s": 0.033,
+     "max_s": 0.088,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "posts": 250,
+     "multi": 143,
+     "posts_expected": 250,
+     "multi_expected": 143
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.345,
+     "min_s": 0.214,
+     "max_s": 0.635,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb_after": 316,
+     "shallow_after": "false",
+     "commits_after": 339,
+     "fetch_seconds": 0.0569,
+     "fetch_median_s": 0.124
+    },
+    "total": {
+     "median_s": 3.264,
+     "n": 5,
+     "min_s": 1.952,
+     "max_s": 4.495
+    }
+   },
+   "worktree": {
+    "clone": {
+     "n": 5,
+     "median_s": 1.198,
+     "min_s": 0.431,
+     "max_s": 2.072,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb": 0,
+     "tree_kb": 87524
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.045,
+     "min_s": 0.018,
+     "max_s": 0.107,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 43,
+     "expected": 43
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.096,
+     "min_s": 0.028,
+     "max_s": 0.14,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "distinct_commits": 14,
+     "distinct_expected": 14,
+     "same_commit": 1790,
+     "lines": 1790
+    },
+    "lastmod": {
+     "n": 5,
+     "median_s": 0.078,
+     "min_s": 0.03,
+     "max_s": 0.128,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "posts": 250,
+     "multi": 143,
+     "posts_expected": 250,
+     "multi_expected": 143
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.256,
+     "min_s": 0.076,
+     "max_s": 0.888,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb_after": 0,
+     "shallow_after": "false",
+     "commits_after": 339,
+     "fetch_seconds": 0.0371,
+     "fetch_median_s": 0.099
+    },
+    "total": {
+     "median_s": 1.808,
+     "n": 5,
+     "min_s": 0.584,
+     "max_s": 2.604
+    }
+   }
+  },
+  "brew": {
+   "full": {
+    "clone": {
+     "n": 5,
+     "median_s": 23.976,
+     "min_s": 12.021,
+     "max_s": 44.115,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb": 143436,
+     "tree_kb": 172760
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.825,
+     "min_s": 0.615,
+     "max_s": 1.756,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 246,
+     "expected": 246
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.429,
+     "min_s": 0.42,
+     "max_s": 1.005,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "distinct_commits": 108,
+     "distinct_expected": 108,
+     "same_commit": 1156,
+     "lines": 1156
+    },
+    "describe": {
+     "n": 5,
+     "median_s": 0.068,
+     "min_s": 0.028,
+     "max_s": 0.118,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": "7.0.15-21-gba575c5237",
+     "expected": "7.0.15-21-gba575c5237"
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.344,
+     "min_s": 0.211,
+     "max_s": 1.029,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb_after": 143512,
+     "shallow_after": "false",
+     "commits_after": 54017,
+     "fetch_seconds": 0.069,
+     "fetch_median_s": 0.131
+    },
+    "total": {
+     "median_s": 25.647,
+     "n": 5,
+     "min_s": 13.431,
+     "max_s": 48.023
+    }
+   },
+   "depth1": {
+    "clone": {
+     "n": 5,
+     "median_s": 2.042,
+     "min_s": 1.169,
+     "max_s": 2.899,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb": 5952,
+     "tree_kb": 35276
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.035,
+     "min_s": 0.014,
+     "max_s": 0.091,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 0,
+     "value": 1,
+     "expected": 246
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.023,
+     "min_s": 0.016,
+     "max_s": 0.073,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 0,
+     "distinct_commits": 1,
+     "distinct_expected": 108,
+     "same_commit": 0,
+     "lines": 1156
+    },
+    "describe": {
+     "n": 5,
+     "median_s": 0.02,
+     "min_s": 0.015,
+     "max_s": 0.033,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 0,
+     "value": "fatal: No names found, cannot describe anything.",
+     "expected": "7.0.15-21-gba575c5237"
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 25.598,
+     "min_s": 18.417,
+     "max_s": 41.966,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb_after": 149536,
+     "shallow_after": "true",
+     "commits_after": 54011,
+     "fetch_seconds": 17.7023,
+     "fetch_median_s": 24.06
+    },
+    "total": {
+     "median_s": 27.315,
+     "n": 5,
+     "min_s": 20.591,
+     "max_s": 45.014
+    }
+   },
+   "blobless": {
+    "clone": {
+     "n": 5,
+     "median_s": 13.54,
+     "min_s": 8.19,
+     "max_s": 22.864,
+     "timeouts": 0,
+     "fetches_median": 1,
+     "correct": 5,
+     "git_kb": 65980,
+     "tree_kb": 95304
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 2.487,
+     "min_s": 0.657,
+     "max_s": 3.63,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 246,
+     "expected": 246
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 40.516,
+     "min_s": 26.525,
+     "max_s": 41.38,
+     "timeouts": 0,
+     "fetches_median": 237,
+     "correct": 5,
+     "distinct_commits": 108,
+     "distinct_expected": 108,
+     "same_commit": 1156,
+     "lines": 1156
+    },
+    "describe": {
+     "n": 5,
+     "median_s": 0.142,
+     "min_s": 0.072,
+     "max_s": 0.374,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": "7.0.15-21-gba575c5237",
+     "expected": "7.0.15-21-gba575c5237"
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 1.106,
+     "min_s": 0.536,
+     "max_s": 1.538,
+     "timeouts": 0,
+     "fetches_median": 1,
+     "correct": 5,
+     "git_kb_after": 70452,
+     "shallow_after": "false",
+     "commits_after": 54017,
+     "fetch_seconds": 0.1,
+     "fetch_median_s": 0.187
+    },
+    "total": {
+     "median_s": 58.298,
+     "n": 5,
+     "min_s": 36.62,
+     "max_s": 69.527
+    }
+   },
+   "blobless_bf": {
+    "clone": {
+     "n": 5,
+     "median_s": 14.701,
+     "min_s": 7.984,
+     "max_s": 17.597,
+     "timeouts": 0,
+     "fetches_median": 1,
+     "correct": 5,
+     "git_kb": 65980,
+     "tree_kb": 95304
+    },
+    "backfill": {
+     "n": 5,
+     "median_s": 26.361,
+     "min_s": 17.323,
+     "max_s": 44.697,
+     "timeouts": 0,
+     "fetches_median": 2,
+     "correct": 5,
+     "git_kb": 145796
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.859,
+     "min_s": 0.673,
+     "max_s": 2.727,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 246,
+     "expected": 246
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.488,
+     "min_s": 0.392,
+     "max_s": 1.25,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "distinct_commits": 108,
+     "distinct_expected": 108,
+     "same_commit": 1156,
+     "lines": 1156
+    },
+    "describe": {
+     "n": 5,
+     "median_s": 0.051,
+     "min_s": 0.041,
+     "max_s": 0.083,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": "7.0.15-21-gba575c5237",
+     "expected": "7.0.15-21-gba575c5237"
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.645,
+     "min_s": 0.416,
+     "max_s": 1.054,
+     "timeouts": 0,
+     "fetches_median": 1,
+     "correct": 5,
+     "git_kb_after": 146648,
+     "shallow_after": "false",
+     "commits_after": 54017,
+     "fetch_seconds": 0.098,
+     "fetch_median_s": 0.082
+    },
+    "total": {
+     "median_s": 44.478,
+     "n": 5,
+     "min_s": 26.828,
+     "max_s": 67.408
+    }
+   },
+   "treeless": {
+    "clone": {
+     "n": 5,
+     "median_s": 9.429,
+     "min_s": 4.78,
+     "max_s": 17.807,
+     "timeouts": 0,
+     "fetches_median": 2,
+     "correct": 5,
+     "git_kb": 37040,
+     "tree_kb": 66364
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 120.02,
+     "min_s": 120.013,
+     "max_s": 120.059,
+     "timeouts": 5,
+     "fetches_median": 565,
+     "correct": 0,
+     "value": 0,
+     "expected": 246
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 120.03,
+     "min_s": 120.01,
+     "max_s": 120.072,
+     "timeouts": 5,
+     "fetches_median": 315,
+     "correct": 0,
+     "distinct_commits": 0,
+     "distinct_expected": 108,
+     "same_commit": 0,
+     "lines": 0
+    },
+    "describe": {
+     "n": 5,
+     "median_s": 0.223,
+     "min_s": 0.138,
+     "max_s": 0.363,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": "7.0.15-21-gba575c5237",
+     "expected": "7.0.15-21-gba575c5237"
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 1.739,
+     "min_s": 1.283,
+     "max_s": 2.739,
+     "timeouts": 0,
+     "fetches_median": 2,
+     "correct": 5,
+     "git_kb_after": 193260,
+     "shallow_after": "false",
+     "commits_after": 54017,
+     "fetch_seconds": 0.1072,
+     "fetch_median_s": 0.219
+    },
+    "total": {
+     "median_s": 251.483,
+     "n": 5,
+     "min_s": 246.224,
+     "max_s": 259.689
+    }
+   },
+   "reference": {
+    "clone": {
+     "n": 5,
+     "median_s": 2.075,
+     "min_s": 1.766,
+     "max_s": 3.466,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb": 588,
+     "tree_kb": 29912
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 2.381,
+     "min_s": 1.492,
+     "max_s": 2.549,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 246,
+     "expected": 246
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.776,
+     "min_s": 0.434,
+     "max_s": 2.261,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "distinct_commits": 108,
+     "distinct_expected": 108,
+     "same_commit": 1156,
+     "lines": 1156
+    },
+    "describe": {
+     "n": 5,
+     "median_s": 0.062,
+     "min_s": 0.049,
+     "max_s": 0.088,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": "7.0.15-21-gba575c5237",
+     "expected": "7.0.15-21-gba575c5237"
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.389,
+     "min_s": 0.238,
+     "max_s": 0.783,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb_after": 592,
+     "shallow_after": "false",
+     "commits_after": 54017,
+     "fetch_seconds": 0.0502,
+     "fetch_median_s": 0.133
+    },
+    "total": {
+     "median_s": 5.6,
+     "n": 5,
+     "min_s": 3.984,
+     "max_s": 7.725
+    }
+   },
+   "worktree": {
+    "clone": {
+     "n": 5,
+     "median_s": 1.131,
+     "min_s": 0.882,
+     "max_s": 1.687,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb": 0,
+     "tree_kb": 29328
+    },
+    "log_path": {
+     "n": 5,
+     "median_s": 0.956,
+     "min_s": 0.67,
+     "max_s": 2.147,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": 246,
+     "expected": 246
+    },
+    "blame": {
+     "n": 5,
+     "median_s": 0.642,
+     "min_s": 0.532,
+     "max_s": 1.413,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "distinct_commits": 108,
+     "distinct_expected": 108,
+     "same_commit": 1156,
+     "lines": 1156
+    },
+    "describe": {
+     "n": 5,
+     "median_s": 0.045,
+     "min_s": 0.028,
+     "max_s": 0.096,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "value": "7.0.15-21-gba575c5237",
+     "expected": "7.0.15-21-gba575c5237"
+    },
+    "sync": {
+     "n": 5,
+     "median_s": 0.363,
+     "min_s": 0.207,
+     "max_s": 0.393,
+     "timeouts": 0,
+     "fetches_median": 0,
+     "correct": 5,
+     "git_kb_after": 0,
+     "shallow_after": "false",
+     "commits_after": 54017,
+     "fetch_seconds": 0.0789,
+     "fetch_median_s": 0.093
+    },
+    "total": {
+     "median_s": 3.565,
+     "n": 5,
+     "min_s": 2.337,
+     "max_s": 5.445
+    }
+   }
+  }
+ },
+ "site_build": {
+  "sha": "1aa1fcb6ef39e7b9443f7d5b3b9185579f38fe85",
+  "posts": 246,
+  "updated_posts_full": 133,
+  "build_seconds_full": 71,
+  "updated_posts_depth1": 2,
+  "build_seconds_depth1": 66,
+  "recently_updated_full": [
+   "/posts/Variables_Values_References/",
+   "/posts/rag-vs-fine-tuning-enterprise-internal-copilot/",
+   "/posts/go-1-27-encoding-json-v2-engine-migration-measured/",
+   "/posts/automation-evolution-manual-api-ai/",
+   "/posts/enterprise-ai-llm-assistant-rollout-governance/"
+  ],
+  "recently_updated_depth1": [
+   "/posts/go-1-27-encoding-json-v2-engine-migration-measured/",
+   "/posts/ai-security-tool-output-chat-template-tokens-measured/",
+   "/posts/ai-security-url-parser-differential-go-node-python-measured/",
+   "/posts/ai-native-sdlc-build-cache-agent-clones-rust-go-measured/",
+   "/posts/ai-native-sdlc-agent-fleet-token-ledger-measured/"
+  ],
+  "sitemap_entries": 240,
+  "sitemap_lastmod_differs": 136
+ }
+}

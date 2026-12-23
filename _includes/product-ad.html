@@ -23,10 +23,8 @@
     {%- assign _general = '' | split: '' -%}
     {%- for _entry in _ads.ads -%}
       {%- if _entry.active == false -%}{%- continue -%}{%- endif -%}
-      {%- comment %} "https://host/path" split on "/" gives the host third. {% endcomment -%}
-      {%- assign _host = _entry.url | split: '/' -%}
-      {%- assign _host = _host[2] -%}
-      {%- if include.content contains _host -%}{%- continue -%}{%- endif -%}
+      {%- comment %} A homepage link should not hide a different Hive guide. {% endcomment -%}
+      {%- if include.content contains _entry.url -%}{%- continue -%}{%- endif -%}
       {%- if _entry.topics -%}
         {%- for _topic in _entry.topics -%}
           {%- if _topics contains _topic -%}

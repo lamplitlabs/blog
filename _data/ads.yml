@@ -8,7 +8,8 @@
 #   - An entry with `topics:` is shown only on posts that carry one of those
 #     categories or tags. Entries without `topics:` fit every post and are used
 #     when no topical entry matches.
-#   - A post never shows the card of a site its own text already links to.
+#   - Skip a card if the article already links to its destination. A different
+#     Hive guide is fine even when the text links to the Hive homepage.
 #   - Among the entries that fit, the post's date and title length pick one, so
 #     a post keeps the same card until this file changes.
 #
@@ -66,70 +67,13 @@ ads:
     logo: /assets/img/products/hive.svg
     topics: [automation, enterprise-ai, enterprise, governance, observability, reliability]
 
-  - id: tools-ai
-    product: Lamplit Labs Tools
-    title: Count tokens and price a prompt before you send it
-    text: >-
-      Free browser tools for AI work: a token counter, a pricing calculator
-      across providers, a context-window lookup and a structured-output
-      playground.
-    url: https://tools.lamplitlabs.com/
-    cta: Open the tools
-    logo: /assets/img/products/lamplit.svg
-    topics: [openai, azure-openai, cost, finops, prompt-engineering, embeddings, rag, tools, lamplit-tools]
-
-  - id: edmx-tools
-    product: EDMX Tools
-    title: Trim and explore OData metadata in your browser
-    text: >-
-      Free client-side tools for trimming, exploring and converting EDMX and
-      OData metadata files. No data leaves your browser.
-    url: https://edmx.lamplitlabs.com/
-    cta: Open EDMX Tools
-    logo: /assets/img/products/lamplit.svg
-    topics: [odata, d365, d365fo, edmx]
-
-  - id: azure-icons
-    product: Azure Draw.io Assets
-    title: Azure service icons for your Draw.io diagrams
-    text: >-
-      Browse and search more than 600 Azure service icons for Draw.io, kept up
-      to date from Microsoft's official icon sets.
-    url: https://azure-assets.lamplitlabs.com/
-    cta: Browse the icons
-    logo: /assets/img/products/lamplit.svg
-    topics: [azure, cloud, architecture, drawio, apim]
-
-  - id: azure-compliance
-    product: Azure Compliance Matrix
-    title: Which Azure service holds which certification
-    text: >-
-      An interactive matrix of compliance coverage for more than 210 Azure
-      services across 17 frameworks, including ISO 27001, SOC 2, HIPAA and PCI
-      DSS.
-    url: https://azure-compliance.lamplitlabs.com/
-    cta: Open the matrix
-    logo: /assets/img/products/lamplit.svg
-    topics: [compliance, azure, cloud]
-
-  # General entries: no topics, so they fit any post.
+  # General fallback, including when the article already links to the guides.
   - id: hive
     product: Hive
-    title: The agent harness that improves your projects
+    title: Run your first coding task with Hive
     text: >-
-      An open-source harness for coding agents on your own machine. It does
-      your tasks, runs automations and improves every project it works on,
-      under rules you write.
-    url: https://hivefleet.dev/
-    cta: See how it works
+      Install Hive on macOS, Linux or Windows with WSL. Point it at a project,
+      give a coding agent a task and review the changes on your own machine.
+    url: https://hivefleet.dev/install/
+    cta: Get started
     logo: /assets/img/products/hive.svg
-
-  - id: tools
-    product: Lamplit Labs Tools
-    title: Free developer tools that run in your browser
-    text: >-
-      A JSON formatter, a JWT decoder, a regex tester, a cron translator, a
-      text compare and more. Free, from the people who write this blog.
-    url: https://tools.lamplitlabs.com/
-    cta: Open the tools
-    logo: /assets/img/products/lamplit.svg

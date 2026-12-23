@@ -6,6 +6,7 @@ last_modified_at: 2026-11-27 07:00:00 +0000
 categories: ai lamplit-tools
 tags: ai sdlc automation agents governance devops testing
 author: manishtiwari25
+ad: false # The article itself introduces Hive.
 description: "How Hive fits the manual to API to AI progression: what it automates for this blog today, where humans still approve, and how to pace AI adoption."
 image:
   path: /assets/img/headers/ai/hive-automation-evolution.webp

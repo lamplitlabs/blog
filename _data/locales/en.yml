@@ -42,7 +42,13 @@ copyright:
     Except where otherwise noted, the blog posts on this site are licensed
     under the Creative Commons Attribution 4.0 International (CC BY 4.0) License by the author.
 
-meta: '<a href="https://www.lamplitlabs.com">Visit Lamplit Labs</a>' # remove footer without replacing template
+meta: >-
+  <span class="blog-links">
+    <a href="/privacy/">Privacy &amp; cookies</a>
+    <a href="https://www.lamplitlabs.com/terms">Terms</a>
+    <a href="mailto:hello@lamplitlabs.com">Contact</a>
+    <a href="https://www.lamplitlabs.com/">Visit Lamplit Labs <span aria-hidden="true">↗</span></a>
+  </span>
 
 not_found:
   statement: Sorry, we've misplaced that URL or it's pointing to something that doesn't exist.

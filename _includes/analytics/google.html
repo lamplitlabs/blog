@@ -1,0 +1,7 @@
+{%- comment -%}
+  Chirpy calls this hook in production. The privacy URL must remain readable
+  without analytics, ads or a consent prompt.
+{%- endcomment -%}
+{% unless page.url == '/privacy/' %}
+  {% include google-analytics.html %}
+{% endunless %}

@@ -308,9 +308,9 @@ is loaded from another host, it sets no cookie, it counts no click and its
 link carries no `utm_` tags. `tools/test.sh` (`product-ad-coverage`) fails the
 build if a later edit breaks any of that.
 
-The site's Google Analytics tag is a separate thing and is unchanged
-(`_includes/google-analytics.html`, production builds only). It still records
-page views on every page, and a GA4 property with *Enhanced measurement* on
+The site's Google Analytics tag is separate (`_includes/analytics/google.html`,
+production builds only). It records page views except on the blog's
+[privacy page](privacy.md). A GA4 property with *Enhanced measurement* on
 also records clicks on links that leave the site, a card's link among them.
 Turn *Outbound clicks* off in the property, or remove the tag, if no click is
 to be counted anywhere.

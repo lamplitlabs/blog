@@ -1644,6 +1644,30 @@ check_product_ads() {
   ' "$SITE_DIR$_baseurl"
 }
 
+# Validate the public verification and privacy paths in the production HTML.
+check_blog_privacy() {
+  bundle exec ruby -rnokogiri - "$SITE_DIR" <<'RUBY'
+root = ARGV.fetch(0)
+publisher = File.read(File.join(root, "ads.txt")).split(",").fetch(1).strip
+abort "Unexpected publisher ID in ads.txt" unless publisher.match?(/\Apub-\d+\z/)
+
+%w[index.html privacy/index.html].each do |page|
+  doc = Nokogiri::HTML(File.read(File.join(root, page)))
+  ids = doc.css('head meta[name="google-adsense-account"]').map { |tag| tag['content'] }
+  abort "#{page}: verification must match ads.txt" unless ids == ["ca-#{publisher}"]
+  links = doc.css('footer a').map { |a| a['href'] }
+  missing = %w[/privacy/ https://www.lamplitlabs.com/terms mailto:hello@lamplitlabs.com] - links
+  abort "#{page}: missing footer links #{missing}" unless missing.empty?
+  next unless page == 'privacy/index.html'
+
+  if doc.css('script').any? { |tag| tag.to_s.match?(/googletagmanager|adsbygoogle|fundingchoicesmessages|giscus\.app/i) }
+    abort "#{page}: keep the privacy notice free of analytics, ads, consent prompts and comments"
+  end
+end
+puts 'blog-privacy: verification matches ads.txt; footer and privacy notice checked'
+RUBY
+}
+
 main() {
   preflight
   collect_posts
@@ -1721,6 +1745,7 @@ main() {
   check_feed_well_formed
   check_raw_markdown_links
   check_product_ads
+  check_blog_privacy
 
   # test
   bundle exec htmlproofer "$SITE_DIR" \

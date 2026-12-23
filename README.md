@@ -300,9 +300,9 @@ before it shipped.
 
 ## Our own ads
 
-Each post shows at most one small card for one of our own products (Hive,
-the Lamplit Labs tools, EDMX Tools, the Azure sites). There is no ad network
-and the cards add no tracking: a card is chosen when the site is built and
+Each post shows at most one small card for Hive. It points to a guide that
+fits the topic or, as a fallback, to the installation instructions. There is
+no ad network and no tracking in the card: it is chosen at build time and
 reaches the reader as plain HTML with one link. No script runs for it, nothing
 is loaded from another host, it sets no cookie, it counts no click and its
 link carries no `utm_` tags. `tools/test.sh` (`product-ad-coverage`) fails the
@@ -320,10 +320,10 @@ to be counted anywhere.
   explains every rule.
 - **Which card a post gets.** An entry with `topics` fits a post that carries
   one of those categories or tags; an entry without `topics` fits every post
-  and is used when no topical entry matches. A post never shows the card of a
-  site its own text already links to. Among the entries that fit, the post's
-  date and title length pick one, so a post keeps its card until the data
-  file changes.
+  and is used when no topical entry matches. A link to the Hive homepage does
+  not rule out a guide, but a guide URL already in the article is skipped.
+  Among the entries that fit, the post's date and title length pick one, so
+  a post keeps its card until the data file changes.
 - **Where it sits.** Between two sections of the article (before the middle
   `h2`) when the post has four or more sections, after the text otherwise.
   `placement: end` in the data file puts it after the text on every post.

@@ -21,6 +21,8 @@
 #   * HTTP 403 from hosts that block non-browser clients wholesale
 #     (medium.com, stackoverflow.com). When the host's root also answers 403
 #     the status says nothing about the specific page, so it is not reported.
+#     The root checked is that of the host the redirects end on as well, so
+#     a doi.org link that lands on dl.acm.org (403 at its root) is covered.
 #   * Transient 5xx/429 answers are re-probed with a short backoff before
 #     being reported: archive hosts (web.archive.org) rate-limit bursts with
 #     a 503 that clears seconds later (seen on SCHED-013, 2026-10-20).
@@ -83,10 +85,9 @@ listed_in_sitemap() {
   grep -qxF "${url%/}" "$file"
 }
 
-# root_forbidden URL -> 0 when the origin root itself answers 403
-root_forbidden() {
-  local origin key file code
-  origin="$(origin_of "$1")"
+# origin_root_forbidden ORIGIN -> 0 when ORIGIN/ itself answers 403
+origin_root_forbidden() {
+  local origin="$1" key file code
   key="$(cache_key "$origin")"
   file="$sitemap_cache_dir/root_$key"
   if [ ! -f "$file" ]; then
@@ -94,6 +95,20 @@ root_forbidden() {
     printf '%s' "$code" > "$file"
   fi
   [ "$(cat "$file")" = "403" ]
+}
+
+# root_forbidden URL -> 0 when the root of the host that answered 403
+# answers 403 too. That host is the one the redirects end on, not always
+# the one in the post: a https://doi.org/10.1145/... link redirects to
+# dl.acm.org, which blocks non-browser clients at its root (SCHED-013,
+# 2026-12-25) while doi.org's own root answers 200.
+root_forbidden() {
+  local final
+  origin_root_forbidden "$(origin_of "$1")" && return 0
+  final="$(curl -s -o /dev/null -w '%{url_effective}' --max-time 8 -L \
+    -A "$UA" "$1" 2>/dev/null)"
+  [ -n "$final" ] && [ "$(origin_of "$final")" != "$(origin_of "$1")" ] \
+    && origin_root_forbidden "$(origin_of "$final")"
 }
 
 # probe URL -> HTTP status code. --retry-all-errors makes --retry apply to

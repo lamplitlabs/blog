@@ -3,7 +3,25 @@
      (Hive first), `internal` links to pages of this blog. -->
 {%- assign featured = site.data.products.featured | default: empty -%}
 {%- assign internal = site.data.products.internal | default: empty -%}
-{%- assign related = site.related_posts | where_exp: 'post', 'post.url != page.url' | slice: 0, 3 -%}
+{%- comment -%}
+  Related posts: up to three of the newest posts that share at least one tag
+  with this page (the page itself excluded). Jekyll's own related list is,
+  without LSI, only the newest posts, so every page listed the same three.
+{%- endcomment -%}
+{%- assign related = '' | split: '' -%}
+{%- assign page_tags = page.tags | default: empty -%}
+{%- if page_tags.size > 0 -%}
+  {%- for post in site.posts -%}
+    {%- if related.size >= 3 -%}{%- break -%}{%- endif -%}
+    {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+    {%- for tag in page_tags -%}
+      {%- if post.tags contains tag -%}
+        {%- assign related = related | push: post -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endif -%}
 
 <aside class="related-products border-top pt-4 mt-5" aria-label="More from Lamplit Labs">
   {%- if featured.size > 0 %}

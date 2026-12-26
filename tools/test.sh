@@ -1645,6 +1645,37 @@ check_product_ads() {
 }
 
 # Validate the public verification and privacy paths in the production HTML.
+# og:image / twitter:image are what a shared link shows on LinkedIn, X or Slack.
+# htmlproofer does not read <meta>, and jekyll-seo-tag resolves an image path
+# without a leading slash against the post's own URL, so the page itself looks
+# right while the preview is a 404. Run after the build.
+check_social_preview_images() {
+  bundle exec ruby -rnokogiri -ryaml -ruri -rdate - "$SITE_DIR$_baseurl" "${_config%%,*}" <<'RUBY'
+root, config = ARGV
+origin = YAML.safe_load_file(config, permitted_classes: [Date, Time], aliases: true).fetch('url').to_s.chomp('/')
+abort "social-preview-images: #{config} has no 'url'" if origin.empty?
+checked = 0
+missing = []
+Dir.glob('**/*.html', base: root).sort.each do |page|
+  html = File.read(File.join(root, page))
+  Nokogiri::HTML(html).css('meta[property="og:image"], meta[name="twitter:image"]').each do |tag|
+    url = tag['content'].to_s
+    next unless url.start_with?("#{origin}/")
+
+    checked += 1
+    path = URI::DEFAULT_PARSER.unescape(url.delete_prefix(origin).sub(/[?#].*/, ''))
+    missing << "#{page}: #{url}" unless File.file?(File.join(root, path))
+  end
+end
+abort "social-preview-images: no #{origin} preview image found in #{root}, nothing was checked" if checked.zero?
+unless missing.empty?
+  abort "social-preview-images: #{missing.size}/#{checked} preview image tags point at a file the build does not have:\n  " \
+        "#{missing.first(20).join("\n  ")}\nStart the post's image path with '/'."
+end
+puts "social-preview-images: 0/#{checked} og:image/twitter:image tags point at a missing file (rule: any >0 fails)"
+RUBY
+}
+
 check_blog_privacy() {
   bundle exec ruby -rnokogiri - "$SITE_DIR" <<'RUBY'
 root = ARGV.fetch(0)
@@ -1746,6 +1777,7 @@ main() {
   check_raw_markdown_links
   check_product_ads
   check_blog_privacy
+  check_social_preview_images
 
   # test
   bundle exec htmlproofer "$SITE_DIR" \

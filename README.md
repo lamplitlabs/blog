@@ -207,6 +207,13 @@ included) and prints one summary line per check:
   `product-ad-coverage: <n>/<total> built post pages carry one own-product
   card (...)`.
 
+- `social-preview-images`: the build **fails** if an `og:image` or
+  `twitter:image` tag on this site's own address points at a file the build
+  does not have, so a shared link would show no picture. htmlproofer does not
+  read these tags. The usual cause is an `image:`/`path:` value without a
+  leading `/`. When clean it prints `social-preview-images: 0/<n>
+  og:image/twitter:image tags point at a missing file (...)`.
+
 - `future-external-links`: runs after the main `htmlproofer` pass, which
   skips external URLs (`--disable-external`) so CI stays fast and immune to
   the back catalogue's link rot. Only the rendered pages of scheduled

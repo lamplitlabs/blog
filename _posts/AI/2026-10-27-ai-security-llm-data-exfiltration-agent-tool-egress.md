@@ -5,7 +5,7 @@ date: 2026-10-27 19:30:00 +0100
 categories: ai security
 tags: ai-security agents data-exfiltration tool-egress enterprise-ai llm opa
 image:
-  path: assets/img/posts/ai/ai-agent-tool-egress-exfiltration.webp
+  path: /assets/img/posts/ai/ai-agent-tool-egress-exfiltration.webp
   alt: "Header diagram of an agent tool-egress control plane: an AI agent box sends every tool call through an egress policy gateway, which splits traffic into allowed tools (green) and denied calls that go to a signed audit log (red), with the caption deny-by-default, per-tool allowlists, content inspection, signed audit log"
 description: "Prompt injection turns agents into exfiltration channels. The fix is egress policy on tool calls: deny-by-default hosts, payload scans, budgets, audit logs."
 ---

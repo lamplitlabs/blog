@@ -27,7 +27,7 @@ On an Apple M2 Pro with Ruby 3.3.5 and Jekyll 4.4.1:
 - The HTML was the same. All 1,444 output files matched once the build timestamp was masked.
 - On a **small site it was slower**. With 1 to 15 posts YJIT cost 13% to 31% more time. It broke even at about 40 posts.
 
-YJIT won all 16 paired comparisons on the full site.
+YJIT won all 16 paired comparisons in the main table below.
 
 ## How it was measured
 
@@ -172,6 +172,11 @@ to 11.16 s, 8% less, in eight out of eight rounds.
 ## Limits
 
 - One machine, one site, one Ruby version. Newer Rubies have a newer YJIT.
+- The main table is not my first pass. An earlier one, 12 rounds with a looser
+  load check, gave median time ratios of 0.81 cold and 0.70 warm, and in one of
+  its 24 comparisons YJIT was slower. I replaced it because builds had started
+  at loads up to 21. Its cycle ratios, 0.79 and 0.73, agree with the table. A
+  second pass was stopped partway to add the stricter check.
 - The site grows, so its build times today are not comparable with older posts.
 - The main tables come from 26 December 2026. The working copy with those files
   was lost after the run, and I restored them from the rows the script had

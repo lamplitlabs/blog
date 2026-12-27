@@ -1,0 +1,73 @@
+<!--
+  Search loader: overrides the one in jekyll-theme-chirpy 7.6.0.
+  The two captures below are the theme's; the script ranks the matches itself
+  instead of calling Simple-Jekyll-Search, which keeps the first ten in date order.
+-->
+
+{% capture result_elem %}
+  <article class="px-1 px-sm-2 px-lg-4 px-xl-0">
+    <header>
+      <h2><a href="{url}">{title}</a></h2>
+      <div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1">
+        {categories}
+        {tags}
+      </div>
+    </header>
+    <p>{content}</p>
+  </article>
+{% endcapture %}
+
+{% capture not_found %}<p class="mt-5">{{ site.data.locales[include.lang].search.no_results }}</p>{% endcapture %}
+
+<script>
+  /* Rank matches (title first, then tags and categories, then any other field;
+     newest first within a rank) before keeping ten. The library keeps the first
+     ten matches in date order, which hides older posts named after the query. */
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('search-input');
+    const results = document.getElementById('search-results');
+    const template = `{{ result_elem | strip_newlines }}`;
+    const notFound = `{{ not_found }}`;
+    const field = (value) => String(value || '').toLowerCase();
+    let posts = null; /* null until the index has loaded */
+
+    const rank = (post, words) => {
+      const title = field(post.title);
+      const names = title.split(/[^a-z0-9+#.]+/);
+      if (words.every((w) => names.includes(w))) return 4;
+      if (words.every((w) => title.includes(w))) return 3;
+      const topics = field(post.tags) + ' ' + field(post.categories);
+      if (words.every((w) => topics.includes(w))) return 2;
+      /* Any one field (body text, address, date), as the library matched. */
+      return Object.values(post).some((value) => {
+        const text = field(value);
+        return words.every((w) => text.includes(w));
+      }) ? 1 : 0;
+    };
+
+    const search = () => {
+      const words = field(input.value).split(/\s+/).filter(Boolean);
+      results.innerHTML = '';
+      if (!posts || !words.length) return;
+      /* The index lists the newest post first and the sort is stable. */
+      const found = posts
+        .map((post) => ({ post, score: rank(post, words) }))
+        .filter((hit) => hit.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 10);
+      results.innerHTML = found.length
+        ? found.map(({ post }) => template.replace(/\{(\w+)\}/g, (_, key) => {
+            if (!post[key]) return '';
+            if (key === 'categories') return `<div class="me-sm-4"><i class="far fa-folder fa-fw"></i>${post[key]}</div>`;
+            if (key === 'tags') return `<div><i class="fa fa-tag fa-fw"></i>${post[key]}</div>`;
+            return post[key];
+          })).join('')
+        : notFound;
+    };
+
+    input.addEventListener('input', search);
+    fetch('{{ '/assets/js/data/search.json' | relative_url }}')
+      .then((response) => response.json())
+      .then((json) => { posts = json; search(); });
+  });
+</script>

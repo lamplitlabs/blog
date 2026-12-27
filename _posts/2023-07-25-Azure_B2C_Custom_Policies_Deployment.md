@@ -11,7 +11,7 @@ image:
   alt: "Diagram of Azure AD B2C custom policy deployment pipeline in Azure DevOps"
 ---
 
-#### Update 08.08.2023
+## Update 08.08.2023
 
 After testing for a while, I found a few issues for example validation failed if we add more tokens to replace.
 so for fixing this, we need to tweak a few things in the policy.
@@ -375,7 +375,7 @@ stages:
 - Create an environment and name it QA, we can add approvals here or you can skip this part.
 - Now in Azure DevOps create a new pipeline and point it to the YML file, and validate it.
 
-#### Conclusion
+## Conclusion
 
 Hope this blog post will help you automate the custom policies, if you face any issues please leave a comment here.
 cheers.

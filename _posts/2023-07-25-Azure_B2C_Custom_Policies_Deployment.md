@@ -94,7 +94,7 @@ After creating a [build and deployment](https://marketplace.visualstudio.com/ite
 
 Even though it was a fun project, it is very hard to maintain it, so I decided to make it simpler and use Powershell instead.
 
-### Steps
+## Steps
 
 - Please follow [steps from Microsoft](https://learn.microsoft.com/en-us/azure/active-directory-b2c/microsoft-graph-get-started?tabs=app-reg-ga) and note down applicationId, clientSecret and tenantId.
 - Create the following folder structure

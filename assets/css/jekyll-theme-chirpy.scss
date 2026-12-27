@@ -190,3 +190,13 @@ footer .blog-links {
     white-space: nowrap;
   }
 }
+
+/*
+  The automatic related block has its own id (_includes/related-posts.html), so
+  it no longer repeats the id of a post's own "Related posts" heading. It takes
+  every rule the theme writes for #related-posts; the build fails here if a
+  theme upgrade renames that selector.
+*/
+#suggested-posts {
+  @extend #related-posts;
+}

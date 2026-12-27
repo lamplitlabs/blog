@@ -1,0 +1,32 @@
+job 1
+job 2
+job 3
+job 4
+job 5
+[06:21:38.0 w1] job 1 attempt 1: start
+[06:21:38.3 w2] job 2 attempt 1: start
+[06:21:40.0 w1] job 1 attempt 1: exit 0
+[06:21:40.0 w1] job 3 attempt 1: start
+--- kill -9 w2, in the middle of job 2
+[06:21:41.0 w1] job 3 attempt 1: exit 0
+[06:21:41.0 w1] job 4 attempt 1: start
+[06:21:42.0 w1] job 4 attempt 1: exit 1
+[06:21:42.0 w1] job 4 attempt 2: start
+[06:21:43.0 w1] job 4 attempt 2: exit 1
+[06:21:43.0 w1] job 5 attempt 1: start
+[06:21:44.0 w1] job 5 attempt 1: exit 0
+[06:21:44.0 w1] job 2 attempt 2: start
+[06:21:50.0 w1] job 2 attempt 2: exit 0
+
+ id state    try worker  exit  cmd
+  1 done       1 w1         0  sleep 2; echo "tests pass" > job-$AGENTQ_JOB.$AGENTQ_ATTEMPT.log
+  2 done       2 w1         0  sleep 6; echo "tests pass" > job-$AGENTQ_JOB.$AGENTQ_ATTEMPT.log
+  3 done       1 w1         0  sleep 1; echo "tests pass" > job-$AGENTQ_JOB.$AGENTQ_ATTEMPT.log
+  4 failed     2 w1         1  sleep 1; exit 1
+  5 done       1 w1         0  sleep 1; echo "tests pass" > job-$AGENTQ_JOB.$AGENTQ_ATTEMPT.log
+
+job-1.1.log
+job-2.1.log
+job-2.2.log
+job-3.1.log
+job-5.1.log

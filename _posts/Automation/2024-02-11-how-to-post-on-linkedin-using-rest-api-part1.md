@@ -77,7 +77,7 @@ Now that we have a basic understanding of these terms, let's dive into the proce
   5.  You will need to associate your app with a company page. If you don't have any pages, create one.
       ![LinkedIn Page field help text with the Create a new LinkedIn Page link, above the privacy policy URL and app logo fields](/assets/img/posts/automation/linkedin-automation/linkedin-3.webp){: width="1368" height="776" }
   6.  Click the "LinkedIn Page" field and Type your company/page name.
-      [on the LinkedIn Page](/assets/img/posts/automation/linkedin-automation/linkedin-4.webp)
+      ![Empty LinkedIn Page field selected on the Create an app form, asking for a company name or LinkedIn Company Page URL](/assets/img/posts/automation/linkedin-automation/linkedin-4.webp){: width="1368" height="758" }
   7.  Click "I have read and agree to these terms"
       ![I have read and agree to these terms](/assets/img/posts/automation/linkedin-automation/linkedin-5.webp){: width="1368" height="542" }
   8.  Click "Create app"

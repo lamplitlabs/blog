@@ -59,13 +59,13 @@ Now, let's walk through the steps to obtain your API access token specifically f
       ![Bottom of the app creation form with Previous and Create app buttons](/assets/img/posts/automation/facebook-automation/facebook-8.webp){: width="1394" height="772" }
     - You may ask to Login Again
     - After creation of Business app, go to https://developers.facebook.com/apps/creation/ and create a new app, which we will use to access thread apis.
-    - Dusring the creation you will be ask to select a use case, please select Access the Thread API. 
+    - During the creation you will be asked to select a use case, please select Access the Thread API. 
       ![Meta create-app screen with use cases such as App details and Facebook Login authentication](/assets/img/posts/automation/thread-automation/thread-1.webp){: width="1054" height="789" }
     - Fill all the form correctly and submit.
 
 3. #### **Setting Permissions**
  
-    Next, set the nec^essary permissions for your app. If you only intend to post content, the `threads_basic` and `threads_content_publish` permissions should suffice. Additional permissions can be added later if needed.
+    Next, set the necessary permissions for your app. If you only intend to post content, the `threads_basic` and `threads_content_publish` permissions should suffice. Additional permissions can be added later if needed.
     ![Threads API permission list with Add buttons for threads_basic and threads_content_publish](/assets/img/posts/automation/thread-automation/thread-2.webp){: width="1198" height="654" }
 
 4. #### **Configuring OAuth**
@@ -84,7 +84,7 @@ Now, let's walk through the steps to obtain your API access token specifically f
 
     If you are generating token for [ferret](https://github.com/bitesinbyte/ferret), you have to add your thread account as tester.
 
-    To add test user, Expend App roles and click on Roles. Click on Add People and select Thread Tester. please note when you add a user as tester, it sends a invite, you have to accept that invite. 
+    To add test user, expand App roles and click on Roles. Click on Add People and select Thread Tester. Please note that when you add a user as a tester, it sends an invite, you have to accept that invite. 
 
 6. #### **App Settings**
  
@@ -104,9 +104,9 @@ Now, let's walk through the steps to obtain your API access token specifically f
     
     You'll receive an authorization code at the redirect URL, which you can then use to request an access token.
     
-8.  ##### **Generate an Short Lived API Access Token**
+8.  ##### **Generate a Short-Lived API Access Token**
 
-    To convert the authorization code into an Short Lived access token, send a POST request:
+    To convert the authorization code into a Short-Lived access token, send a POST request:
 
       - Url : https://graph.threads.net/oauth/access_token
       - Method: POST
@@ -114,7 +114,7 @@ Now, let's walk through the steps to obtain your API access token specifically f
         - Content-Type: 'application/x-www-form-urlencoded'
       - Parameters:
         - client_id:[CLIENT_ID]
-        - client_secret:[Client_SECRET]
+        - client_secret:[CLIENT_SECRET]
         - grant_type:authorization_code
         - redirect_uri:https://oauth.pstmn.io/v1/browser-callback
         - code: [CODE_FROM_LAST_STEP]
@@ -133,7 +133,7 @@ Now, let's walk through the steps to obtain your API access token specifically f
 
       - Generate Token
 
-        - Url: https://graph.threads.net/access_token?grant_type=th_exchange_token&client_secret=[CLIENT_ID]&access_token=[ACCESST_TOKEN_FROM_LAST_STEP]
+        - Url: https://graph.threads.net/access_token?grant_type=th_exchange_token&client_secret=[CLIENT_SECRET]&access_token=[ACCESS_TOKEN_FROM_LAST_STEP]
         - Method: GET
        
         - Response
@@ -141,7 +141,8 @@ Now, let's walk through the steps to obtain your API access token specifically f
           ```json
           {
             "access_token": "",
-            "id": ""
+            "token_type": "bearer",
+            "expires_in": 5183944
           }
           ```
 

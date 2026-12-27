@@ -244,8 +244,9 @@ suite. To find those, run the read-only watcher:
 bash tools/check_external_links.sh
 ```
 
-It checks Markdown inline links of the form `](http...)` / `](https...)` in
-every `.md` file under `_posts/` (subfolders included), prints only the broken
+It checks Markdown inline links of the form `](http...)` / `](https...)` and
+angle-bracket links (`<http...>`) in every `.md` file under `_posts/`
+(subfolders included), prints only the broken
 ones (`UNREACHABLE <url>` or `HTTP <code> <url>`) and always exits 0 - it is a
 watcher, not a gate, so silence means nothing looked broken. It does **not**
 check bare URLs pasted as plain text, HTML `<a href="...">` links, or

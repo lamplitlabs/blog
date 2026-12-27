@@ -90,7 +90,7 @@ stages:
 
 After creating a [build and deployment](https://marketplace.visualstudio.com/items?itemName=ManishTiwari-Azureb2c.AzureADB2CBuildTask) task 4 years back, I am back with another trick.
 
-##### Why not use the old [task](https://marketplace.visualstudio.com/items?itemName=ManishTiwari-Azureb2c.AzureADB2CBuildTask)?
+## Why not use the old [task](https://marketplace.visualstudio.com/items?itemName=ManishTiwari-Azureb2c.AzureADB2CBuildTask)?
 
 Even though it was a fun project, it is very hard to maintain it, so I decided to make it simpler and use Powershell instead.
 

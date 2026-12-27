@@ -11,7 +11,7 @@ image:
   alt: "Header image of a person coding at a laptop, illustrating the beginner software engineering guide"
 ---
 
-#### TL;DR
+## TL;DR
 
 Sorry :( there are no shortcuts to becoming a software engineer, but I can tell you one thing, this post or any posts in this series do not guarantee a job, these posts are meant for people who are curious about software engineering, just getting started, and other stuff.
 
@@ -55,7 +55,7 @@ For this let´s take think of a detective.
 
 So, Let's wrap up this post here, I hope it helped you a bit.
 
-#### References
+## References
 
 1. <https://www.youtube.com/watch?v=3LPJfIKxwWc> <= I will strongly recommend watching this video.
 

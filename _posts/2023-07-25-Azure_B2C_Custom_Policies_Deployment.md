@@ -103,7 +103,7 @@ Even though it was a fun project, it is very hard to maintain it, so I decided t
 
 - [Deploy.ps1](https://gist.github.com/manishtiwari25/bad34a5544c8c709db31457d9cc94ebb#file-deploy-ps1) contains the script to deploy the files in azure b2c, it takes clientId, clientSectet, tenantId, and folderPath as input.
 
-```php
+```powershell
 param(
     [Parameter(Mandatory = $true)]
     [string]$clientID,
@@ -190,7 +190,7 @@ exit 0
 
 - [ReplaceToken.ps1](https://gist.github.com/manishtiwari25/bad34a5544c8c709db31457d9cc94ebb#file-replacetoken-ps1) contains the script to replace the token within custom policies, it reads the values from libraries.
 
-```php
+```powershell
 param(
     [Parameter(Mandatory = $true)]
     [string]$folderPath,
@@ -236,7 +236,7 @@ Foreach ($file in $xmlFiles) {
 
 - [ValidateXml.ps1](https://gist.github.com/manishtiwari25/bad34a5544c8c709db31457d9cc94ebb#file-validatexml-ps1) file contains script to validate the XML file against the XSD. it give if there are any error in a line and position.
 
-```php
+```powershell
 param (
     [Parameter(Mandatory = $true)]
     [string]$xmlFolderPath

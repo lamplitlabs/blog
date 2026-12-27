@@ -2,6 +2,9 @@
 {% include js-commons.html %}
 {% include js-layout.html %}
 {% include js-toc-mermaid.html %}
+{% comment %} `urls` starts empty, so it begins with a comma; an empty first item would render as an
+empty <script src>. {% endcomment %}
+{% assign urls = urls | remove_first: ',' %}
 {% include jsdelivr-combine.html urls=urls %} {% case page.layout %} {%
 when 'home', 'categories', 'post', 'page' %} {% assign js = page.layout %} {%
 when 'archives', 'category', 'tag' %} {% assign js = 'misc' %} {% else %} {%

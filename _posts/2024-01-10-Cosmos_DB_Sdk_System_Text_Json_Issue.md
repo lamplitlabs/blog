@@ -11,7 +11,7 @@ image:
   alt: Azure Cosmos DB header image illustrating System.Text.Json serialization with the Cosmos DB .NET SDK v3 on .NET 8
 ---
 
-### TL;DR
+## TL;DR
 
 The Azure Cosmos DB SDK for .NET uses Newtonsoft.Json as the default serializer. However, we prefer System.Text.Json because it is more lightweight and performs better,
 and System.Text.Json is the default serializer for .NET 6 and later. To solve the Serialization issue please copy and paste the code and everything should work.

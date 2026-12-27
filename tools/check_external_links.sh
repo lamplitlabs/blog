@@ -53,8 +53,10 @@ set -u
 UA='Mozilla/5.0 (blog-link-watch)'
 RECHECK_DELAY="${LINKWATCH_RECHECK_DELAY:-60}"
 
-urls="$(grep -rhoE '\]\(https?://[^) ]+\)' _posts --include='*.md' 2>/dev/null \
-  | sed -E 's/^\]\(//; s/\)$//' \
+# Both spellings posts use: [text](URL), and <URL> (an autolink, or a
+# [text](<URL>) destination that may itself hold parentheses).
+urls="$(grep -rhoE '\]\(https?://[^) ]+\)|<https?://[^<> ]+>' _posts --include='*.md' 2>/dev/null \
+  | sed -E 's/^\]\(//; s/\)$//; s/^<//; s/>$//' \
   | grep -viE '^https?://([^/?#]*@)?([a-z0-9.-]*\.)?(localhost|example|test|invalid|example\.(com|net|org))\.?(:[0-9]+)?([/?#]|$)' \
   | sort -u)"
 

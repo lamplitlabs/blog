@@ -72,8 +72,8 @@ The codes and encodings discussed in this blog post form the backbone of our dig
 
 ## References And Credits
 
-1. https://www.youtube.com/watch?v=3LPJfIKxwWc
-2. https://pll.harvard.edu/course/cs50-introduction-computer-science
+1. <https://www.youtube.com/watch?v=3LPJfIKxwWc>
+2. <https://pll.harvard.edu/course/cs50-introduction-computer-science>
 
 ## Related posts
 

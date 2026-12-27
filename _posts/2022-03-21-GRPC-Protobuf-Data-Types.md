@@ -66,9 +66,9 @@ google common types are kind of custom types, you can create your own proto file
 you can just refer to one of the google common type.
 
 <h4>Addition Links</h4>
-- https://docs.microsoft.com/en-us/dotnet/architecture/grpc-for-wcf-developers/protobuf-data-types
-- https://developers.google.com/protocol-buffers/docs/proto3?source=post_page-----7148ce60b54b--------------------------------
-- https://developers.google.com/protocol-buffers/docs/reference/google.protobuf?source=post_page-----7148ce60b54b--------------------------------
+- <https://docs.microsoft.com/en-us/dotnet/architecture/grpc-for-wcf-developers/protobuf-data-types>
+- <https://developers.google.com/protocol-buffers/docs/proto3?source=post_page-----7148ce60b54b-------------------------------->
+- <https://developers.google.com/protocol-buffers/docs/reference/google.protobuf?source=post_page-----7148ce60b54b-------------------------------->
 
 ## Related posts
 

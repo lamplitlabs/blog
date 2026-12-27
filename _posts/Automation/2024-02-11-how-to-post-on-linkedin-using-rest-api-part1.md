@@ -79,7 +79,7 @@ Now that we have a basic understanding of these terms, let's dive into the proce
   6.  Click the "LinkedIn Page" field and Type your company/page name.
       ![Empty LinkedIn Page field selected on the Create an app form, asking for a company name or LinkedIn Company Page URL](/assets/img/posts/automation/linkedin-automation/linkedin-4.webp){: width="1368" height="758" }
   7.  Click "I have read and agree to these terms"
-      ![I have read and agree to these terms](/assets/img/posts/automation/linkedin-automation/linkedin-5.webp){: width="1368" height="542" }
+      ![Legal agreement section of the Create an app form with an unticked checkbox below the API Terms of Use link](/assets/img/posts/automation/linkedin-automation/linkedin-5.webp){: width="1368" height="542" }
   8.  Click "Create app"
       ![Bottom of the Create an app form with the Cancel and Create app buttons after the terms of use](/assets/img/posts/automation/linkedin-automation/linkedin-6.webp){: width="1368" height="776" }
   9.  Request App Verification From the Company Page: go to the Settings tab and press the "Verify" button to receive a verification link. Open this link if you're the company's page administrator or send it to the administrator(s) of the company page you previously selected. When you/the administrator opens the link, you/they will be prompted to confirm their responsibility for your app. If you/they confirm, you will receive a notification that your app has been verified and you can continue with other settings.

@@ -106,7 +106,7 @@ before a method is compiled, at 2, 5, 10, 60, 120 and 500 against the default of
 
 ## A different flag costs more than you think
 
-This one nearly spoiled the benchmark. Jekyll stores its whole configuration in
+This one can spoil a benchmark. Jekyll stores its whole configuration in
 `.jekyll-cache` and clears the cache when the configuration changes
 ([`clear_if_config_changed`](https://github.com/jekyll/jekyll/blob/v4.4.1/lib/jekyll/cache.rb)).
 Command-line options are part of that configuration. So a build with one extra

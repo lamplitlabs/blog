@@ -200,3 +200,13 @@ footer .blog-links {
 #suggested-posts {
   @extend #related-posts;
 }
+
+/*
+  A post title can hold one long identifier (runtime.SetMemoryLimit). Let it
+  break inside the word on a phone, both as the page heading and in the
+  older/newer buttons, instead of running off the screen.
+*/
+article h1,
+.post-navigation p {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,5 @@
+files	1444
+interp-1 vs interp-2, raw	7 files differ	about/index.html all-posts/index.html archives/index.html categories/index.html feed.xml sitemap.xml tags/index.html
+interp-1 vs interp-2, build time masked	0 files differ	
+interp-1 vs yjit, raw	7 files differ	about/index.html all-posts/index.html archives/index.html categories/index.html feed.xml sitemap.xml tags/index.html
+interp-1 vs yjit, build time masked	0 files differ	

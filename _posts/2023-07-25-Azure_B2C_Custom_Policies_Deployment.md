@@ -101,7 +101,7 @@ Even though it was a fun project, it is very hard to maintain it, so I decided t
 
   ![Folder structure for the Azure B2C custom policy deployment script](/assets/img/posts/folder-structure.png){: width="288" height="780" }
 
-- [Deploy.ps1](https://gist.github.com/manishtiwari25/bad34a5544c8c709db31457d9cc94ebb#file-deploy-ps1) contains the script to deploy the files in azure b2c, it takes clientId, clientSectet, tenantId, and folderPath as input.
+- [Deploy.ps1](https://gist.github.com/manishtiwari25/bad34a5544c8c709db31457d9cc94ebb#file-deploy-ps1) contains the script to deploy the files in azure b2c, it takes clientId, clientSecret, tenantId, and folderPath as input.
 
 ```powershell
 param(

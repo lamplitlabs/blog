@@ -6,9 +6,9 @@ featured:
   - title: "Hive: the open-source agent harness that improves your projects"
     url: https://hivefleet.dev/
     blurb: Our harness for coding agents on your own machine, with automations, a self-improvement (RSI) loop and an AI-native SDLC.
-  - title: "New: Go pprof alloc_space - 2.87 GB of garbage from one += in a loop"
+  - title: "Go pprof alloc_space - 2.87 GB of garbage from one += in a loop"
     url: /posts/go-pprof-alloc-space-escape-analysis/
-    blurb: Our latest walkthrough with terminal screenshots - trace 2.87 GB/s of garbage to one string concat, cut it to 513 kB and CPU by 94%.
+    blurb: A walkthrough with terminal screenshots - trace 2.87 GB of garbage to one string concat, cut it to 513 kB and run 12x faster.
 internal:
   - title: How Hive works, and how it runs this blog
     url: /posts/hive-self-improving-rsi-agent-harness/

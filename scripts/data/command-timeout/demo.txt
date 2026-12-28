@@ -1,0 +1,15 @@
+$ subprocess.run("sh test.sh", shell=True, timeout=3)
+TimeoutExpired after 3 seconds
+port 8123: something still answers
+$ # the agent tries again
+Address already in use
+TimeoutExpired after 3 seconds
+
+$ python3 leash.py 3 -- sh test.sh
+leash: limit of 3 s reached
+leash: ended 2 leftover process(es)
+port 8123: free
+$ python3 leash.py 3 -- sh test.sh
+leash: limit of 3 s reached
+leash: ended 2 leftover process(es)
+port 8123: free

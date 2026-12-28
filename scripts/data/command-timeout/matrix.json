@@ -1,0 +1,4778 @@
+{
+ "env": {
+  "kernel": "7.0.0-1027-azure",
+  "python": "3.12.3",
+  "node": "v22.18.0",
+  "coreutils": "timeout (GNU coreutils) 9.4",
+  "systemd": "systemd 255 (255.4-1ubuntu8.19)",
+  "tmux": "tmux 3.4"
+ },
+ "limit_s": 1.0,
+ "commands": {
+  "child": "sleep 30; true",
+  "background": "sleep 30 & sleep 30; true",
+  "ignores-term": "(trap '' TERM; sleep 30; sleep 30) & sleep 30; true",
+  "setsid": "setsid sleep 30 & sleep 30; true",
+  "tmux": "tmux -L {t} new-session -d 'sleep 30'; sleep 30; true",
+  "tmux-ignores-hup": "tmux -L {t} new-session -d \"trap '' HUP; sleep 30; : {t}\"; sleep 30; true",
+  "finishes-early": "sleep 30 & echo tests passed",
+  "supervisor-killed": "sleep 30 & sleep 30; true",
+  "other-manager": "systemd-run --user -q --collect sh -c ': {t}; sleep 30; true'; sleep 30; true"
+ },
+ "summary": [
+  {
+   "limiter": "python-run",
+   "command": "child",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.077
+  },
+  {
+   "limiter": "node-exec",
+   "command": "child",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.127
+  },
+  {
+   "limiter": "coreutils",
+   "command": "child",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.02,
+   "max_returned_s": 1.025
+  },
+  {
+   "limiter": "killpg",
+   "command": "child",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.076
+  },
+  {
+   "limiter": "leash",
+   "command": "child",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.123
+  },
+  {
+   "limiter": "systemd",
+   "command": "child",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.17,
+   "max_returned_s": 1.174
+  },
+  {
+   "limiter": "python-run",
+   "command": "background",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.076
+  },
+  {
+   "limiter": "node-exec",
+   "command": "background",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.076
+  },
+  {
+   "limiter": "coreutils",
+   "command": "background",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.02,
+   "max_returned_s": 1.024
+  },
+  {
+   "limiter": "killpg",
+   "command": "background",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.076
+  },
+  {
+   "limiter": "leash",
+   "command": "background",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.123
+  },
+  {
+   "limiter": "systemd",
+   "command": "background",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.12,
+   "max_returned_s": 1.174
+  },
+  {
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.076
+  },
+  {
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.078
+  },
+  {
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.02,
+   "max_returned_s": 1.024
+  },
+  {
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "leash",
+   "command": "ignores-term",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 3.13,
+   "max_returned_s": 3.13
+  },
+  {
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 2.38,
+   "max_returned_s": 2.427
+  },
+  {
+   "limiter": "python-run",
+   "command": "setsid",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "node-exec",
+   "command": "setsid",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.076
+  },
+  {
+   "limiter": "coreutils",
+   "command": "setsid",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.02,
+   "max_returned_s": 1.027
+  },
+  {
+   "limiter": "killpg",
+   "command": "setsid",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.073
+  },
+  {
+   "limiter": "leash",
+   "command": "setsid",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.122
+  },
+  {
+   "limiter": "systemd",
+   "command": "setsid",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.17,
+   "max_returned_s": 1.174
+  },
+  {
+   "limiter": "python-run",
+   "command": "tmux",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "node-exec",
+   "command": "tmux",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "coreutils",
+   "command": "tmux",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.02,
+   "max_returned_s": 1.025
+  },
+  {
+   "limiter": "killpg",
+   "command": "tmux",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "leash",
+   "command": "tmux",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.122
+  },
+  {
+   "limiter": "systemd",
+   "command": "tmux",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.15,
+   "max_returned_s": 1.173
+  },
+  {
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.078
+  },
+  {
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.077
+  },
+  {
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.02,
+   "max_returned_s": 1.025
+  },
+  {
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.076
+  },
+  {
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.123
+  },
+  {
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.15,
+   "max_returned_s": 1.174
+  },
+  {
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.076
+  },
+  {
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.075
+  },
+  {
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 0.51,
+   "max_returned_s": 0.507
+  },
+  {
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "leash",
+   "command": "finishes-early",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 0.51,
+   "max_returned_s": 0.508
+  },
+  {
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": 0.51,
+   "max_returned_s": 0.509
+  },
+  {
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": null,
+   "max_returned_s": null
+  },
+  {
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": null,
+   "max_returned_s": null
+  },
+  {
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": null,
+   "max_returned_s": null
+  },
+  {
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": null,
+   "max_returned_s": null
+  },
+  {
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": null,
+   "max_returned_s": null
+  },
+  {
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "trials": 10,
+   "leaked": 0,
+   "median_returned_s": null,
+   "max_returned_s": null
+  },
+  {
+   "limiter": "python-run",
+   "command": "other-manager",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.02,
+   "max_returned_s": 1.025
+  },
+  {
+   "limiter": "killpg",
+   "command": "other-manager",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.074
+  },
+  {
+   "limiter": "leash",
+   "command": "other-manager",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.07,
+   "max_returned_s": 1.124
+  },
+  {
+   "limiter": "systemd",
+   "command": "other-manager",
+   "trials": 10,
+   "leaked": 10,
+   "median_returned_s": 1.25,
+   "max_returned_s": 1.275
+  }
+ ],
+ "trials": [
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.077
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.127
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.174
+  },
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.174
+  },
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.13
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.328
+  },
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.025
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.174
+  },
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.509
+  },
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 0,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 0,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 0,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 0,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 0,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.274
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.078
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.079
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.382
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.077
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 1,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 1,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 1,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 1,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.274
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.083
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.381
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.027
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.174
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 2,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 2,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 2,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 2,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 2,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 2,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.224
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.13
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.328
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.172
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.025
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.508
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 3,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 3,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 3,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 3,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.274
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.124
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.174
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.13
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.328
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.021
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 4,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 4,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 4,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 4,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.275
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.172
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.13
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.379
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.025
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.078
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.025
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 5,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 5,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 5,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 5,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 5,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.025
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.174
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.083
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.427
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.122
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.077
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.025
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 6,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 6,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 6,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 6,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 6,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 6,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.273
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.078
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.081
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.379
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.125
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.174
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 7,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 7,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 7,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 7,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.124
+  },
+  {
+   "trial": 7,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.223
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.021
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.075
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.125
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.13
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.327
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.174
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.173
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.124
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.505
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.506
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 8,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 8,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 8,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.022
+  },
+  {
+   "trial": 8,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 8,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.121
+  },
+  {
+   "trial": 8,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.222
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.025
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "child",
+   "seen_at_half_second": 3,
+   "survivors": 0,
+   "returned_s": 1.172
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "background",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.124
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.074
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 3.129
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "ignores-term",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 2.377
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.071
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.076
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.021
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "setsid",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.023
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "tmux",
+   "seen_at_half_second": 5,
+   "survivors": 0,
+   "returned_s": 1.172
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 4,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.024
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 3,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "tmux-ignores-hup",
+   "seen_at_half_second": 6,
+   "survivors": 0,
+   "returned_s": 1.123
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "finishes-early",
+   "seen_at_half_second": 1,
+   "survivors": 1,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "finishes-early",
+   "seen_at_half_second": 2,
+   "survivors": 0,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "finishes-early",
+   "seen_at_half_second": 0,
+   "survivors": 0,
+   "returned_s": 0.507
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 3,
+   "returned_s": null
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "supervisor-killed",
+   "seen_at_half_second": 4,
+   "survivors": 0,
+   "returned_s": null
+  },
+  {
+   "trial": 9,
+   "limiter": "python-run",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "node-exec",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 2,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "coreutils",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.025
+  },
+  {
+   "trial": 9,
+   "limiter": "killpg",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.072
+  },
+  {
+   "trial": 9,
+   "limiter": "leash",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  },
+  {
+   "trial": 9,
+   "limiter": "systemd",
+   "command": "other-manager",
+   "seen_at_half_second": 4,
+   "survivors": 1,
+   "returned_s": 1.073
+  }
+ ]
+}

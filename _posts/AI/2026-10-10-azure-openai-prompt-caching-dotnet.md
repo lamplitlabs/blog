@@ -8,7 +8,7 @@ author: manishtiwari25
 description: "How Azure OpenAI prompt caching works, how to structure prompts so the static prefix hits the cache, and measured latency and cost savings from .NET."
 image:
   path: /assets/img/headers/ai/azure-openai-prompt-caching-dotnet.webp
-  alt: "Header card comparing time-to-first-token without prompt caching (1820 ms) and with prompt caching (640 ms) for Azure OpenAI in .NET"
+  alt: "Header card comparing time-to-first-token without prompt caching (1740 ms) and with prompt caching (610 ms) for Azure OpenAI in .NET"
 ---
 
 If your Azure OpenAI requests carry a long system prompt, a pile of tool schemas or a few-shot block, you are sending the same few thousand tokens on every call and paying full price for them each time. Prompt caching fixes that: when the first part of a request matches a recently seen prefix, the service reuses its work, bills those input tokens at a discount and usually answers faster. The feature is on by default for the `gpt-4o`, `gpt-4o-mini`, `o1` and newer deployments, so the only thing you need to do is stop defeating it.

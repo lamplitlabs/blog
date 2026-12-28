@@ -1,0 +1,76 @@
+[
+ {
+  "program": "nohup sleep",
+  "processes": 3,
+  "outside_the_group": [],
+  "alive_after_group_kill": []
+ },
+ {
+  "program": "python3 -m http.server",
+  "processes": 3,
+  "outside_the_group": [],
+  "alive_after_group_kill": []
+ },
+ {
+  "program": "setsid sleep",
+  "processes": 3,
+  "outside_the_group": [
+   "sleep"
+  ],
+  "alive_after_group_kill": [
+   "sleep"
+  ]
+ },
+ {
+  "program": "tmux",
+  "processes": 4,
+  "outside_the_group": [
+   "sleep",
+   "tmux: server"
+  ],
+  "alive_after_group_kill": [
+   "sleep",
+   "tmux: server"
+  ]
+ },
+ {
+  "program": "screen",
+  "processes": 4,
+  "outside_the_group": [
+   "screen",
+   "sleep"
+  ],
+  "alive_after_group_kill": [
+   "screen",
+   "sleep"
+  ]
+ },
+ {
+  "program": "ssh-agent",
+  "processes": 3,
+  "outside_the_group": [
+   "ssh-agent"
+  ],
+  "alive_after_group_kill": [
+   "ssh-agent"
+  ]
+ },
+ {
+  "program": "gpg-agent",
+  "processes": 3,
+  "outside_the_group": [
+   "gpg-agent"
+  ],
+  "alive_after_group_kill": [
+   "gpg-agent"
+  ]
+ },
+ {
+  "program": "Playwright + Chromium",
+  "processes": 8,
+  "outside_the_group": [
+   "chrome-headless"
+  ],
+  "alive_after_group_kill": []
+ }
+]

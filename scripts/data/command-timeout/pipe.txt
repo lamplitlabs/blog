@@ -1,0 +1,4 @@
+subprocess.run(..., timeout=2)        2.0 s  TimeoutExpired, output so far: b'tests passed\n'
+timeout 2 sh -c ...                   8.0 s  tests passed
+python3 leash.py 2 -- sh -c ...       0.1 s  tests passed
+systemd-run ... sh -c ...             0.0 s  tests passed

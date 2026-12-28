@@ -3,10 +3,10 @@ layout: post
 title: "Go pprof alloc_space: 2.87 GB of garbage from one `+=` in a loop"
 categories: languages go
 tags: go pprof profiling performance escape-analysis allocations gc benchmark llm
-description: "pprof alloc_space traced 2.87 GB of garbage per second in a Go log parser to one string concatenation; a zero-copy rewrite cut it to 513 kB and CPU by 94%."
+description: "pprof alloc_space traced 2.87 GB of garbage per second in a Go log parser to one string concatenation; a zero-copy rewrite cut it to 513 kB and ran 12x faster."
 image:
   path: /assets/img/headers/languages/go-pprof-alloc-space-escape-analysis.webp
-  alt: "Terminal-style header graphic comparing Go pprof alloc_space totals: the naive parser allocates 2.87 GB of garbage while the zero-copy version allocates 513 kB, with the note that one profile found one function and cut CPU 94 percent."
+  alt: "Terminal-style header graphic comparing Go pprof alloc_space totals: the naive parser allocates 2.87 GB of garbage while the zero-copy version allocates 513 kB."
 ---
 
 Our Go log-ingestion service had a familiar symptom: the GC was running so often that `runtime.gcBgMarkWorker` matched the CPU of the request-handling goroutines. The service wasn't slow in an obvious way — no single request looked expensive — but tail latency crept up with load, and on a saturated box the collector and the parser were fighting for the same cores.

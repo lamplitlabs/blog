@@ -1,0 +1,145 @@
+[
+ {
+  "method": "git bisect run",
+  "flake": 0,
+  "trials": 100,
+  "commits": 50,
+  "right": 100,
+  "different_answers": 1,
+  "mean_runs": 6.0,
+  "seconds": 21.8,
+  "answers": {
+   "4be20b1": 100
+  },
+  "positions": {
+   "48": 100
+  }
+ },
+ {
+  "method": "git bisect run, 5 tries",
+  "flake": 0,
+  "trials": 100,
+  "commits": 50,
+  "right": 100,
+  "different_answers": 1,
+  "mean_runs": 10.0,
+  "seconds": 29.5,
+  "answers": {
+   "4be20b1": 100
+  },
+  "positions": {
+   "48": 100
+  }
+ },
+ {
+  "method": "flakebisect.py",
+  "flake": 0,
+  "trials": 100,
+  "commits": 50,
+  "right": 0,
+  "different_answers": 1,
+  "mean_runs": 40.0,
+  "seconds": 141.8,
+  "answers": {
+   "not sur": 100
+  },
+  "positions": {}
+ },
+ {
+  "method": "git bisect run",
+  "flake": 20,
+  "trials": 100,
+  "commits": 50,
+  "right": 31,
+  "different_answers": 22,
+  "mean_runs": 5.5,
+  "seconds": 36.0,
+  "answers": {
+   "4be20b1": 31,
+   "cbbbe12": 12,
+   "b18d203": 11,
+   "b461c31": 9,
+   "2d91100": 6,
+   "870d141": 5,
+   "c60558c": 3,
+   "01d171f": 3,
+   "94b22e2": 2,
+   "7cfdf0c": 2,
+   "3aedede": 2,
+   "a560f7b": 2,
+   "780ccf4": 2,
+   "6b4376a": 2,
+   "6246a93": 1,
+   "ab879e7": 1,
+   "fcb2fb2": 1,
+   "6a052f2": 1,
+   "6388307": 1,
+   "5370b88": 1,
+   "927ec96": 1,
+   "95e7e17": 1
+  },
+  "positions": {
+   "48": 31,
+   "37": 11,
+   "43": 12,
+   "46": 9,
+   "25": 6,
+   "12": 2,
+   "23": 2,
+   "34": 3,
+   "33": 1,
+   "24": 1,
+   "45": 2,
+   "47": 5,
+   "28": 1,
+   "21": 3,
+   "6": 2,
+   "41": 1,
+   "42": 2,
+   "31": 1,
+   "20": 1,
+   "15": 1,
+   "18": 2,
+   "16": 1
+  }
+ },
+ {
+  "method": "git bisect run, 5 tries",
+  "flake": 20,
+  "trials": 100,
+  "commits": 50,
+  "right": 100,
+  "different_answers": 1,
+  "mean_runs": 11.0,
+  "seconds": 31.6,
+  "answers": {
+   "4be20b1": 100
+  },
+  "positions": {
+   "48": 100
+  }
+ },
+ {
+  "method": "flakebisect.py",
+  "flake": 20,
+  "trials": 100,
+  "commits": 50,
+  "right": 15,
+  "different_answers": 5,
+  "mean_runs": 237.8,
+  "seconds": 680.3,
+  "answers": {
+   "not sur": 77,
+   "4be20b1": 15,
+   "4c9cd23": 6,
+   "780ccf4": 1,
+   "870d141": 1
+  },
+  "positions": {
+   "48": 15,
+   "42": 1,
+   "1": 6,
+   "47": 1
+  }
+ }
+]

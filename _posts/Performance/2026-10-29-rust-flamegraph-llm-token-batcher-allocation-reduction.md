@@ -93,4 +93,4 @@ The allocation count did not drop to zero because long prompts still spill past 
 
 - [Rust mimalloc vs glibc malloc: Allocator Choice on a Tokenizer Sidecar, Measured](/posts/rust-mimalloc-vs-glibc-malloc/) - when the fix is swapping the allocator instead of avoiding it.
 - [Rust Small String Optimization for an LLM Tokenizer Sidecar: compact_str Cuts p99 Extraction Latency 67%](/posts/rust-small-string-optimization-llm-tokenizer-sidecar/) - the `String` analogue of this post's `SmallVec` change on a text extraction path.
-- [Rust RwLock on a Read-Heavy Path: parking_lot vs std::sync, Measured](/posts/rust-parking-lot-vs-std-rwlock/) - another single-import change found by reading a pprof capture instead of guessing.
+- [Rust parking_lot vs std RwLock on macOS: Readers and Writers, Measured](/posts/rust-parking-lot-vs-std-rwlock/) - another small swap, and where it helps, does nothing, or makes the tail longer.

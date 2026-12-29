@@ -1,0 +1,157 @@
+Empty critical section (load one u64): read operations per second, all threads
+                            none               std       parking_lot  parking_lot faster by
+  1 readers            495.1 M/s          59.9 M/s         138.1 M/s  2.45x (1.84 to 5.34), parking_lot better in 21, std in 0 of 21
+  2 readers           1053.5 M/s          19.7 M/s          34.0 M/s  1.70x (1.28 to 3.48), parking_lot better in 21, std in 0 of 21
+  4 readers           1570.6 M/s          11.0 M/s          19.3 M/s  1.78x (1.29 to 2.84), parking_lot better in 21, std in 0 of 21
+  8 readers           2931.1 M/s          4.11 M/s          12.9 M/s  2.19x (1.29 to 4.94), parking_lot better in 21, std in 0 of 21
+  16 readers          3034.0 M/s          3.76 M/s          10.5 M/s  2.30x (1.48 to 4.90), parking_lot better in 21, std in 0 of 21
+
+Empty critical section (load one u64): p50 of one timed operation
+                            none               std       parking_lot  std / parking_lot
+  1 readers                 0 ns             42 ns             41 ns  1.02x (1.00 to 1.02), parking_lot better in 16, std in 0 of 21
+  2 readers                 0 ns             83 ns             83 ns  1.00x (1.00 to 1.01), parking_lot better in 2, std in 0 of 21
+  4 readers                41 ns            166 ns            125 ns  1.01x (0.56 to 2.32), parking_lot better in 11, std in 7 of 21
+  8 readers                41 ns            748 ns            332 ns  1.73x (0.58 to 3.98), parking_lot better in 16, std in 4 of 21
+  16 readers               41 ns           1.12 us            540 ns  2.00x (0.80 to 4.12), parking_lot better in 14, std in 4 of 21
+
+Empty critical section (load one u64): p99 of one timed operation
+                            none               std       parking_lot  std / parking_lot
+  1 readers                42 ns             84 ns             83 ns  1.01x (0.51 to 1.98), parking_lot better in 11, std in 1 of 21
+  2 readers                42 ns            416 ns            374 ns  1.11x (0.81 to 2.99), parking_lot better in 13, std in 6 of 21
+  4 readers                83 ns           2.86 us           2.42 us  1.25x (0.53 to 2.24), parking_lot better in 16, std in 5 of 21
+  8 readers                42 ns           12.3 us           7.55 us  1.12x (0.89 to 2.95), parking_lot better in 18, std in 3 of 21
+  16 readers               42 ns           14.8 us           10.7 us  1.23x (0.55 to 2.87), parking_lot better in 15, std in 6 of 21
+
+Empty critical section (load one u64): p999 of one timed operation
+                            none               std       parking_lot  std / parking_lot
+  1 readers                84 ns            167 ns            125 ns  1.01x (0.67 to 2.98), parking_lot better in 15, std in 1 of 21
+  2 readers               125 ns            584 ns            500 ns  1.16x (0.74 to 2.00), parking_lot better in 15, std in 3 of 21
+  4 readers               125 ns           5.76 us           10.4 us  0.62x (0.26 to 1.74), parking_lot better in 3, std in 18 of 21
+  8 readers                84 ns           38.4 us           54.8 us  0.63x (0.30 to 1.66), parking_lot better in 2, std in 18 of 21
+  16 readers              125 ns           63.7 us           79.9 us  0.75x (0.42 to 2.32), parking_lot better in 5, std in 16 of 21
+
+One HashMap lookup under the lock: read operations per second, all threads
+                            none               std       parking_lot  parking_lot faster by
+  1 readers             36.0 M/s          34.4 M/s          39.5 M/s  1.15x (0.79 to 2.60), parking_lot better in 16, std in 5 of 21
+  2 readers             70.6 M/s          12.5 M/s          28.2 M/s  2.59x (1.24 to 4.68), parking_lot better in 21, std in 0 of 21
+  4 readers            114.2 M/s          7.60 M/s          21.5 M/s  2.50x (1.42 to 6.75), parking_lot better in 21, std in 0 of 21
+  8 readers            168.3 M/s          4.12 M/s          9.48 M/s  1.87x (1.47 to 2.88), parking_lot better in 21, std in 0 of 21
+  16 readers           187.5 M/s          3.48 M/s          9.78 M/s  1.94x (1.39 to 4.31), parking_lot better in 21, std in 0 of 21
+
+One HashMap lookup under the lock: p50 of one timed operation
+                            none               std       parking_lot  std / parking_lot
+  1 readers                42 ns             42 ns             42 ns  1.00x (0.51 to 1.98), parking_lot better in 3, std in 1 of 21
+  2 readers                42 ns            125 ns            167 ns  1.00x (0.60 to 1.51), parking_lot better in 2, std in 9 of 21
+  4 readers                42 ns            332 ns            208 ns  1.40x (0.34 to 2.58), parking_lot better in 18, std in 1 of 21
+  8 readers                42 ns            540 ns            374 ns  1.44x (0.45 to 2.11), parking_lot better in 15, std in 4 of 21
+  16 readers               83 ns            624 ns            500 ns  1.50x (0.58 to 4.12), parking_lot better in 16, std in 2 of 21
+
+One HashMap lookup under the lock: p99 of one timed operation
+                            none               std       parking_lot  std / parking_lot
+  1 readers               125 ns            125 ns            125 ns  1.00x (0.75 to 1.98), parking_lot better in 5, std in 2 of 21
+  2 readers               125 ns            416 ns            664 ns  0.65x (0.50 to 1.06), parking_lot better in 1, std in 19 of 21
+  4 readers               125 ns           3.04 us           2.24 us  1.29x (0.71 to 2.34), parking_lot better in 18, std in 1 of 21
+  8 readers               167 ns           10.8 us           7.07 us  1.15x (0.87 to 1.75), parking_lot better in 17, std in 4 of 21
+  16 readers              166 ns           14.0 us           9.15 us  1.49x (0.48 to 2.68), parking_lot better in 13, std in 8 of 21
+
+One HashMap lookup under the lock: p999 of one timed operation
+                            none               std       parking_lot  std / parking_lot
+  1 readers               209 ns            209 ns            208 ns  1.00x (0.75 to 1.50), parking_lot better in 5, std in 6 of 21
+  2 readers               208 ns            748 ns           1.37 us  0.60x (0.35 to 0.86), parking_lot better in 0, std in 21 of 21
+  4 readers               209 ns           5.82 us           11.2 us  0.83x (0.19 to 1.94), parking_lot better in 8, std in 13 of 21
+  8 readers               250 ns           27.6 us           62.2 us  0.60x (0.26 to 1.32), parking_lot better in 4, std in 17 of 21
+  16 readers              250 ns          108.5 us           90.6 us  1.02x (0.47 to 1.85), parking_lot better in 11, std in 9 of 21
+
+Which part makes the difference: empty critical section, operations per second, back to back
+                             std       toy-cas-cas       toy-cas-sub   toy-backoff-sub       parking_lot
+  1 readers             59.4 M/s          63.7 M/s         127.8 M/s         142.5 M/s         143.6 M/s
+  2 readers             20.1 M/s          21.7 M/s          34.4 M/s          40.8 M/s          35.2 M/s
+  8 readers             4.21 M/s          6.45 M/s          9.77 M/s          10.9 M/s          12.7 M/s
+  toy-cas-sub / toy-cas-cas, 1 readers: 2.36x (1.73 to 3.59), toy-cas-sub better in 21, toy-cas-cas in 0 of 21
+  toy-cas-sub / toy-cas-cas, 2 readers: 1.58x (0.98 to 2.20), toy-cas-sub better in 20, toy-cas-cas in 1 of 21
+  toy-cas-sub / toy-cas-cas, 8 readers: 1.45x (0.82 to 2.90), toy-cas-sub better in 20, toy-cas-cas in 1 of 21
+  toy-backoff-sub / toy-cas-sub, 1 readers: 0.98x (0.64 to 1.75), toy-backoff-sub better in 8, toy-cas-sub in 13 of 21
+  toy-backoff-sub / toy-cas-sub, 2 readers: 1.15x (0.69 to 1.63), toy-backoff-sub better in 19, toy-cas-sub in 2 of 21
+  toy-backoff-sub / toy-cas-sub, 8 readers: 1.19x (0.76 to 1.63), toy-backoff-sub better in 15, toy-cas-sub in 6 of 21
+
+8 readers, HashMap lookup, other work between two lookups: operations per second
+                            none               std       parking_lot  parking_lot faster by
+  1 us                  5.16 M/s          3.80 M/s          3.52 M/s  1.05x (0.51 to 1.32), parking_lot better in 15, std in 6 of 21
+  10 us                 0.64 M/s          0.60 M/s          0.61 M/s  1.02x (0.58 to 3.10), parking_lot better in 13, std in 8 of 21
+  100 us                0.07 M/s          0.06 M/s          0.06 M/s  1.01x (0.22 to 2.59), parking_lot better in 13, std in 8 of 21
+
+8 readers, HashMap lookup, other work between two lookups: p50 of one timed operation
+                            none               std       parking_lot  std / parking_lot
+  1 us                     42 ns            250 ns            208 ns  1.20x (0.80 to 1.75), parking_lot better in 15, std in 1 of 21
+  10 us                    83 ns            250 ns            208 ns  1.00x (0.80 to 1.40), parking_lot better in 14, std in 4 of 21
+  100 us                   83 ns            208 ns            208 ns  1.00x (0.83 to 1.50), parking_lot better in 9, std in 3 of 21
+
+8 readers, HashMap lookup, other work between two lookups: p99 of one timed operation
+                            none               std       parking_lot  std / parking_lot
+  1 us                    125 ns           2.16 us           1.04 us  1.86x (0.84 to 6.38), parking_lot better in 20, std in 1 of 21
+  10 us                   167 ns            664 ns            540 ns  1.23x (0.88 to 1.60), parking_lot better in 20, std in 1 of 21
+  100 us                  416 ns            540 ns            540 ns  1.00x (0.54 to 1.36), parking_lot better in 10, std in 3 of 21
+
+One writer every 1 ms, HashMap lookup: p50 of the writer's wait for the lock
+                             std       parking_lot  std / parking_lot
+  0 readers                42 ns             41 ns  1.00x (0.00 to 1.02), parking_lot better in 6, std in 5 of 20
+  1 readers               458 ns            332 ns  1.20x (0.58 to 1.88), parking_lot better in 12, std in 8 of 21
+  2 readers              9.54 us            416 ns  28.72x (10.44 to 56.31), parking_lot better in 21, std in 0 of 21
+  4 readers              16.8 us            458 ns  31.49x (22.42 to 242.98), parking_lot better in 21, std in 0 of 21
+  8 readers              42.5 us           1.58 us  11.78x (1.32 to 369.44), parking_lot better in 21, std in 0 of 21
+  16 readers            292.9 us           43.3 us  6.12x (1.27 to 28.75), parking_lot better in 21, std in 0 of 21
+
+One writer every 1 ms, HashMap lookup: p90 of the writer's wait for the lock
+                             std       parking_lot  std / parking_lot
+  0 readers                42 ns             42 ns  1.00x (0.51 to 1.98), parking_lot better in 8, std in 5 of 21
+  1 readers              13.7 us            956 ns  14.77x (0.36 to 2464.17), parking_lot better in 20, std in 1 of 21
+  2 readers              52.0 us           1.25 us  45.83x (0.48 to 2327.85), parking_lot better in 20, std in 1 of 21
+  4 readers              75.3 us           2.21 us  30.40x (0.30 to 1106.39), parking_lot better in 20, std in 1 of 21
+  8 readers              2.69 ms           38.7 us  6.03x (0.30 to 192.00), parking_lot better in 19, std in 2 of 21
+  16 readers             4.29 ms           69.6 us  41.92x (0.47 to 110.59), parking_lot better in 18, std in 3 of 21
+
+One writer every 1 ms, HashMap lookup: p99 of the writer's wait for the lock
+                             std       parking_lot  std / parking_lot
+  0 readers               250 ns            208 ns  1.00x (0.51 to 6.95), parking_lot better in 11, std in 4 of 21
+  1 readers              97.3 us           95.2 us  18.09x (0.17 to 77.85), parking_lot better in 17, std in 4 of 21
+  2 readers              1.31 ms           50.2 us  20.73x (0.13 to 807.09), parking_lot better in 18, std in 3 of 21
+  4 readers              2.44 ms           7.37 ms  3.79x (0.03 to 902.82), parking_lot better in 18, std in 3 of 21
+  8 readers             39.58 ms           3.18 ms  4.99x (1.33 to 140.80), parking_lot better in 21, std in 0 of 21
+  16 readers            39.32 ms           9.96 ms  6.13x (0.96 to 184.79), parking_lot better in 20, std in 1 of 21
+
+One writer every 1 ms, HashMap lookup: max of the writer's wait for the lock
+                             std       parking_lot  std / parking_lot
+  0 readers              3.58 us            500 ns  1.27x (0.00 to 24.11), parking_lot better in 14, std in 6 of 21
+  1 readers              1.89 ms           1.45 ms  6.06x (0.45 to 95.44), parking_lot better in 19, std in 2 of 21
+  2 readers             47.38 ms          579.8 us  5.72x (0.34 to 2082.08), parking_lot better in 20, std in 1 of 21
+  4 readers             50.24 ms          12.96 ms  6.08x (0.02 to 354.06), parking_lot better in 18, std in 3 of 21
+  8 readers             54.05 ms          13.32 ms  4.24x (0.15 to 369.80), parking_lot better in 19, std in 2 of 21
+  16 readers            63.22 ms          12.77 ms  3.40x (0.58 to 481.47), parking_lot better in 20, std in 1 of 21
+
+One writer every 1 ms: read operations per second
+                             std       parking_lot  parking_lot faster by
+  1 readers             35.0 M/s          40.8 M/s  1.16x (0.54 to 5.44), parking_lot better in 16, std in 5 of 21
+  2 readers             12.8 M/s          30.3 M/s  2.50x (1.20 to 3.55), parking_lot better in 21, std in 0 of 21
+  4 readers             7.82 M/s          19.5 M/s  2.81x (0.72 to 6.00), parking_lot better in 20, std in 1 of 21
+  8 readers             5.37 M/s          8.66 M/s  1.72x (0.99 to 2.89), parking_lot better in 20, std in 1 of 21
+  16 readers            5.71 M/s          7.18 M/s  1.58x (0.90 to 2.21), parking_lot better in 20, std in 1 of 21
+
+One writer every 1 ms: p99 of one timed read
+                             std       parking_lot  std / parking_lot
+  1 readers               125 ns            125 ns  1.00x (1.00 to 1.99), parking_lot better in 6, std in 0 of 21
+  2 readers               580 ns            748 ns  0.69x (0.44 to 0.91), parking_lot better in 0, std in 21 of 21
+  4 readers              3.20 us           2.83 us  1.22x (0.57 to 2.09), parking_lot better in 16, std in 5 of 21
+  8 readers              8.90 us           8.16 us  1.04x (0.63 to 3.13), parking_lot better in 15, std in 5 of 21
+  16 readers             13.1 us           6.72 us  1.26x (0.42 to 2.75), parking_lot better in 16, std in 5 of 21
+
+Writes done per second (1,000 were due; a write that waits past its next slot skips it)
+  0 readers: std 999, parking_lot 999
+  1 readers: std 998, parking_lot 999
+  2 readers: std 756, parking_lot 997
+  4 readers: std 727, parking_lot 822
+  8 readers: std 492, parking_lot 833
+  16 readers: std 276, parking_lot 553
+
+Clock: smallest step 41 ns; one Instant::now() 50.0 ns; two back to back: p50 0 ns, p99 84 ns
+Size of RwLock<u64>: std 24 bytes, parking_lot 16 bytes
+Load average before each run: median 19.1, min 9.7, max 40.7; 1386 runs in 21 rounds

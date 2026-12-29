@@ -92,7 +92,7 @@ The inverse case. 64 tasks on 4 workers each do 20,000 increments of a shared `H
 
 ![Three bar panels and one wide bar pair, Apple M2 Pro, tokio 1.53.1, 4 worker threads, median of 5 runs, lower is better. Shared HashMap with no await under the lock: parking_lot::Mutex 29.6 ns per op, std::sync::Mutex 66.9, tokio::sync::Mutex 166. One million items of about 0.3 us CPU each: 16 chunked tasks 80.0 ns per item, inline in one task 301, tokio::spawn per item 519, JoinSet per item 737. 5,000 cached 4 KiB files: tokio::fs spawned per file 11.3 us per file, std::fs in one spawn_blocking 13.5, std::fs inline 13.8, tokio::fs awaited in a loop 20.6. Below, a tokio::sync::Mutex guard held across a 2 ms upstream call by 500 tasks: guard dropped first 2.5 ms for all 500, guard held 1,006.6 ms.](/assets/img/posts/performance/rust-tokio-pitfalls-small-ones.webp){: width="1500" height="1000" }
 
-`tokio::sync::Mutex` costs **166.1 ns** per locked update, `std::sync::Mutex` **66.9 ns**, `parking_lot::Mutex` **29.6 ns**. The async mutex is a semaphore with a waiter queue, and every `lock().await` goes through it even when nobody is waiting. For a lock that guards a few hundred nanoseconds of work and never crosses an await, the blocking mutex is both faster and safer (the compiler enforces the "never across an await" rule for you, as above). The `parking_lot` margin over `std` matches what we saw in [parking_lot vs std RwLock](/posts/rust-parking-lot-vs-std-rwlock/).
+`tokio::sync::Mutex` costs **166.1 ns** per locked update, `std::sync::Mutex` **66.9 ns**, `parking_lot::Mutex` **29.6 ns**. The async mutex is a semaphore with a waiter queue, and every `lock().await` goes through it even when nobody is waiting. For a lock that guards a few hundred nanoseconds of work and never crosses an await, the blocking mutex is both faster and safer (the compiler enforces the "never across an await" rule for you, as above). The reader-writer locks of the same two libraries are a separate comparison: [parking_lot vs std RwLock](/posts/rust-parking-lot-vs-std-rwlock/).
 
 The rule that falls out: use `std::sync::Mutex` (or `parking_lot`) by default, and reach for `tokio::sync::Mutex` only when the critical section must contain an `.await` - and then ask whether it really must.
 
@@ -156,7 +156,7 @@ What these numbers do not cover: Linux and its scheduler, `io_uring`-based runti
 ## Related reading
 
 - [Rust Async Under Load: Tokio Backpressure in an LLM Gateway](/posts/rust-tokio-async-llm-gateway-backpressure/): the other big Tokio tail-latency trap, unbounded channels.
-- [parking_lot vs std RwLock](/posts/rust-parking-lot-vs-std-rwlock/): the lock comparison behind pitfall 3, with readers.
+- [parking_lot vs std RwLock](/posts/rust-parking-lot-vs-std-rwlock/): the reader-writer locks of the same two libraries, with 1 to 16 readers and a writer.
 - [Rust RwLock vs Sharded Cache: p99](/posts/rust-rwlock-vs-sharded-cache-p99/): what to do when even the fast lock is contended.
 - [Rust Profiling Practical Guide: sample, Flame Graphs and a Counting Allocator](/posts/rust-profiling-practical-guide-sample-flamegraph/): how to find the blocking call in the first place.
 - [Hive: Lamplit Labs' open-source, self-improving (RSI) agent harness](/posts/hive-self-improving-rsi-agent-harness/): the product mentioned above.

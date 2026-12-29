@@ -193,5 +193,5 @@ In `scripts/data/rust-lock-sharding/`, `runs.txt` has the raw line of every run 
 
 ## Related
 
-- [Rust RwLock on a Read-Heavy Path: parking_lot vs std::sync](/posts/rust-parking-lot-vs-std-rwlock/): swapping the lock instead of the data structure.
+- [Rust parking_lot vs std RwLock on macOS: Readers and Writers, Measured](/posts/rust-parking-lot-vs-std-rwlock/): swapping the lock instead of the data structure.
 - [Go False Sharing and Cache-Line Padding, Measured](/posts/go-false-sharing-cache-line-padding-measured/): another case of cores competing for one cache line.

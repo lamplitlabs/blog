@@ -1,0 +1,11 @@
+[package]
+name = "rwlockbench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+parking_lot = "=0.12.5"
+
+[profile.release]
+debug = "line-tables-only"

@@ -219,6 +219,6 @@ The program needs only the Go standard library. `measure.sh` uses macOS's `/usr/
 - [Go PGO in Practice: What go build -pgo Changed in a Log Router, Measured](/posts/go-pgo-profile-guided-optimization-measured/): the same instruction-and-cycle counters on a compiler change, where the cost was instructions, not cycles.
 - [Go pprof Profiling Guide: CPU, Goroutine and Mutex Profiles on One Service](/posts/go-pprof-profiling-guide-cpu-goroutine-mutex/): how to collect and read the CPU profiles shown above.
 - [sync.Pool vs fresh allocation, round two: p99 under a live HTTP handler](/posts/go-sync-pool-http-p99-live-handler/): another per-goroutine structure where the effect only shows under load.
-- [Rust RwLock on a Read-Heavy Path: parking_lot vs std::sync, Measured](/posts/rust-parking-lot-vs-std-rwlock/): lock-word cache-line traffic from the Rust side.
+- [Rust parking_lot vs std RwLock on macOS: Readers and Writers, Measured](/posts/rust-parking-lot-vs-std-rwlock/): readers that all update one counter, from the Rust side.
 - [Rust Lock Contention Under Load: When RwLock Loses to a Sharded Cache](/posts/rust-rwlock-vs-sharded-cache-p99/): sharding as the fix for true sharing.
 - [Hive: Lamplit Labs' open-source, self-improving (RSI) agent harness](/posts/hive-self-improving-rsi-agent-harness/): the product mentioned above.

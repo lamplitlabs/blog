@@ -132,7 +132,7 @@ Three effective lines, no application code touched, and a 54% p99 reduction plus
 
 ## Related
 
-- [Rust RwLock on a Read-Heavy Path: parking_lot vs std::sync, Measured](/posts/rust-parking-lot-vs-std-rwlock/) — the lock swap stacks on top of the compiler flags here; both were measured on the same CPU-bound hot path.
+- [Rust parking_lot vs std RwLock on macOS: Readers and Writers, Measured](/posts/rust-parking-lot-vs-std-rwlock/): a separate benchmark, with its own workload, of what swapping the lock changes.
 - [Rust Small-String Optimization: compact_str Cut Our Tokenizer Sidecar p99](/posts/rust-small-string-optimization-llm-tokenizer-sidecar/) — a data-layout change that pairs well with the compiler flags here; both target a CPU-bound Rust hot path.
 - [Rust Async Under Load: Tokio Backpressure in an LLM Gateway](/posts/rust-tokio-async-llm-gateway-backpressure/) — when the bottleneck is queueing rather than codegen, the fix is architectural, not a compiler flag.
 - [Rust vs Go for a CPU-Bound Microservice](/posts/rust-vs-go-cpu-bound-microservice/) — the same release-profile flags used in a head-to-head language benchmark.

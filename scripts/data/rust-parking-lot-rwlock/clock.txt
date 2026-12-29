@@ -1,0 +1,5 @@
+cmd=clock smallest_step=41 call_ns=40.2 turn_ns=120.1 pair_n=5000000 pair_p50=0 pair_p90=42 pair_p99=42 pair_p999=125 pair_max=94002458 std_rwlock_u64_bytes=24 parking_lot_rwlock_u64_bytes=16
+cmd=clock smallest_step=41 call_ns=49.4 turn_ns=196.4 pair_n=5000000 pair_p50=0 pair_p90=42 pair_p99=84 pair_p999=125 pair_max=94421916 std_rwlock_u64_bytes=24 parking_lot_rwlock_u64_bytes=16
+cmd=clock smallest_step=41 call_ns=53.0 turn_ns=132.3 pair_n=5000000 pair_p50=41 pair_p90=42 pair_p99=84 pair_p999=167 pair_max=10944792 std_rwlock_u64_bytes=24 parking_lot_rwlock_u64_bytes=16
+cmd=clock smallest_step=41 call_ns=50.0 turn_ns=175.4 pair_n=5000000 pair_p50=41 pair_p90=42 pair_p99=84 pair_p999=167 pair_max=60833792 std_rwlock_u64_bytes=24 parking_lot_rwlock_u64_bytes=16
+cmd=clock smallest_step=41 call_ns=54.3 turn_ns=112.2 pair_n=5000000 pair_p50=0 pair_p90=42 pair_p99=83 pair_p999=125 pair_max=45256500 std_rwlock_u64_bytes=24 parking_lot_rwlock_u64_bytes=16

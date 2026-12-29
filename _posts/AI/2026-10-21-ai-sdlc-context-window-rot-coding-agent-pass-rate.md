@@ -1,61 +1,111 @@
 ---
 layout: post
-title: "Context-window rot: agent pass@1 falls 45 points before the window is even half full"
-description: "Gate logs from 96 seeded coding tasks: one growing agent thread loses 45 pass@1 points by 192K tokens while fresh sessions hold 80%."
+title: "Context-window rot in coding agents: a hypothesis, and how to measure it"
+description: "Do coding agents fail more often as one thread grows? A hypothesis with illustrative charts, and a test plan: what to log, the control arm and the buckets."
 date: 2026-10-21 08:05:00 +0000
+last_modified_at: 2026-12-29 19:00:00 +0000
 categories: [ai]
 tags: [ai-sdlc, coding-agents, llm, evaluation, context-window]
 image:
-  path: /assets/img/posts/ai/context-window-rot-pass-rate.webp
-  alt: "Line chart from our gate logs: one growing agent thread drops from 86% to 41% pass@1 as context grows from 8K to 192K tokens, while a fresh session with the same total tokens holds near 80%."
+  path: /assets/img/headers/ai/ai-sdlc-context-window-rot-coding-agent-pass-rate.webp
+  alt: "Diagram of a test design, marked illustrative, not measured. Arm A is one growing thread: seven earlier steps, the test and files, then the patch. Arm B is a fresh session: the same test and files, then the patch."
 ---
 
-We kept feeding our coding agent more context and it kept getting worse — long before the window was full. This is the chart that made us stop.
+> **Correction, 29 December 2026.** The figures in this post were illustrative, not measured. Earlier text wrongly presented them as results from our own logs. We have no data behind them: not the pass rates, not the task count, and not the gains we said a harness change brought. Please do not quote them. The post now states the idea as a hypothesis and explains how you could test it. Both charts are redrawn without percentages and marked as illustrative.
 
-The [merge gates post]({% post_url AI/2026-10-12-ai-sdlc-gating-ai-coding-agent-pull-requests-before-merge %}) described the five gates an agent PR passes here before a human sees it. Those gates give us something most anecdotes about "context rot" lack: a log of every agent patch attempt, the size of the context window at patch time, and whether the patch passed its seeded failing test. This post is what that log showed when we sliced it by context size.
+"Context-window rot" is the idea that a coding agent gets worse as its thread gets longer, well before the window is full. If it holds for your agent, a bigger window will not fix it, and starting a new session might. This post covers what published research supports, what remains a guess, and how to find out for your own agent and repository.
 
-## The experiment we did not mean to run
+## The hypothesis
 
-We never set out to measure context rot. We set out to fix bugs. Every seeded task in the log is the same shape: a failing test, a repository, and an agent told to make the test pass. What varied was how the agent got its context. Some runs started fresh and read only what the retrieval step handed them. Others were continuations — one long thread where the agent had already explored, run tools, mis-run tools, pasted CI output, and re-read files it had already seen.
+Take one task: a failing test, a repository, and an agent told to make the test pass. Give it to the agent in two ways:
 
-Ninety-six tasks, weeks 34 through 41, same model, same seed set. We bucketed every patch attempt by the token count in the window at the moment the agent produced its diff, and plotted pass@1 — did the first patch pass the seeded test.
+- **One growing thread.** The agent has already explored, run tools, pasted CI output and re-read files. The task comes on top of all that.
+- **A fresh session.** The agent gets only the task: the failing test and the files it needs.
 
-![Line chart comparing pass@1 across context sizes: a single growing thread degrades from 86% at 8K tokens to 41% at 192K, while fresh sessions holding the same total tokens stay between 80% and 87%.](/assets/img/posts/ai/context-window-rot-pass-rate.webp){: width="1200" height="675" }
+The hypothesis is that pass@1, the share of tasks whose first patch passes the test, falls as the thread grows, while the fresh session stays level. The fresh session never sees the earlier work, so it is the baseline at every thread size.
 
-The orange line is the uncomfortable one. At 8K tokens the agent passes 86% of tasks. At 64K — a third of the advertised window — it is down to 68%. At 192K it passes 41%, worse than a coin flip on tasks calibrated so a fresh agent passes four out of five. The green dashed line is the control: same tasks, same model, same *total* tokens spent, but spent across short fresh sessions instead of one long thread. It barely moves. The model did not get dumber; the thread got longer.
+![Sketch marked illustrative, not measured: as one growing thread goes from 8K to 192K tokens, its line falls steadily while the line for a fresh session on the same task stays level](/assets/img/posts/ai/context-window-rot-pass-rate.webp){: width="1200" height="800" }
+_Illustrative, not measured. We drew these lines to show the shape the hypothesis predicts._
 
-## What actually fills the window
+## What published research shows
 
-The natural reading is "long conversations confuse models", but that reading did not survive the second cut. We took the 64K-bucket tasks and grouped them by what was filling the window, not how much.
+Three public studies point in this direction. None of them tests your agent on your code.
 
-![Bar chart showing pass@1 at 64K tokens by window content: diffs-only baseline 79%, adding CI logs and test output 64%, adding the full tool-call transcript 48%, adding whole-repo file dumps 22%.](/assets/img/posts/ai/context-window-rot-what-fills-window.webp){: width="1200" height="675" }
+- [NoLiMa](https://arxiv.org/abs/2502.05167) tested 13 models on finding a fact that shares few words with the question. At 32K tokens, 11 of them fell below half of their short-context score.
+- [LongCodeBench](https://arxiv.org/abs/2505.07897) tests code comprehension and bug fixing with long contexts. Its authors call long context "a weakness for all models".
+- [Chroma's context rot report](https://www.trychroma.com/research/context-rot) compared short prompts holding only the relevant parts with full prompts of about 113K tokens. All the models tested did better on the short ones.
 
-Diffs only — the retrieval step from our [eval-harness CI post]({% post_url AI/2026-10-19-ai-sdlc-llm-eval-harness-ci-gates-dotnet %}), which hands the agent the failing test and the handful of files it touches — holds the 79% baseline. Add raw CI logs and test output and it drops 15 points: the agent starts quoting failure messages instead of fixing them. Add the full tool-call transcript, every `grep` and `cat` the agent ran, and it drops to 48%: the agent starts treating its own earlier dead ends as facts. Worst of all is whole-repo file dumps at 22% — the agent edits a plausible-looking file it happened to see instead of the right one, which is exactly the failure class the [defect-classes checklist]({% post_url AI/2026-10-19-ai-sdlc-reviewing-ai-generated-code-defect-classes-checklist %}) calls "fixed the wrong file cleanly".
+These studies mostly put a long input in front of a model. An agent thread is different: the agent wrote much of it, including its own mistakes. Whether that makes things better or worse is what you would be measuring.
 
-The pattern across all three drops is the same: every token in the window that is *not* the failing test or the target file is a small vote for the wrong patch, and the votes add up.
+## A second guess: content matters as well as length
 
-## What we changed in the harness
+Two threads of the same length can hold very different things. The second hypothesis is that filler unrelated to the task does more harm than relevant files do.
 
-Three changes came out of this log, all boring, all effective.
+![Sketch marked illustrative, not measured: at one fixed context size, the bar for relevant files only is the tallest, followed by raw CI logs, old tool calls and, lowest, unrelated files](/assets/img/posts/ai/context-window-rot-what-fills-window.webp){: width="1200" height="800" }
+_Illustrative, not measured. The order of the bars is a guess too, and your test may reverse it._
 
-1. **Restart, do not continue.** When an agent's exploration thread crosses 32K tokens, the harness now throws the thread away and starts a fresh session seeded with only the failing test, the touched files, and a three-line summary of what was tried. Pass@1 on those tasks went from 61% (continue) to 78% (restart) in the following two weeks. A three-line summary of a dead end beats twelve thousand tokens of it.
-2. **CI output is summarized before it is re-fed.** The agent never sees raw logs twice. The first read is raw; every subsequent read is a ten-line extraction of the failing assertion. This alone recovered about half the "CI logs" bar's drop.
-3. **The gate rejects patches to files outside the retrieval set** unless the agent's summary justifies the new file. This is the same instinct as the scope gate in the merge-gates post, applied one step earlier: it catches the "edited a plausible file it happened to see" failure while it is still cheap.
+Each filler suggests a failure you can look for when you read the patches:
 
-None of this required a newer model or a bigger window. It required treating the window as a budget, the way we already treat latency and cost.
+- **Raw CI logs:** the agent reacts to a noisy message instead of the assertion that failed.
+- **Old tool calls:** the agent treats an earlier dead end as a fact.
+- **Unrelated files:** the agent edits a plausible file it happened to see.
 
-## What we would tell a team running agents today
+## How to measure it
 
-- **Log context size at patch time.** Without that one field, "the agent got worse" is a vibe. With it, the orange line is undeniable and you can argue about causes instead of about whether anything happened.
-- **Measure rot on your own tasks, not a benchmark.** The published long-context evals test retrieval of planted facts. Coding-agent rot is different: the failure is not forgetting, it is overweighting the wrong memories. Only your own seeded tasks show that.
-- **Prefer many short sessions over one long one**, even when the long one fits. The green line says you lose almost nothing by restarting and the orange line says you lose a great deal by not.
-- **Summarize tool output on the second read.** Raw logs are load-bearing exactly once.
+### 1. Log one record per attempt
 
-The window is a budget. Spend it on the failing test and the files that fix it, and evict everything else without sentiment.
+Write the record when the agent produces its diff, before the test runs. Add the result afterwards. These fields are enough:
+
+| Field | Why you need it |
+| --- | --- |
+| Task ID and repository commit | Compares the same task across arms |
+| Arm and repeat number | Tells the growing thread from the fresh session |
+| Model, version and settings | A model update in mid-test spoils the comparison |
+| Tokens in the window at patch time | The variable you are testing |
+| Tokens by source: task, files, CI logs, tool calls | Needed for the second hypothesis |
+| Whether the harness compacted the thread | A compacted thread is no longer the thread you built |
+| Files changed | Shows edits to the wrong file |
+| First patch passed: yes or no | The outcome |
+
+Use the token count the model API reports for that call. The total for the whole session is a different number, because each call sends the conversation again.
+
+### 2. Run a control arm
+
+Run every task in both arms, with the same model, settings and repository commit. Decide the context size yourself: fill the thread to the target with earlier work, then give it the task.
+
+Do not simply sort your existing logs by context size. Hard tasks take more steps, so they end up with longer threads and also fail more often. That alone would draw a falling line, even if length did no harm.
+
+To test content separately from length, add arms with the same number of tokens but different filler.
+
+### 3. Fix the buckets before you start
+
+Choose the sizes in advance, for example 8K, 32K, 64K, 128K and 192K tokens, within what your model allows. Choosing them after seeing the results makes it easy to find a cliff that is not there.
+
+Then check that you have enough tasks. With 50 tasks in a bucket and 40 passes, the 95% interval (Wilson) runs from about 67% to 89%, so small differences mean little. To detect a fall from 80% to 60% with 80% power at the usual 5% level, a simple two-group comparison needs about 82 attempts per arm in each bucket. A fall from 80% to 70% needs about 294. Running the same tasks in both arms can lower those numbers if you analyse the results as pairs.
+
+Repeats of one task are not independent tasks. Count them together, or a few easy tasks will decide the result.
+
+### 4. Decide what would prove you wrong
+
+Write this down before the first run:
+
+- **Both arms fall together:** the fresh arm holds no earlier work, so thread length is not the cause. Check whether the larger buckets got harder tasks.
+- **Both arms stay level:** you found no rot at these sizes. Keep your long threads.
+- **Only some fillers hurt:** clean up what enters the window before you limit its length.
+
+## What to try if you find it
+
+These are suggestions to test, not results. Try one at a time against your own baseline.
+
+1. **Restart instead of continuing.** Past a size you choose, start a fresh session with the failing test, the relevant files and a short summary of what was tried. The risk is that the summary leaves out something the agent needed.
+2. **Shorten CI output before the agent sees it again.** Keep the failing assertion and the lines around it, and leave the full log in a file the agent can open.
+3. **Check which files the patch touches.** Our [merge gates post]({% post_url AI/2026-10-12-ai-sdlc-gating-ai-coding-agent-pull-requests-before-merge %}) describes a scope check that fails a pull request when it changes files outside the task's allow-list. The same check can run earlier, as soon as the agent proposes a patch.
+
+There is a separate reason to watch thread length: cost. In a [measured month of our own agent fleet]({% post_url AI/2026-12-10-ai-native-sdlc-agent-fleet-token-ledger-measured %}), the median tokens per call rose from 33k in `improve` runs of under 20 calls to 88k in runs of 100 to 199 calls. That post measures tokens, not pass rates, so it neither supports nor weakens the hypothesis here.
 
 ## Related
 
-- [Gating AI coding-agent pull requests before merge: five checks that caught what review missed]({% post_url AI/2026-10-12-ai-sdlc-gating-ai-coding-agent-pull-requests-before-merge %})
-- [An LLM eval harness with CI gates: catching model regressions before they ship]({% post_url AI/2026-10-19-ai-sdlc-llm-eval-harness-ci-gates-dotnet %})
-- [Reviewing AI-generated code: the defect-class checklist that catches what vibe review misses]({% post_url AI/2026-10-19-ai-sdlc-reviewing-ai-generated-code-defect-classes-checklist %})
-- [Model context window chart: how much fits before you start trimming]({% post_url AI/2026-10-12-model-context-window-chart-how-much-fits-before-you-start-trimming %})
+- [How we evaluate and gate coding-agent pull requests before merge]({% post_url AI/2026-10-12-ai-sdlc-gating-ai-coding-agent-pull-requests-before-merge %}): five gates, including the scope check
+- [Running an LLM eval harness as a CI quality gate in .NET]({% post_url AI/2026-10-19-ai-sdlc-llm-eval-harness-ci-gates-dotnet %}): comparing a run with a stored baseline
+- [Reviewing AI-generated code: seven defect classes and a checklist]({% post_url AI/2026-10-19-ai-sdlc-reviewing-ai-generated-code-defect-classes-checklist %}): what to look for when you read the patches
+- [Model context window chart]({% post_url AI/2026-10-12-model-context-window-chart-how-much-fits-before-you-start-trimming %}): window sizes by model

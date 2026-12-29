@@ -760,7 +760,6 @@ check_header_aspect_ratio() {
     _posts/2023-08-09-Moq_Issue.md
     _posts/2024-01-10-Cosmos_DB_Sdk_System_Text_Json_Issue.md
     _posts/AI/2024-05-23-things-to-consider-azure-openai.md
-    _posts/AI/2026-10-03-ai-sdlc-dotnet-teams.md
     _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
     _posts/AI/2026-10-12-ai-pricing-calculator-estimating-llm-api-costs-before-you-ship.md
     _posts/AI/2026-10-12-api-format-converter-one-chat-request-four-provider-payloads.md

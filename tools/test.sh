@@ -772,7 +772,6 @@ check_header_aspect_ratio() {
     _posts/AI/2026-10-12-text-chunker-for-rag-previewing-chunk-boundaries-before-you-embed.md
     _posts/AI/2026-10-12-token-counter-checking-prompt-size-and-context-window-fit.md
     _posts/AI/2026-10-19-enterprise-ai-use-case-intake-risk-tiers-governance.md
-    _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md
     _posts/Automation/2024-02-09-auto-post-RSS-feed-to-twitter-and-mastodon-using-logicapps.md
     _posts/Automation/2024-02-11-auto-post-RSS-feed-to-social-media-using-github.md
     _posts/Automation/2024-02-11-how-to-post-on-linkedin-using-rest-api-part1.md
@@ -940,7 +939,6 @@ check_header_not_inline_body_image() {
     _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-data-residency-compliance-checklist.md
     _posts/AI/2026-10-12-enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.md
-    _posts/AI/2026-10-21-ai-sdlc-context-window-rot-coding-agent-pass-rate.md
     _posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
     _posts/Beginner/2026-10-06-How_Language_Models_Work.md
     _posts/Beginner/2026-10-07-Calling_A_Model_From_Code.md

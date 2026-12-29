@@ -134,16 +134,13 @@ included) and prints one summary line per check:
   echo "filename: $(basename "$f" | cut -c1-10)"
   echo "date:     $(grep -m1 '^date:' "$f" | sed 's/^date:[[:space:]]*//; s/["'"'"']//g' | cut -c1-10)"
   ```
-- `future-backlog`: the build **fails** if any post in `_posts/`
-  is dated after today, or if any future-dated post is scheduled more than
-  14 days out. `_config.yml` sets `future: false`, so a future-dated post is
-  invisible on the live site until its day arrives; a large or far-out
-  backlog means finished work sits unread. It uses the filename date
-  (`YYYY-MM-DD` prefix), which `date-match-coverage` keeps equal to
-  `date:`, and never rewrites dates. When the backlog is within both caps it
-  prints `future-backlog: <count>/<total> posts dated after today <date>,
-  none more than 14 days out (...)`.
-
+- `future-backlog`: the build **fails** if any post in `_posts/` is dated after
+  today (`FUTURE_POST_CAP=0` in `tools/test.sh`). `_config.yml` sets
+  `future: false`, so such a post would be invisible on the live site until its
+  day arrives. Date a post today or earlier. The check uses the filename date
+  (`YYYY-MM-DD` prefix), which `date-match-coverage` keeps equal to `date:`, and
+  never rewrites dates. When clean it prints
+  `future-backlog: 0/<total> posts dated after today <date>, ...`.
 - `tab-order-coverage`: the build **fails** if two `_tabs/*.md` files share the
   same front-matter `order:`, since Chirpy would silently reorder the sidebar
   nav by file name instead of the intended position. Tabs without an `order:`
@@ -170,6 +167,25 @@ included) and prints one summary line per check:
   `header-aspect-ratio: <count>/<total> ... (...)`. Export new headers at
   1500x788 or 1600x840.
 
+- `post-slug-unique`: the build **fails** if two files in `_posts/` share a
+  filename once the `YYYY-MM-DD-` prefix and `.md` are removed, since both
+  publish to `/posts/<slug>/` and one silently replaces the other.
+
+- `header-inline-body-image`: the build **fails** if a post shows its
+  front-matter header image (`image:`/`path:`) again in the body, as
+  `![...](...)` or `<img>`. Give the header its own file, for example under
+  `assets/img/headers/<category>/`. Older posts on the grandfather list in
+  `tools/test.sh` are exempt.
+
+- `body-image-dimensions`: the build **fails** if an inline body image has no
+  width and height, because the page jumps as it loads and `#anchor` links land
+  in the wrong place. Write the pixel size right after the image:
+  `![alt](path){: width="1200" height="630" }`.
+
+- `raw-generic-tags`: the build **fails** if a title, description or body holds
+  a bare generic type such as `Span<T>` outside code, since the browser reads
+  `<T>` as an HTML tag and drops it. Use a code span or `Span&lt;T&gt;`.
+
 - `tag-conflict-coverage`: the build **fails** if the Jekyll build log
   contains a `Conflict: The following destination is shared by multiple
   files.` warning, since Jekyll exits 0 but silently lets one tag or category
@@ -182,7 +198,8 @@ included) and prints one summary line per check:
   skipped as `has a future date` by a production read (no `--future`), e.g. a
   `date:` time later today or a `+offset` that is still ahead of now; such a
   post would land invisibly on the live site. Set a time that has already
-  passed, or date it tomorrow to schedule it deliberately. When clean it prints
+  passed; dating it tomorrow does not work, because `future-backlog` rejects
+  it. When clean it prints
   `today-not-future-coverage: 0 posts dated <today> skipped as 'has a future
   date' by a production (no --future) read (...)`.
 
@@ -193,6 +210,21 @@ included) and prints one summary line per check:
   from an older brief would otherwise bring the old name back, or break the
   build with `Could not find post`. The lower-case word is not matched. When
   clean it prints `old-product-name-coverage: 0 lines ... (...)`.
+
+- `glightbox-load-coverage`: after the build, **fails** if a page loads
+  `post.min.js` or `page.min.js` without GLightbox before it, which breaks the
+  sidebar toggle, image popup and copy-code button.
+
+- `feed-well-formed`: after the build, **fails** if `feed.xml` does not parse
+  as XML.
+
+- `raw-markdown-link-coverage`: after the build, **fails** if a post page shows
+  a Markdown link to `/posts/...` as plain text outside code.
+
+- `blog-privacy`: after the build, **fails** if the AdSense account tag on the
+  home or privacy page does not match `ads.txt`, a required footer link is
+  missing, or the privacy notice loads analytics, ads, consent prompts or
+  comments.
 
 - `product-ad-coverage`: holds the own-product cards (see
   [Our own ads](#our-own-ads)) to their promise of no tracking. The build

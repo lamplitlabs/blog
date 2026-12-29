@@ -2,26 +2,29 @@
 layout: post
 title: "Rust Lock Contention Under Load: When RwLock Loses to a Sharded Cache"
 date: 2026-10-21 16:00:00 -0500
+last_modified_at: 2026-12-29 06:00:00 +0000
 categories: performance rust
-tags: [rust, rwlock, mutex, sharding, lock-contention, tail-latency, actix-web, performance]
+tags: [rust, rwlock, mutex, sharding, lock-contention, tail-latency, benchmark, performance]
 author: manishtiwari25
-description: "One RwLock behind our Rust LLM gateway pushed p99 to 89 ms at 12 threads; 32 sharded Mutexes cut the tail 14x. Benchmarks, charts, and the fix."
+description: "With 12 threads hammering one Rust cache, 32 RwLock shards cut lookup p99 from 56.8 to 1.04 µs. At 500 lookups a second, the lock choice did not show."
 image:
   path: /assets/img/headers/performance/rust-rwlock-vs-sharded-cache-p99.webp
-  alt: "Bar chart comparing p99 latency of RwLock, single Mutex, and sharded Mutex HashMap caches in a Rust LLM gateway from 1 to 16 threads, showing sharding 14x faster at 12 threads"
+  alt: "Bar chart of Rust cache lookup p99 with 12 threads flat out and 1.8% writes: one RwLock 56.8 µs, one Mutex 72.7 µs, 32 Mutex shards 23.3 µs, 32 RwLock shards 1.04 µs"
 ---
 
-Every Rust service I have worked on eventually grows a shared in-memory cache, and every one of them starts the same way: `Arc<RwLock<HashMap<K, V>>>`. It is the obvious choice - reads dominate, `RwLock` allows many concurrent readers, and the borrow checker signs off without a fight.
+> **Correction, 29 December 2026.** The first version of this post reported a p99 of 89 ms for one `RwLock` and 6.2 ms for 32 `Mutex` shards, from "a 500 RPS load test". Those figures are withdrawn. The `wrk` command it showed has no rate limit, so it could not have held 500 requests a second, and no harness or raw data was kept. Every result below was measured again with code and output you can read. The advice changed too: shard with `RwLock`, not `Mutex`, and only if your threads really compete for the cache.
 
-Our LLM gateway was no different. It caches deserialized tool schemas (the JSON definitions handed to the model on every request) keyed by tenant. Reads happen on every chat completion; writes happen only when a tenant updates a tool - roughly 1.8% of cache operations. Textbook read-heavy workload, textbook `RwLock` use case.
+A shared in-memory cache in Rust usually starts as `Arc<RwLock<HashMap<K, V>>>`. Reads dominate, `RwLock` lets readers in together, and the compiler is happy. The common next step is sharding: split the map into 32 smaller maps, each with its own lock.
 
-And yet under a 500 RPS load test, our p99 latency at 12 worker threads was **89 ms**, with the cache lock responsible for almost all of it. Replacing the single `RwLock<HashMap>` with 32 shards of `Mutex<HashMap>` dropped the tail to **6.2 ms** - a 14x improvement - with no unsafe code and no new dependencies.
+I measured when that step pays off on an Apple M2 Pro:
 
-This post shows why the textbook answer failed, what actually happens inside a contended `RwLock` when writers exist at all, and the 20-line sharding fix.
+- **Threads that do nothing but use the cache:** 32 `RwLock` shards had a lookup p99 of **1.04 µs** at 12 threads, against **56.8 µs** for one `RwLock`. They also did 5.13x the operations.
+- **500 lookups a second:** p99 was between 8.16 and 13.7 µs with every lock I tried. Sharding bought nothing you would notice.
+- **32 `Mutex` shards**, which this post used to recommend, came second to 32 `RwLock` shards.
 
-## The setup
+## The cache
 
-The cache is deliberately boring:
+The values are tool schemas, the JSON definitions an LLM gateway sends to a model, keyed by tenant:
 
 ```rust
 use std::collections::HashMap;
@@ -45,122 +48,150 @@ impl SchemaCache {
 }
 ```
 
-An actix-web handler calls `get()` per request, clones the `Arc<ToolSchema>`, and drops the guard immediately - the guard is never held across an `.await`, so this is not the async-lock pitfall you may have read about. The write path is a background task listening for tenant config changes.
+`get()` copies an `Arc` and releases the lock at once. The benchmark fills the map with 40,000 tenants and makes 1.8% of all operations upserts.
 
-The load test: `wrk -t12 -c400 -d30s` against a chat-completions endpoint, with a second process firing `upsert` calls at ~9 writes/second (1.8% of the 500 reads/second). Measured on a 12-core M3 Pro, Rust 1.83, mean of three runs.
+## How it was measured
 
-## The symptom: a tail that doesn't match the mean
+The harness is one Rust file that uses only the standard library, in `scripts/rust-lock-sharding/` of this blog's repository. It calls the cache directly, with no HTTP server in between, so the times are for the cache call alone. It has two modes:
 
-At 12 threads the numbers looked like this:
+- **Flat out:** each thread runs one operation after another, optionally with a fixed amount of busy work in between.
+- **Paced:** 12 reader threads share a schedule of 500 lookups a second while another thread makes 9 upserts a second.
 
-| Metric | Value |
-|--------|-------|
-| Mean latency | 3.1 ms |
-| p50 | 2.4 ms |
-| p99 | **89 ms** |
-| Max | 340 ms |
+Each result is the median of 21 rounds. All locks ran back to back within a round, in rotating order. A ratio such as 5.13x is computed inside each round first, so it can differ from the ratio of two medians in a table.
 
-A mean of 3 ms with a p99 of 89 ms is the fingerprint of a queue, not of slow work. `perf` on a Linux box (and `sample` on the Mac) showed worker threads parked in `pthread_rwlock_rdlock` - the *read* path, which is supposed to be the cheap one.
+**The machine was busy.** Its load average had a median of 15.4 before the runs, on 12 cores. Absolute numbers moved a lot between rounds, so I also say in how many rounds a result held. The toolchain was rustc 1.95.0 on macOS 27.0.1.
 
-## Why readers queue behind a writer that barely exists
+## Flat out: sharding wins, and RwLock shards win most
 
-The naive mental model of `RwLock` is "reads are free until someone writes." The real model has a nastier detail: **writer starvation avoidance**.
+Lookup p99 in microseconds, with 1.8% writes and no pause between operations:
 
-On glibc and on macOS, the default reader-writer lock prefers writers once one is queued. The moment a write request arrives, every *subsequent* read request blocks behind it - otherwise a steady stream of readers could starve the writer forever. That is the correct policy for fairness, and a terrible one for tail latency:
+| Threads | One RwLock | One Mutex | 32 x Mutex | 32 x RwLock |
+|---|---|---|---|---|
+| 1 | 0.37 | 0.33 | 0.37 | 0.37 |
+| 2 | 0.75 | 5.34 | 1.21 | 0.42 |
+| 4 | 5.89 | 27.1 | 5.31 | 0.71 |
+| 8 | 32.5 | 44.8 | 14.9 | 0.96 |
+| 12 | **56.8** | 72.7 | 23.3 | **1.04** |
+| 16 | 86.0 | 115 | 34.8 | 1.08 |
 
-1. A writer arrives and queues.
-2. All new readers now queue behind the writer.
-3. The writer itself is waiting for the *current* readers to drain.
-4. Reads take microseconds, but hundreds of them are in flight at 500 RPS, so draining takes a while.
-5. Meanwhile the reader queue grows. When the writer finally finishes, the queued readers wake in a thundering herd, contend on the lock's internal state, and the slowest unlucky one lands at p99.
+Throughput in the same runs, in million operations a second:
 
-At 9 writes/second, step 1 happens every ~110 ms. Each event stalls the pipeline for single-digit milliseconds, and the convoying inflates that for the unlucky tail. Nine small stalls per second is more than enough to poison a p99 measured over 15,000 requests.
+| Threads | One RwLock | One Mutex | 32 x Mutex | 32 x RwLock |
+|---|---|---|---|---|
+| 1 | 18.4 | 14.1 | 10.6 | 10.3 |
+| 2 | 10.5 | 8.51 | 12.8 | 17.9 |
+| 4 | 5.21 | 2.66 | 11.0 | 20.7 |
+| 8 | 3.24 | 2.58 | 9.14 | 17.1 |
+| 12 | 3.19 | 4.49 | 8.39 | 18.2 |
+| 16 | 3.10 | 3.38 | 6.77 | 14.9 |
 
-The single `Mutex<HashMap>` line in the chart exists to prove the point: it is *worse* (121 ms), because now even read-read pairs serialize. The problem was never "readers block readers" - it is "one queue for the whole service."
+![Two line charts by thread count from 1 to 16. Throughput of one RwLock falls from 18.4 to 3.10 million operations a second while 32 RwLock shards rise from 10.3 to 14.9. Lookup p99 of one RwLock climbs to 86.0 µs and one Mutex to 115 µs, while 32 RwLock shards stay near 1 µs](/assets/img/posts/performance/rust-lock-sharding-threads.webp){: width="1500" height="788" }
 
-## The fix: 32 small queues instead of one big one
+- **One lock gets slower as you add threads.** A single `RwLock` did 18.4 million operations a second with one thread and 3.19 million with 12.
+- **`RwLock` shards beat `Mutex` shards** at 12 threads in all 21 rounds, on both throughput (2.12x) and p99.
+- **`Mutex` shards against one `RwLock` is less clear.** They had more throughput in 19 of 21 rounds, but the lower p99 in only 14.
+- **With one thread, sharding costs you.** Picking a shard hashes the key a second time, and 32 `RwLock` shards ran at 0.57x the speed of the single lock.
 
-Sharding trades one contended lock for many uncontended ones. Two requests touch the same lock only when their tenants hash to the same shard:
+## Why one RwLock slows down
+
+Two separate things happen, and only one of them needs a writer.
+
+**Readers compete even when nobody writes.** Taking a read lock updates a reader count inside the lock, so every core has to fetch and change the same cache line. With no upserts at all, 12 threads still managed only 3.39 million operations a second on one `RwLock`. The 32 `RwLock` shards did 21.2 million. A profile of the single lock put most of the samples in `get()` itself, not in waiting.
+
+The first version of this post said a cache with no writers has nothing to gain from sharding. That was wrong for threads running flat out.
+
+**A writer puts readers to sleep.** With 1.8% upserts, the top line of the same profile became `semaphore_wait_trap`: threads parked by the operating system. Lookup p99 rose from 15.1 µs without writes to 56.8 µs with them.
+
+On macOS, Rust's `RwLock` is the standard library's own queue-based lock. The [source](https://github.com/rust-lang/rust/blob/1.95.0/library/std/src/sys/sync/rwlock/queue.rs) describes it as "writer-preferring, even if some readers may still slip through". Once a thread is queued, new readers generally queue behind it. It does not call `pthread_rwlock_rdlock`, as this post used to claim. Linux uses a different, futex-based lock, so expect other numbers there.
+
+## At realistic rates the difference disappears
+
+Threads in a real service do other work between two lookups. This is the lookup p99 in microseconds at 12 threads as that work grows, followed by the paced load:
+
+| Load | One RwLock | One Mutex | 32 x Mutex | 32 x RwLock |
+|---|---|---|---|---|
+| No pause | 56.8 | 72.7 | 23.3 | 1.04 |
+| 1 µs of work between | 54.5 | 141 | 21.5 | 1.04 |
+| 10 µs of work between | 1.62 | 227 | 1.91 | 1.04 |
+| 100 µs of work between | 1.08 | 122 | 1.42 | 1.21 |
+| 500 lookups/s, 9 upserts/s | 12.2 | 13.7 | 10.1 | 8.16 |
+
+![Grouped bars of lookup p99 on a log scale at 12 threads. With no pause one RwLock is at 56.8 µs and 32 RwLock shards at 1.04 µs. With 10 µs of work between operations they are at 1.62 and 1.04 µs. At 500 lookups a second all four locks are between 8.16 and 13.7 µs](/assets/img/posts/performance/rust-lock-sharding-pause.webp){: width="1500" height="788" }
+
+With 10 µs of work between operations, one `RwLock` is within a microsecond of the shards. Only the single `Mutex` keeps a long tail.
+
+At 500 lookups a second, a map with **no lock at all** had a p99 of 7.90 µs, so most of that time is not the lock. The threads sleep between lookups, and waking up with cold caches is the likely cost. The median upsert on the single `RwLock` took 13.3 µs. Nine of those a second leave the lock free almost all the time.
+
+Millisecond delays did appear, but they don't point to the lock. In the worst paced round, one `RwLock` had a p99 of 10,158 µs and the `Mutex` shards had 10,224 µs. The slowest single lookup without any lock took 12,017 µs. On a machine this busy, a thread sometimes just waits for a core.
+
+## The sharded version
 
 ```rust
 use std::collections::HashMap;
-use std::hash::{BuildHasher, Hash, RandomState};
-use std::sync::{Arc, Mutex};
+use std::hash::{BuildHasher, RandomState};
+use std::sync::{Arc, RwLock};
 
-const SHARDS: usize = 32;
+const SHARDS: usize = 32; // a power of two, so the index is a bit mask
+
+type Shard = RwLock<HashMap<String, Arc<ToolSchema>>>;
 
 #[derive(Clone)]
 pub struct ShardedCache {
-    shards: Arc<Vec<Mutex<HashMap<String, Arc<ToolSchema>>>>>,
+    shards: Arc<Vec<Shard>>,
     hasher: RandomState,
 }
 
 impl ShardedCache {
     pub fn new() -> Self {
         Self {
-            shards: Arc::new((0..SHARDS).map(|_| Mutex::new(HashMap::new())).collect()),
+            shards: Arc::new((0..SHARDS).map(|_| Shard::default()).collect()),
             hasher: RandomState::new(),
         }
     }
 
-    #[inline]
-    fn shard_for(&self, key: &str) -> &Mutex<HashMap<String, Arc<ToolSchema>>> {
-        let h = self.hasher.hash_one(key) as usize;
-        &self.shards[h & (SHARDS - 1)]
+    fn shard_for(&self, key: &str) -> &Shard {
+        &self.shards[self.hasher.hash_one(key) as usize & (SHARDS - 1)]
     }
 
     pub fn get(&self, tenant: &str) -> Option<Arc<ToolSchema>> {
-        self.shard_for(tenant).lock().ok()?.get(tenant).cloned()
+        self.shard_for(tenant).read().ok()?.get(tenant).cloned()
     }
 
     pub fn upsert(&self, tenant: String, schema: ToolSchema) {
-        if let Ok(mut map) = self.shard_for(&tenant).lock() {
+        if let Ok(mut map) = self.shard_for(&tenant).write() {
             map.insert(tenant, Arc::new(schema));
         }
     }
 }
 ```
 
-Notes on the choices:
+If you would rather not maintain this, the `dashmap` crate is built on the same idea. I did not measure it here.
 
-- **`Mutex`, not `RwLock`, per shard.** With 32 shards, the probability that a read and a write land on the same shard at the same instant is tiny - and when it happens, the writer waits for exactly one reader, not a service-wide drain. The read/read serialization that made the single `Mutex` lose mostly disappears.
-- **Power-of-two shard count** so the index is `hash & (SHARDS - 1)` instead of a modulo. It does not matter at this scale, but it is free.
-- **No external crates.** `dashmap` is the production-grade version of exactly this idea (and adds per-shard `RwLock`, stripe sizing to CPU count, and a nicer API). We benchmarked it too: within noise of the hand-rolled version for our get/upsert-only workload. The 20-line version above keeps the dependency tree unchanged, which mattered for our audit process - but if you already have `dashmap`, use it.
-- **One `Mutex<HashMap>` per shard, not `Vec<Mutex<...>>` behind a shared `RwLock`.** The whole point is that shards are independent; never put a single lock above them.
+## When sharding helps less
 
-## Measured results
+- **One very popular key.** Sharding spreads keys, not requests for the same key. When half of all operations hit one tenant, `RwLock` shards did only 1.45x the operations of one `RwLock`, and `Mutex` shards did 0.93x.
+- **Work across the whole map.** Counting, listing or clearing entries now means visiting 32 locks, and you no longer see one consistent snapshot unless you hold them all.
+- **Data that rarely changes.** Consider replacing a whole `Arc<HashMap>` on each reload. I did not measure that either.
 
-The header chart shows p99 across thread counts for all three implementations. The table:
+## What to do
 
-| Threads | RwLock p99 | Mutex p99 | Sharded p99 |
-|---------|-----------|-----------|-------------|
-| 1 | 0.9 ms | 1.1 ms | 0.9 ms |
-| 4 | 2.6 ms | 3.8 ms | 2.1 ms |
-| 8 | 14 ms | 19 ms | 3.9 ms |
-| 12 | **89 ms** | 121 ms | **6.2 ms** |
-| 16 | 213 ms | 246 ms | 9.1 ms |
+1. **Start with one `RwLock`.** If your threads do 10 µs or more of other work per lookup, it is probably fine.
+2. **Profile before you shard.** Look for time spent in the lock's own code or in threads parked on it.
+3. **If the lock is the problem, use `RwLock` shards.** Then measure again with your own keys and thread count.
 
-![Grouped bar chart of p99 latency against worker-thread count for the three cache implementations: the single RwLock climbs from 14 ms at 8 threads to 89 ms at 12 and 213 ms at 16, the single Mutex reaches 246 ms at 16 threads, while the 32-shard Mutex map stays nearly flat at 3.9 ms, 6.2 ms, and 9.1 ms - 14x lower than RwLock at 12 threads](/assets/img/posts/performance/rust-rwlock-vs-sharded-cache-p99-body-chart.webp){: width="1200" height="700" }
+These results cover one laptop chip, one operating system and very short lookups. They don't tell you how your service will behave under real traffic.
 
-Three things worth seeing:
+## Run it yourself
 
-1. **At 1-4 threads, all three are equivalent.** Lock choice is invisible until you have real parallelism and a writer in the mix. If your service peaks at 4 busy cores, stop reading and keep the `RwLock`.
-2. **The `RwLock` tail degrades super-linearly.** From 8 to 12 threads it goes 14 ms to 89 ms - 6.4x for 1.5x the threads. That is the writer-preference convoy compounding, not a gradual slowdown.
-3. **Sharding scales almost flat.** 3.9 ms at 8 threads to 6.2 ms at 12 is roughly the cost of the extra threads, not of the lock.
+```bash
+bash scripts/rust-lock-sharding/measure.sh /tmp/lock-work        # about half an hour
+python3 scripts/rust-lock-sharding/summarise.py /tmp/lock-work   # writes scripts/data/rust-lock-sharding/
+python3 scripts/rust-lock-sharding/gen_images.py                 # draws the three charts
+```
 
-Mean latency also improved (3.1 ms to 2.2 ms at 12 threads), but the mean was never the problem. Tails are what users on the unlucky percentile actually experience, and tails are what lock convoys destroy first.
+In `scripts/data/rust-lock-sharding/`, `runs.txt` has the raw line of every run and `tables.txt` has the medians, ranges and ratios quoted here.
 
-## When not to do this
+## Related
 
-Sharding is not a free win in general:
-
-- **Write-heavy workloads**: if writes are 30%+ of operations, sharded `Mutex` helps less; look at `dashmap`'s `RwLock` stripes or an eviction-friendly concurrent map, and re-measure.
-- **Range scans / global iteration**: our cache is point lookups only. If you routinely iterate the whole map (metrics export, cache-wide invalidation), you now lock 32 mutexes in order - doable (we do it for a `/debug/cache` endpoint), but design for it to avoid lock-ordering bugs. Always lock shards in index order.
-- **Memory amplification**: 32 mostly-empty `HashMap`s cost a little more than one big one. Irrelevant at our ~40k entries, relevant at 40M.
-- **Truly zero writers**: if the map is built once at startup and never mutated, `RwLock` never sees a writer and none of this applies. (An `arc-swap` or plain immutable `Arc<HashMap>` swapped on reload is even better.)
-
-## The rule of thumb
-
-`RwLock` pays off when reads vastly outnumber writes **and** read-hold times are long enough that read/read parallelism matters more than writer-preference convoys. A microsecond-scale cache lookup is the opposite case: hold times are so short that the lock's fairness machinery costs more than the parallelism it buys. For hot caches with any writers at all, shard first.
-
-The diff was 20 lines, the tail latency dropped 14x, and the mean got faster too. The benchmark harness and raw numbers are the boring-but-important part: measure your own read/write ratio and thread count before and after - the crossover points are workload-specific, and the only universal constant is that the p99 tells you about the lock long before the mean does.
+- [Rust RwLock on a Read-Heavy Path: parking_lot vs std::sync](/posts/rust-parking-lot-vs-std-rwlock/): swapping the lock instead of the data structure.
+- [Go False Sharing and Cache-Line Padding, Measured](/posts/go-false-sharing-cache-line-padding-measured/): another case of cores competing for one cache line.

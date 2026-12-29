@@ -1,0 +1,14 @@
+$ git bisect run python3 test.py      # 8 times, the answer is change 41
+  first bad commit: change 41
+  first bad commit: change 41
+  first bad commit: change 40
+  first bad commit: change 41
+  first bad commit: change 41
+  first bad commit: change 41
+  first bad commit: change 41
+  first bad commit: change 23
+
+$ flakebisect.py GOOD HEAD -- python3 test.py
+fails on GOOD 4/20, fails on BAD 20/20
+64 commits, 40 runs to measure the flake, 18 runs to search
+ 99.3%  3d4c20e change 41

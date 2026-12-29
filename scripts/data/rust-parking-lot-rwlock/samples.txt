@@ -1,0 +1,36 @@
+== cmd=read impl=std threads=8
+        std::sys::backtrace::__rust_begin_short_backtrace::hcbb06ba38ae5cdb5  (in rwlockbench)        2734
+        __semwait_signal  (in libsystem_kernel.dylib)        391
+        core::hash::BuildHasher::hash_one::h5e09c70dce2fe0b9  (in rwlockbench)        174
+        _platform_memcmp  (in libsystem_platform.dylib)        124
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h5e85a08c7f782c31  (in rwlockbench)        91
+        DYLD-STUB$$memcmp  (in rwlockbench)        5
+
+Binary Images:
+== cmd=read impl=parking_lot threads=8
+        parking_lot::raw_rwlock::RawRwLock::lock_shared_slow::h4eafe2e3c6efc810  (in rwlockbench)        1509
+        std::sys::backtrace::__rust_begin_short_backtrace::h85c2239c14d6a5ad  (in rwlockbench)        1507
+        __semwait_signal  (in libsystem_kernel.dylib)        427
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h5e85a08c7f782c31  (in rwlockbench)        192
+        core::hash::BuildHasher::hash_one::h5e09c70dce2fe0b9  (in rwlockbench)        128
+        _platform_memcmp  (in libsystem_platform.dylib)        71
+        DYLD-STUB$$memcmp  (in rwlockbench)        8
+
+== cmd=write impl=std threads=8
+        std::sys::backtrace::__rust_begin_short_backtrace::hcbb06ba38ae5cdb5  (in rwlockbench)        1410
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        1045
+        __semwait_signal  (in libsystem_kernel.dylib)        335
+        std::sys::backtrace::__rust_begin_short_backtrace::hd622fa1d8ac9d798  (in rwlockbench)        128
+        semaphore_signal_trap  (in libsystem_kernel.dylib)        122
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h5e85a08c7f782c31  (in rwlockbench)        70
+        mach_absolute_time  (in libsystem_kernel.dylib)        63
+        core::hash::BuildHasher::hash_one::h5e09c70dce2fe0b9  (in rwlockbench)        54
+== cmd=write impl=parking_lot threads=8
+        parking_lot::raw_rwlock::RawRwLock::lock_shared_slow::h4eafe2e3c6efc810  (in rwlockbench)        2191
+        std::sys::backtrace::__rust_begin_short_backtrace::h85c2239c14d6a5ad  (in rwlockbench)        1599
+        __semwait_signal  (in libsystem_kernel.dylib)        533
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h5e85a08c7f782c31  (in rwlockbench)        180
+        std::sys::backtrace::__rust_begin_short_backtrace::h1b8fc893a3dcb648  (in rwlockbench)        161
+        mach_absolute_time  (in libsystem_kernel.dylib)        140
+        core::hash::BuildHasher::hash_one::h5e09c70dce2fe0b9  (in rwlockbench)        128
+        clock_gettime  (in libsystem_c.dylib)        121

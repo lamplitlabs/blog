@@ -1,0 +1,241 @@
+Throughput, million operations/s, by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 22.9 | 43.2 | 60.3 | 83.6 | 57.7 | 56.7 |
+| rwlock | 18.4 | 10.5 | 5.21 | 3.24 | 3.19 | 3.10 |
+| mutex | 14.1 | 8.51 | 2.66 | 2.58 | 4.49 | 3.38 |
+| sharded-mutex | 10.6 | 12.8 | 11.0 | 9.14 | 8.39 | 6.77 |
+| sharded-rwlock | 10.3 | 17.9 | 20.7 | 17.1 | 18.2 | 14.9 |
+
+Throughput min-max, by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 3.14-31.8 | 5.27-60.2 | 11.4-112.2 | 24.8-97.2 | 19.5-98.6 | 31.9-69.0 |
+| rwlock | 2.69-26.5 | 1.18-16.1 | 2.16-9.09 | 2.05-4.15 | 1.19-3.72 | 1.52-3.45 |
+| mutex | 3.48-25.1 | 0.96-11.6 | 1.73-6.77 | 1.14-5.84 | 1.60-7.15 | 1.45-8.03 |
+| sharded-mutex | 0.94-17.2 | 0.83-21.3 | 1.35-25.6 | 2.08-12.6 | 2.26-11.1 | 2.20-11.4 |
+| sharded-rwlock | 1.24-16.1 | 1.58-26.7 | 2.65-40.3 | 3.41-28.8 | 2.73-28.2 | 4.89-27.2 |
+
+Lookup p50, microseconds, by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 0.04 | 0.04 | 0.04 | 0.08 | 0.08 | 0.12 |
+| rwlock | 0.04 | 0.17 | 0.33 | 0.66 | 0.58 | 0.58 |
+| mutex | 0.04 | 0.08 | 0.21 | 0.21 | 0.12 | 0.21 |
+| sharded-mutex | 0.08 | 0.08 | 0.17 | 0.21 | 0.21 | 0.25 |
+| sharded-rwlock | 0.08 | 0.08 | 0.12 | 0.25 | 0.25 | 0.25 |
+
+Lookup p99, microseconds, by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 0.33 | 0.25 | 0.21 | 0.50 | 0.46 | 0.54 |
+| rwlock | 0.37 | 0.75 | 5.89 | 32.5 | 56.8 | 86.0 |
+| mutex | 0.33 | 5.34 | 27.1 | 44.8 | 72.7 | 115 |
+| sharded-mutex | 0.37 | 1.21 | 5.31 | 14.9 | 23.3 | 34.8 |
+| sharded-rwlock | 0.37 | 0.42 | 0.71 | 0.96 | 1.04 | 1.08 |
+
+Lookup p999, microseconds, by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 0.83 | 0.37 | 0.29 | 0.71 | 0.75 | 0.83 |
+| rwlock | 0.62 | 5.34 | 24.7 | 94.2 | 178 | 257 |
+| mutex | 0.75 | 23.6 | 72.2 | 168 | 332 | 590 |
+| sharded-mutex | 1.08 | 8.32 | 18.4 | 40.7 | 85.0 | 147 |
+| sharded-rwlock | 0.87 | 1.29 | 1.62 | 2.83 | 8.26 | 10.7 |
+
+Lookup max, microseconds, by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 62.2 | 78.1 | 497 | 20,936 | 64,949 | 93,847 |
+| rwlock | 354 | 107 | 290 | 8,845 | 48,316 | 49,489 |
+| mutex | 128 | 318 | 542 | 27,446 | 45,918 | 55,175 |
+| sharded-mutex | 46.7 | 207 | 6,902 | 2,874 | 48,187 | 48,465 |
+| sharded-rwlock | 98.0 | 58.0 | 1,921 | 15,510 | 48,865 | 54,555 |
+
+Lookup p99 min-max, microseconds, by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 0.08-0.66 | 0.17-0.62 | 0.08-0.66 | 0.42-0.66 | 0.42-0.62 | 0.46-0.71 |
+| rwlock | 0.08-0.79 | 0.42-1.50 | 1.04-11.1 | 2.24-39.4 | 2.86-68.1 | 4.99-96.8 |
+| mutex | 0.08-0.71 | 1.04-12.7 | 5.28-45.1 | 22.3-122 | 40.2-181 | 48.6-228 |
+| sharded-mutex | 0.12-0.83 | 0.17-4.61 | 1.74-12.2 | 5.25-21.9 | 13.2-37.9 | 6.14-44.8 |
+| sharded-rwlock | 0.21-0.83 | 0.12-0.87 | 0.21-1.16 | 0.79-1.12 | 0.92-1.29 | 0.92-1.29 |
+
+sharded-mutex throughput / this one's, paired by round (rounds where sharded-mutex was faster), by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 0.51x (1/21) | 0.31x (0/21) | 0.17x (0/21) | 0.13x (0/21) | 0.13x (0/21) | 0.12x (0/21) |
+| rwlock | 0.64x (3/21) | 1.29x (16/21) | 1.96x (18/21) | 2.58x (18/21) | 2.46x (19/21) | 2.49x (21/21) |
+| mutex | 0.68x (1/21) | 1.79x (18/21) | 3.30x (19/21) | 2.16x (21/21) | 1.83x (21/21) | 1.81x (21/21) |
+| sharded-mutex | - | - | - | - | - | - |
+| sharded-rwlock | 1.05x (11/21) | 0.72x (3/21) | 0.54x (0/21) | 0.45x (0/21) | 0.47x (0/21) | 0.43x (0/21) |
+
+This one's lookup p99 / sharded-mutex's, paired by round (rounds where sharded-mutex was lower), by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 0.88x (7/21) | 0.20x (1/21) | 0.06x (0/21) | 0.03x (0/21) | 0.02x (0/21) | 0.02x (0/21) |
+| rwlock | 0.94x (7/21) | 0.61x (6/21) | 1.31x (12/21) | 2.28x (15/21) | 2.51x (14/21) | 2.43x (18/21) |
+| mutex | 0.88x (3/21) | 5.01x (20/21) | 5.10x (21/21) | 2.71x (21/21) | 3.36x (21/21) | 2.77x (21/21) |
+| sharded-mutex | - | - | - | - | - | - |
+| sharded-rwlock | 1.07x (12/21) | 0.30x (2/21) | 0.12x (0/21) | 0.06x (0/21) | 0.05x (0/21) | 0.03x (0/21) |
+
+sharded-rwlock throughput / this one's, paired by round (rounds where sharded-rwlock was faster), by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 0.45x (1/21) | 0.44x (0/21) | 0.34x (0/21) | 0.29x (0/21) | 0.28x (0/21) | 0.28x (0/21) |
+| rwlock | 0.57x (3/21) | 1.70x (21/21) | 3.52x (21/21) | 4.83x (21/21) | 5.13x (21/21) | 5.44x (21/21) |
+| mutex | 0.66x (2/21) | 2.52x (21/21) | 5.46x (21/21) | 4.72x (21/21) | 3.84x (21/21) | 3.97x (21/21) |
+| sharded-mutex | 0.95x (10/21) | 1.39x (18/21) | 1.86x (21/21) | 2.20x (21/21) | 2.12x (21/21) | 2.33x (21/21) |
+| sharded-rwlock | - | - | - | - | - | - |
+
+This one's lookup p99 / sharded-rwlock's, paired by round (rounds where sharded-rwlock was lower), by threads, 1.8% writes, no pause
+
+| | 1 | 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| nolock | 0.81x (2/21) | 0.72x (4/21) | 0.50x (0/21) | 0.50x (0/21) | 0.45x (0/21) | 0.48x (0/21) |
+| rwlock | 0.88x (5/21) | 1.93x (20/21) | 13.58x (21/21) | 34.38x (21/21) | 52.39x (21/21) | 76.72x (21/21) |
+| mutex | 0.88x (3/21) | 15.14x (21/21) | 36.42x (21/21) | 43.08x (21/21) | 64.88x (21/21) | 97.06x (21/21) |
+| sharded-mutex | 0.94x (7/21) | 3.29x (17/21) | 8.50x (21/21) | 15.81x (21/21) | 21.38x (21/21) | 32.24x (21/21) |
+| sharded-rwlock | - | - | - | - | - | - |
+
+Throughput, million operations/s, 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 57.7 | 50.3 | 17.3 | 4.56 | 0.74 | 0.07 |
+| rwlock | 3.19 | 3.39 | 3.26 | 2.14 | 0.69 | 0.08 |
+| mutex | 4.49 | 3.28 | 4.54 | 0.66 | 0.50 | 0.07 |
+| sharded-mutex | 8.39 | 8.26 | 3.03 | 3.23 | 0.63 | 0.08 |
+| sharded-rwlock | 18.2 | 21.2 | 4.77 | 4.04 | 0.68 | 0.08 |
+
+Throughput min-max, 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 19.5-98.6 | 23.6-90.1 | 12.7-20.9 | 1.71-7.82 | 0.28-1.08 | 0.03-0.10 |
+| rwlock | 1.19-3.72 | 2.17-5.09 | 1.79-5.83 | 0.82-2.83 | 0.12-0.90 | 0.03-0.10 |
+| mutex | 1.60-7.15 | 1.54-8.71 | 1.94-7.70 | 0.24-1.27 | 0.14-0.80 | 0.02-0.10 |
+| sharded-mutex | 2.26-11.1 | 2.06-11.7 | 1.28-5.84 | 0.48-5.65 | 0.17-0.95 | 0.03-0.11 |
+| sharded-rwlock | 2.73-28.2 | 10.6-30.3 | 1.90-6.12 | 0.70-6.05 | 0.19-0.98 | 0.03-0.10 |
+
+Lookup p50, microseconds, 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 0.08 | 0.08 | 0.17 | 0.21 | 0.29 | 0.58 |
+| rwlock | 0.58 | 1.37 | 0.50 | 0.62 | 0.50 | 0.58 |
+| mutex | 0.12 | 0.25 | 0.08 | 0.58 | 0.50 | 0.54 |
+| sharded-mutex | 0.21 | 0.21 | 0.21 | 0.33 | 0.46 | 0.54 |
+| sharded-rwlock | 0.25 | 0.21 | 0.29 | 0.33 | 0.42 | 0.62 |
+
+Lookup p99, microseconds, 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 0.46 | 0.50 | 1.54 | 0.66 | 0.79 | 1.00 |
+| rwlock | 56.8 | 15.1 | 55.8 | 54.5 | 1.62 | 1.08 |
+| mutex | 72.7 | 78.8 | 56.3 | 141 | 227 | 122 |
+| sharded-mutex | 23.3 | 22.8 | 63.7 | 21.5 | 1.91 | 1.42 |
+| sharded-rwlock | 1.04 | 1.00 | 6.08 | 1.04 | 1.04 | 1.21 |
+
+Lookup p999, microseconds, 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 0.75 | 0.79 | 2.74 | 3.36 | 1.87 | 30.2 |
+| rwlock | 178 | 101 | 197 | 399 | 885 | 142 |
+| mutex | 332 | 489 | 352 | 741 | 1,212 | 6,259 |
+| sharded-mutex | 85.0 | 81.4 | 299 | 176 | 1,491 | 70.7 |
+| sharded-rwlock | 8.26 | 2.29 | 156 | 13.1 | 10.8 | 52.7 |
+
+Lookup max, microseconds, 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 64,949 | 70,269 | 57,687 | 38,545 | 15,036 | 7,009 |
+| rwlock | 48,316 | 53,032 | 48,320 | 48,667 | 18,363 | 11,621 |
+| mutex | 45,918 | 52,196 | 49,762 | 48,389 | 49,226 | 23,222 |
+| sharded-mutex | 48,187 | 48,537 | 50,132 | 51,429 | 18,207 | 17,002 |
+| sharded-rwlock | 48,865 | 61,264 | 48,044 | 46,574 | 22,210 | 8,846 |
+
+Lookup p99 min-max, microseconds, 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 0.42-0.62 | 0.42-0.62 | 0.79-2.08 | 0.58-0.79 | 0.71-3.46 | 0.87-14.6 |
+| rwlock | 2.86-68.1 | 3.82-24.3 | 2.50-64.3 | 3.70-76.3 | 1.29-17.3 | 0.96-40.4 |
+| mutex | 40.2-181 | 30.2-141 | 6.69-127 | 80.4-283 | 83.5-602 | 8.06-1,393 |
+| sharded-mutex | 13.2-37.9 | 7.62-40.4 | 19.8-97.8 | 5.18-30.2 | 1.16-4.45 | 1.16-4.83 |
+| sharded-rwlock | 0.92-1.29 | 0.79-1.16 | 1.83-38.7 | 0.92-1.21 | 0.96-1.54 | 1.12-11.8 |
+
+sharded-mutex throughput / this one's, paired by round (rounds where sharded-mutex was faster), 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 0.13x (0/21) | 0.13x (0/21) | 0.18x (0/21) | 0.66x (0/21) | 0.94x (6/21) | 1.01x (11/21) |
+| rwlock | 2.46x (19/21) | 2.41x (18/21) | 0.93x (9/21) | 1.54x (17/21) | 1.13x (16/21) | 1.00x (12/21) |
+| mutex | 1.83x (21/21) | 1.44x (20/21) | 0.76x (5/21) | 4.07x (21/21) | 1.28x (21/21) | 1.03x (12/21) |
+| sharded-mutex | - | - | - | - | - | - |
+| sharded-rwlock | 0.47x (0/21) | 0.37x (0/21) | 0.67x (2/21) | 0.82x (5/21) | 0.99x (8/21) | 1.03x (13/21) |
+
+This one's lookup p99 / sharded-mutex's, paired by round (rounds where sharded-mutex was lower), 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 0.02x (0/21) | 0.02x (0/21) | 0.03x (0/21) | 0.03x (0/21) | 0.43x (1/21) | 0.75x (1/21) |
+| rwlock | 2.51x (14/21) | 0.71x (2/21) | 0.75x (2/21) | 2.25x (18/21) | 0.93x (9/21) | 0.89x (2/21) |
+| mutex | 3.36x (21/21) | 3.17x (20/21) | 0.92x (7/21) | 6.15x (21/21) | 119.61x (21/21) | 86.42x (21/21) |
+| sharded-mutex | - | - | - | - | - | - |
+| sharded-rwlock | 0.05x (0/21) | 0.04x (0/21) | 0.11x (0/21) | 0.05x (0/21) | 0.55x (2/21) | 0.93x (4/21) |
+
+sharded-rwlock throughput / this one's, paired by round (rounds where sharded-rwlock was faster), 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 0.28x (0/21) | 0.37x (0/21) | 0.26x (0/21) | 0.82x (3/21) | 0.96x (9/21) | 0.98x (9/21) |
+| rwlock | 5.13x (21/21) | 6.03x (21/21) | 1.45x (20/21) | 1.89x (18/21) | 1.14x (18/21) | 0.99x (10/21) |
+| mutex | 3.84x (21/21) | 4.66x (21/21) | 0.94x (9/21) | 4.92x (21/21) | 1.32x (20/21) | 1.05x (13/21) |
+| sharded-mutex | 2.12x (21/21) | 2.74x (21/21) | 1.49x (19/21) | 1.21x (16/21) | 1.01x (13/21) | 0.97x (8/21) |
+| sharded-rwlock | - | - | - | - | - | - |
+
+This one's lookup p99 / sharded-rwlock's, paired by round (rounds where sharded-rwlock was lower), 12 threads, by condition
+
+| | 1.8% writes | no writes | half on one key | 1 us between | 10 us between | 100 us between |
+|---|---|---|---|---|---|---|
+| nolock | 0.45x (0/21) | 0.50x (0/21) | 0.16x (0/21) | 0.64x (0/21) | 0.78x (2/21) | 0.83x (1/21) |
+| rwlock | 52.39x (21/21) | 14.68x (21/21) | 1.79x (21/21) | 50.54x (21/21) | 1.60x (21/21) | 0.93x (7/21) |
+| mutex | 64.88x (21/21) | 76.31x (21/21) | 3.10x (19/21) | 130.95x (21/21) | 227.33x (21/21) | 95.01x (21/21) |
+| sharded-mutex | 21.38x (21/21) | 22.61x (21/21) | 9.19x (21/21) | 21.29x (21/21) | 1.82x (19/21) | 1.08x (14/21) |
+| sharded-rwlock | - | - | - | - | - | - |
+
+Paced: 500 lookups/s + 9 upserts/s, 12 reader threads; microseconds (reads_per_s: per second)
+
+| | reads_per_s | get_p50 | get_p99 | get_p999 | get_max | late_p50 | late_p99 | write_p50 | write_max |
+|---|---|---|---|---|---|---|---|---|---|
+| nolock | 500.2 | 1.00 | 7.90 | 55.6 | 84.5 | 9.15 | 65.5 | 2.37 | 18.2 |
+| rwlock | 500.2 | 1.04 | 12.2 | 60.7 | 206 | 9.66 | 1,835 | 13.3 | 66.4 |
+| mutex | 500.2 | 1.04 | 13.7 | 1,294 | 3,146 | 10.0 | 3,670 | 13.3 | 93.1 |
+| sharded-mutex | 500.2 | 1.08 | 10.1 | 42.0 | 364 | 9.86 | 287 | 14.2 | 154 |
+| sharded-rwlock | 500.2 | 1.00 | 8.16 | 24.6 | 52.7 | 8.83 | 54.5 | 12.4 | 53.8 |
+
+Paced, worst single round
+
+| | get_p50 | get_p99 | get_p999 | get_max | late_p50 | late_p99 | write_p50 | write_max |
+|---|---|---|---|---|---|---|---|---|
+| nolock | 1.62 | 36.9 | 477 | 12,017 | 252 | 44,040 | 3.57 | 12,028 |
+| rwlock | 1.70 | 10,158 | 32,244 | 48,672 | 5,571 | 88,080 | 23.9 | 36,097 |
+| mutex | 2.04 | 16,384 | 28,312 | 31,024 | 3,424 | 81,789 | 28.3 | 16,275 |
+| sharded-mutex | 2.04 | 10,224 | 23,986 | 42,896 | 1,614 | 92,799 | 26.4 | 45,321 |
+| sharded-rwlock | 1.62 | 117 | 12,190 | 38,481 | 2,261 | 90,702 | 26.9 | 46,311 |
+
+Load average before each run: median 15.4, min 9.3, max 37.0; 1260 runs

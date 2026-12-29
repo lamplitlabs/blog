@@ -1,0 +1,48 @@
+== impl=rwlock threads=12 writes_per_1000=0
+        _$LT$locksharding..RwLockCache$u20$as$u20$locksharding..Cache$GT$::get::h603eeccaf601213f  (in locksharding)        7119
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h41eb0697845257f3  (in locksharding)        753
+        __semwait_signal  (in libsystem_kernel.dylib)        745
+        std::sys::backtrace::__rust_begin_short_backtrace::hbc7a287b857b4d69  (in locksharding)        441
+        _platform_memcmp  (in libsystem_platform.dylib)        396
+        core::hash::BuildHasher::hash_one::hdc9d48c14bc67264  (in locksharding)        199
+        mach_absolute_time  (in libsystem_kernel.dylib)        28
+== impl=rwlock threads=12 writes_per_1000=18
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        2221
+        __semwait_signal  (in libsystem_kernel.dylib)        222
+        _$LT$locksharding..RwLockCache$u20$as$u20$locksharding..Cache$GT$::get::h603eeccaf601213f  (in locksharding)        129
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h41eb0697845257f3  (in locksharding)        78
+        semaphore_signal_trap  (in libsystem_kernel.dylib)        63
+        _RNvMs1_NtNtNtNtCsg55jX0GwzBC_3std3sys4sync6rwlock5queueNtB5_6RwLock14lock_contended  (in locksharding)        45
+        _platform_memcmp  (in libsystem_platform.dylib)        39
+== impl=sharded-mutex threads=12 writes_per_1000=0
+        __psynch_mutexwait  (in libsystem_kernel.dylib)        2799
+        __semwait_signal  (in libsystem_kernel.dylib)        301
+        __psynch_mutexdrop  (in libsystem_kernel.dylib)        157
+        _$LT$locksharding..Sharded$LT$std..sync..poison..mutex..Mutex$LT$std..collections..hash..map..HashMap$LT$alloc..string..String$C$alloc..sync..Arc$LT$locksharding..ToolSchema$GT$$GT$$GT$$GT$$u20$as$u20$locksharding..Cache$GT$::get::haa7c42a8fbf20155  (in locksharding)        132
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h41eb0697845257f3  (in locksharding)        129
+        _platform_memcmp  (in libsystem_platform.dylib)        113
+        pthread_mutex_lock  (in libsystem_pthread.dylib)        111
+== impl=sharded-mutex threads=12 writes_per_1000=18
+        __psynch_mutexwait  (in libsystem_kernel.dylib)        2379
+        __semwait_signal  (in libsystem_kernel.dylib)        257
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h41eb0697845257f3  (in locksharding)        134
+        __psynch_mutexdrop  (in libsystem_kernel.dylib)        134
+        core::hash::BuildHasher::hash_one::hdc9d48c14bc67264  (in locksharding)        93
+        _$LT$locksharding..Sharded$LT$std..sync..poison..mutex..Mutex$LT$std..collections..hash..map..HashMap$LT$alloc..string..String$C$alloc..sync..Arc$LT$locksharding..ToolSchema$GT$$GT$$GT$$GT$$u20$as$u20$locksharding..Cache$GT$::get::haa7c42a8fbf20155  (in locksharding)        84
+        pthread_mutex_lock  (in libsystem_pthread.dylib)        74
+== impl=sharded-rwlock threads=12 writes_per_1000=0
+        _$LT$locksharding..Sharded$LT$std..sync..poison..rwlock..RwLock$LT$std..collections..hash..map..HashMap$LT$alloc..string..String$C$alloc..sync..Arc$LT$locksharding..ToolSchema$GT$$GT$$GT$$GT$$u20$as$u20$locksharding..Cache$GT$::get::ha1fd05fc17579cc6  (in locksharding)        4055
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h41eb0697845257f3  (in locksharding)        2185
+        std::sys::backtrace::__rust_begin_short_backtrace::hbc7a287b857b4d69  (in locksharding)        2014
+        core::hash::BuildHasher::hash_one::hdc9d48c14bc67264  (in locksharding)        871
+        __semwait_signal  (in libsystem_kernel.dylib)        822
+        _platform_memcmp  (in libsystem_platform.dylib)        548
+        mach_absolute_time  (in libsystem_kernel.dylib)        156
+== impl=sharded-rwlock threads=12 writes_per_1000=18
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        1903
+        __semwait_signal  (in libsystem_kernel.dylib)        220
+        _$LT$locksharding..Sharded$LT$std..sync..poison..rwlock..RwLock$LT$std..collections..hash..map..HashMap$LT$alloc..string..String$C$alloc..sync..Arc$LT$locksharding..ToolSchema$GT$$GT$$GT$$GT$$u20$as$u20$locksharding..Cache$GT$::get::ha1fd05fc17579cc6  (in locksharding)        191
+        _$LT$core..hash..sip..Hasher$LT$S$GT$$u20$as$u20$core..hash..Hasher$GT$::write::h41eb0697845257f3  (in locksharding)        144
+        mach_absolute_time  (in libsystem_kernel.dylib)        98
+        core::hash::BuildHasher::hash_one::hdc9d48c14bc67264  (in locksharding)        74
+        std::sys::backtrace::__rust_begin_short_backtrace::hbc7a287b857b4d69  (in locksharding)        58

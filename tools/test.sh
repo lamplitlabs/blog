@@ -795,7 +795,6 @@ check_header_aspect_ratio() {
     _posts/OData/2024-01-13-odata-csharp-simple-odata-client.md
     _posts/OData/2024-01-13-odata.md
     _posts/OData/2026-10-05-odata-query-performance-pitfalls-dotnet.md
-    _posts/Performance/2026-10-21-rust-rwlock-vs-sharded-cache-p99.md
 "
   local measured
   measured="$(for f in $_posts; do

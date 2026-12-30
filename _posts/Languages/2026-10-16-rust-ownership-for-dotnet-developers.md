@@ -72,7 +72,7 @@ What is behind each row:
 
 - **Peak RSS, 4.3x.** Not because Rust objects are smaller (the `Order` struct is within 10% of the C# record's size). It is because the C# process lets 2 million short-lived order graphs pile up in gen0 until a collection, and the GC budget on a 36 GB machine is generous. Rust frees each order the instant `add()` is done with it, so live memory is the aggregate plus one record. Setting `GCgen0size` or switching to `DOTNET_GCConserveMemory=5` brought C# down to 190 MB at a 0.4 s wall-time cost; the default is what most teams run, so the default is what I report.
 - **Allocations, 15x.** `serde` deserialises straight into the struct, borrowing string slices from the input line where it can (`&str` fields with a lifetime). `System.Text.Json` allocates a string per JSON string even with source generation; `Utf8JsonReader` with manual parsing closes most of this gap, at roughly double the code.
-- **Pauses.** 18 ms is invisible in a batch job. It is not invisible in the request path, which is why the [.NET vs Node gateway post]({% post_url Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput %}) spends so long on gen2. Rust has no collector to pause; the cost moved to compile time (48 s) and to the 14 compile errors.
+- **Pauses.** 18 ms is invisible in a batch job. It is not invisible in the request path, which is why the [.NET vs Node gateway post]({% post_url Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput %}) covers allocation per streamed chunk (its figures are unpublished data). Rust has no collector to pause; the cost moved to compile time (48 s) and to the 14 compile errors.
 - **Wall time, 1.7x.** Mostly allocation and parsing; the aggregation itself is within 5%.
 
 ## What ownership does not buy you
@@ -90,4 +90,4 @@ Keep C# for the pipeline above if it runs nightly and 400 MB is nobody's problem
 - [Rust vs Go for a CLI tool]({% post_url Languages/2026-10-03-rust-vs-go-cli-tool %}): the same build-time and binary-size trade-off against a different GC language.
 - [Rust vs Python for an AI inference microservice]({% post_url Languages/2026-10-11-rust-vs-python-ai-inference-microservice %}): where the model, not the allocator, dominates.
 - [Swift vs Rust for a data CLI]({% post_url Languages/2026-10-08-swift-vs-rust-data-cli %}): ARC reference counting against ownership on a similar record workload.
-- [.NET vs Node.js LLM gateway throughput]({% post_url Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput %}): the gen2 pause story on the request path.
+- [.NET vs Node.js LLM gateway throughput]({% post_url Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput %}): where allocation and garbage collection cost you on the request path. Its figures are unpublished data.

@@ -13,7 +13,7 @@ image:
 
 Users do not experience the throughput of an LLM endpoint. They experience the pause before the first word appears. Everything after that is a stream of tokens arriving faster than they read. That pause is the model's own time-to-first-token (TTFT) plus whatever your proxy adds, and the proxy part is the only part you control.
 
-The [earlier streaming post](/posts/streaming-azure-openai-responses-dotnet/) showed how to stream Azure OpenAI responses from .NET. The [gateway throughput post](/posts/dotnet-vs-node-llm-gateway-throughput/) measured requests per second and p99 of whole requests. Neither measured the number the user feels. This post does: the TTFT a proxy adds, in .NET 9 and Node 22, and the two implementation mistakes that dominate it.
+The [earlier streaming post](/posts/streaming-azure-openai-responses-dotnet/) showed how to stream Azure OpenAI responses from .NET. The [gateway throughput post](/posts/dotnet-vs-node-llm-gateway-throughput/) lists requests per second and added p99 latency, as unpublished figures that readers cannot check. Neither covers the number the user feels. This post does: the TTFT a proxy adds, in .NET 9 and Node 22, and the two implementation mistakes that dominate it.
 
 ## What was measured
 
@@ -99,6 +99,6 @@ Either way, put a TTFT panel on the dashboard measured from a synthetic client o
 ## Related
 
 - [Streaming Azure OpenAI Responses in .NET](/posts/streaming-azure-openai-responses-dotnet/) - the .NET streaming code this post measures, including the `IAsyncEnumerable` handler.
-- [.NET 9 vs Node 22 as an LLM API Gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) - throughput, whole-request p99 and memory for the same two runtimes.
+- [.NET 9 vs Node 22 as an LLM API Gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) - how to choose between the same two runtimes on throughput, added latency and memory. Its figures are unpublished data.
 - [vLLM vs TGI vs TensorRT-LLM Serving Latency](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the model servers whose TTFT the proxy overhead here sits on top of. Its figures are unpublished data.
 - [gRPC Server-Streaming vs REST Long-Polling Latency on .NET 8](/posts/grpc-server-streaming-vs-rest-long-polling-latency-dotnet/) - the transport choice behind SSE.

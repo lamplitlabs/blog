@@ -1,0 +1,15 @@
+$ go test -trimpath ./quote
+PASS
+leakgate: 1 leaked goroutine(s)
+
+goroutine 22 [chan send (leaked)]:
+leakprofile/quote.Price.func1()
+	leakprofile/quote/quote.go:22 +0x44
+created by leakprofile/quote.Price in goroutine 21
+	leakprofile/quote/quote.go:20 +0xa8
+FAIL	leakprofile/quote	0.503s
+FAIL
+
+$ sed -i.bak "s/make(chan answer)/make(chan answer, 1)/" quote/quote.go
+$ go test -trimpath ./quote
+ok  	leakprofile/quote	0.502s

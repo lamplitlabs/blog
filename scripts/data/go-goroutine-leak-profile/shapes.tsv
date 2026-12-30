@@ -1,0 +1,15 @@
+shape	stuck	runs	leak_profile	after_gc	synctest	count	what
+timeout-sender	true	20	20	20	deadlock:20	20	caller timed out, result sent on an unbuffered channel
+range-no-close	true	20	20	20	deadlock:20	20	worker ranges over a jobs channel nobody closes
+waitgroup-missing-done	true	20	20	20	deadlock:20	20	WaitGroup.Wait after an early return skipped Done
+mutex-never-unlocked	true	20	0	20	timeout:20	20	Lock on a mutex an error path left locked
+ctx-no-cancel	true	20	20	20	deadlock:20	20	waits on a cancellable context whose cancel was dropped
+nil-channel	true	20	20	20	deadlock:20	20	receives from a nil channel
+global-channel	true	20	0	0	timeout:20	20	sends on a package-level channel nobody reads
+registry-map	true	20	0	0	deadlock:20	20	waits on a channel still listed in a global map
+live-struct-field	true	20	0	0	deadlock:20	20	waits on a channel in a struct a running goroutine holds
+ticker-loop	true	20	0	0	deadlock:20	20	ticker loop whose stop channel is never closed
+sleep-loop	true	20	0	0	deadlock:20	20	polls in a time.Sleep loop with no exit
+network-read	true	20	0	0	timeout:20	20	reads from a connection with no deadline
+healthy-worker	false	20	0	0	deadlock:20	20	a background worker the program still holds and uses
+finishes-late	false	20	0	0	deadlock:20	20	a goroutine that is slow but will finish

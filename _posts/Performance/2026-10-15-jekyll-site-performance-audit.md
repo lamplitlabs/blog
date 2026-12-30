@@ -76,7 +76,7 @@ The fix is mechanical, `cwebp -resize 800 800 -q 80`, and would cut that page fr
 
 ## Why measure from the build and not from Lighthouse
 
-Lighthouse is the right tool for a one-off look at a page, but it is a poor regression check for a blog: scores move with network variance, with the ad-free nature of a static site making them all land in the 90s anyway, and running it needs a browser in CI. Byte counts and attribute counts from `_site/` are deterministic, run in a second, and the thresholds that matter (no image over 300 KB, every inline image sized, every post with a header image) can each be one `grep` or `find` in the project's existing test script. That is the same argument the [.NET vs Node gateway post](/posts/dotnet-vs-node-llm-gateway-throughput/) made for measuring added latency rather than end-to-end latency: strip out the variable you do not control and the number you are left with is the one you can act on.
+Lighthouse is the right tool for a one-off look at a page, but it is a poor regression check for a blog: scores move with network variance, with the ad-free nature of a static site making them all land in the 90s anyway, and running it needs a browser in CI. Byte counts and attribute counts from `_site/` are deterministic, run in a second, and the thresholds that matter (no image over 300 KB, every inline image sized, every post with a header image) can each be one `grep` or `find` in the project's existing test script. That is the same argument the [.NET vs Node gateway post](/posts/dotnet-vs-node-llm-gateway-throughput/) (its figures are unpublished data) makes for looking at added latency rather than end-to-end latency: strip out the variable you do not control and the number you are left with is the one you can act on.
 
 ## Decision
 
@@ -87,4 +87,4 @@ Lighthouse is the right tool for a one-off look at a page, but it is a poor regr
 ## Related
 
 - [Go vs Rust as an AI inference gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/)
-- [.NET 9 vs Node 22 as an LLM API gateway](/posts/dotnet-vs-node-llm-gateway-throughput/)
+- [.NET 9 vs Node 22 as an LLM API gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) - its figures are unpublished data.

@@ -77,4 +77,4 @@ We kept the Python worker for the document-parsing stage, where its libraries ar
 
 - [pgvector vs Qdrant Vector Search Latency](/posts/pgvector-vs-qdrant-vector-search-latency/) - what happens to these vectors on the read side, same corpus size.
 - [.NET 9 vs Node 22 as an LLM API Gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) - the same method applied to the serving side, where the runtime matters more.
-- [Go vs Rust for a GC-Sensitive AI Inference Gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - Go's GC under a streaming load, for comparison with the batch-256 JSON parsing tail here.
+- [Go vs Rust for an AI Inference Gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - what Go's GC costs under a streaming load, next to the batch-256 JSON parsing tail here. Its figures are unpublished data.

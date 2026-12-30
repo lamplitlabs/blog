@@ -13,7 +13,7 @@ image:
 
 Most teams that put an LLM behind their own API do not write the gateway in Go or Rust. They write it in whatever the product backend is already in, which for a large share of enterprises means C# or TypeScript. The gateway validates a token, picks a deployment, rewrites the request to the Azure OpenAI or vLLM wire format, and streams Server-Sent Events back. It does almost no compute, so the question is how much tail latency and memory the runtime adds for that plumbing, and how many pods you need.
 
-We built the same gateway in .NET 9 and Node 22 and measured it the same way we measured the [Go vs Rust inference gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/): same hardware, same load generator, same stub backend, numbers reported at the tail.
+We built the same gateway in .NET 9 and Node 22 and measured both on the same hardware, with the same load generator and the same stub backend, with numbers reported at the tail. A related post covers [Go vs Rust for an inference gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/); its figures are unpublished data that readers cannot check.
 
 ## The workload
 
@@ -79,7 +79,7 @@ We kept the Node gateway for the per-tenant isolated tier, where each tenant get
 
 ## Related
 
-- [Go vs Rust for a GC-Sensitive AI Inference Gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - the same gateway workload in the two languages platform teams usually reach for, with the GC-pause analysis.
+- [Go vs Rust for an AI Inference Gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - how to choose between the two languages platform teams usually reach for, and what Go's GC costs. Its figures are unpublished data.
 - [Go vs Node.js JSON API Throughput](/posts/go-vs-nodejs-json-api/) - Node's event loop against Go's scheduler on a plain JSON API, where the single-thread ceiling shows up the same way.
 - [Java Virtual Threads vs .NET async Throughput](/posts/java-virtual-threads-vs-dotnet-async-throughput/) - how .NET's thread pool compares on a pure I/O-bound service.
 - [gRPC Server-Streaming vs REST Long-Polling Latency on .NET 8](/posts/grpc-server-streaming-vs-rest-long-polling-latency-dotnet/) - the streaming-shape question that sits behind the SSE choice here.

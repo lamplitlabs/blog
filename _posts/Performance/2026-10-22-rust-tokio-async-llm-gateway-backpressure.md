@@ -10,7 +10,7 @@ image:
   alt: Dark header chart comparing p99 added queueing delay at 4,000 SSE streams - unbounded channel 46 s, bounded 7.3 s, bounded with load shedding 58 ms
 ---
 
-Backpressure is the property you only notice when it is missing. Our Rust inference gateway — the one from the [Go vs Rust comparison](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) — ran for months without it, because the natural way to wire a streaming LLM relay in Tokio is `mpsc::unbounded_channel`, and an unbounded channel never says no. It also never frees you: under a slow-client burst, the queue becomes the place where latency goes to die silently. This post shows the failure, the fix, and the benchmark numbers behind both.
+Backpressure is the property you only notice when it is missing. A Rust inference gateway, like the one described in the [Go vs Rust comparison](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) (its figures are unpublished data), can easily be built without it, because the natural way to wire a streaming LLM relay in Tokio is `mpsc::unbounded_channel`, and an unbounded channel never says no. It also never frees you: under a slow-client burst, the queue becomes the place where latency goes to die silently. This post shows the failure, the fix, and the benchmark numbers behind both.
 
 ## The workload
 
@@ -86,7 +86,7 @@ match tenant_slots.try_acquire() {
 }
 ```
 
-`shed` rejected 7.3% of requests at 4,000 streams, and the 92.7% it served stayed at a 58 ms p99 — indistinguishable from the 500-stream baseline. Every refused client got an immediate, retriable answer instead of a 46-second stall. This is the same shape as the [`sync.Pool` and worker-pool decision](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) on the Go side: the correct number of things in flight is the number you chose, not the number that arrived.
+`shed` rejected 7.3% of requests at 4,000 streams, and the 92.7% it served stayed at a 58 ms p99 — indistinguishable from the 500-stream baseline. Every refused client got an immediate, retriable answer instead of a 46-second stall. The same holds for a worker pool in Go: the correct number of things in flight is the number you chose, not the number that arrived.
 
 ## Results
 
@@ -118,7 +118,7 @@ For the benchmark harness shape — closed-loop client, percentile capture, the 
 
 ## Related reading
 
-- [Go vs Rust for an AI Inference Gateway: Latency and Memory at the Tail](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - the gateway this post profiles, and where its 2.4x tail advantage comes from.
+- [Go vs Rust for an AI Inference Gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - how to choose the language for a gateway like this one. Its figures are unpublished data.
 - [LLM Streaming: Time to First Token, .NET vs Node](/posts/llm-streaming-time-to-first-token-dotnet-vs-node/) - the same missing-backpressure bug in two other runtimes.
 - [.NET vs Node.js: Building an AI Inference Gateway for Maximum Throughput](/posts/dotnet-vs-node-llm-gateway-throughput/) - the benchmark harness and closed-loop methodology this post reuses.
 - [Rust vs Go: CPU-Bound Microservice Performance](/posts/rust-vs-go-cpu-bound-microservice/) - how to choose when the work is computation rather than flow control. Its figures are unpublished data.

@@ -145,7 +145,7 @@ Run each three times and keep the median; the first run on every runtime is 5-10
 
 ## Related Performance posts
 
-- [Go Goroutines vs .NET Tasks: HTTP Concurrency Throughput](/posts/go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput/) - the same wrk setup pointed at two compiled runtimes, for comparison with the JavaScript numbers here.
+- [Go Goroutines vs .NET Tasks: HTTP Concurrency Throughput](/posts/go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput/) - two compiled runtimes on a similar JSON endpoint; its load generator and machine differ, so do not compare the numbers directly.
 - [Python vs Rust in a Hot Loop](/posts/python-vs-rust-hot-loop-performance/) - what interpreter overhead costs when there is no network in the way.
 - [pg vs Prisma vs Drizzle: PostgreSQL Driver Latency from Node.js 22](/posts/postgres-driver-latency-pg-vs-prisma-vs-drizzle/) - the next bottleneck once your Node HTTP layer is fast.
 - [Go vs Node.js for a Small JSON API](/posts/go-vs-nodejs-json-api/) - Node.js measured against a compiled runtime on the same kind of JSON endpoint.

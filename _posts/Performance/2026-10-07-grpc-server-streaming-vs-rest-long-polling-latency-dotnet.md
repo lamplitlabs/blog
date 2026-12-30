@@ -76,6 +76,6 @@ To test your own case, stamp each event when it is published, read the stamp in 
 ## Related
 
 - [gRPC vs REST JSON: What the Protocol Actually Buys You, Measured on .NET 8 and Go]({% post_url Performance/2026-10-06-grpc-vs-rest-json-performance-dotnet-go %}) - the request/response half of this topic.
-- [Go Goroutines vs .NET Tasks: HTTP Concurrency Throughput, Measured with wrk]({% post_url Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput %}) - why 5,000 pending awaits are cheap on .NET 8.
+- [Go Goroutines vs .NET Tasks: HTTP Concurrency Throughput, Measured]({% post_url Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput %}) - why a pending await costs .NET so much less than a blocked thread.
 - [Java 21 Virtual Threads vs .NET 8 async/await: Blocking I/O Throughput, Measured with wrk]({% post_url Performance/2026-10-01-java-virtual-threads-vs-dotnet-async-throughput %}) - the same held-connection pattern on the JVM.
 - [Cutting .NET Allocations with Span&lt;T&gt; and Memory&lt;T&gt;: Before/After BenchmarkDotNet Numbers]({% post_url Performance/2026-10-03-span-memory-allocation-reduction-dotnet %}) - the allocation discipline that keeps the per-event cost of streaming low.

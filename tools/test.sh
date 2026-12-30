@@ -1063,8 +1063,6 @@ check_measured_claims_backed() {
 
     _posts/Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput.md
 
-    _posts/Performance/2026-10-07-grpc-server-streaming-vs-rest-long-polling-latency-dotnet.md
-
     _posts/Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput.md
 
     _posts/AI/2026-10-08-enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load.md

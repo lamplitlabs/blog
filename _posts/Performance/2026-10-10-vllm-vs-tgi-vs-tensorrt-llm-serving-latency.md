@@ -82,5 +82,5 @@ Benchmark scripts, server configs and the raw CSVs for all runs are in the repos
 ## Related
 
 - [Enterprise AI: Cost and Latency SLOs for LLM Workloads](/posts/enterprise-ai-llm-cost-latency-slos-production/) - where the 500 ms TTFT and 60 ms TPOT targets come from.
-- [Enterprise AI: Azure OpenAI PTU vs Pay-as-you-go Under Sustained Load](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) - the managed alternative to self-hosting, measured the same way.
+- [Enterprise AI: Azure OpenAI PTU vs Pay-as-you-go](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) - the managed alternative to self-hosting. Its costs are estimates and its latency figures are unpublished data.
 - [Enterprise AI: Model Routing with Azure OpenAI and APIM](/posts/enterprise-ai-model-routing-azure-openai-apim/) - the layer that lets you swap one of these servers in behind an existing endpoint.

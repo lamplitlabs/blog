@@ -191,7 +191,7 @@ Change `CAP`/`RATE` to your deployment's quota and `n` to your batch size, and y
 ## Related posts
 
 - [Handling 429 Rate Limits from Azure OpenAI in .NET: Backoff That Actually Works](/posts/azure-openai-429-rate-limit-retry-dotnet/)
-- [Enterprise AI: Azure OpenAI Provisioned Throughput (PTU) vs Pay-as-you-go - Cost and Latency Under Sustained Load](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/)
+- [Enterprise AI: Azure OpenAI Provisioned Throughput (PTU) vs Pay-as-you-go - Estimated Cost and Unpublished Latency Figures](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/)
 - [Enterprise AI: Per-Team Token Quotas and Chargeback for Azure OpenAI with Azure API Management](/posts/enterprise-ai-apim-token-quotas-chargeback-azure-openai/)
 - [Counting Tokens and Controlling Azure OpenAI Cost in .NET](/posts/azure-openai-token-counting-cost-dotnet/)
 - [Azure OpenAI Batch API in .NET: Process Thousands of Prompts at Half the Price](/posts/azure-openai-batch-api-dotnet/)

@@ -11,7 +11,7 @@ image:
   alt: "Two horizontal bars comparing a hype estimate of 1,200 dollars for tokens against a measured 12,400 dollars split into tokens, human review, failures, monitoring and governance"
 ---
 
-"It is just an API call, the tokens cost a few hundred dollars, we switch it on next week." That sentence has started more AI automation projects than any business case, and it is wrong in a specific, measurable way: the token bill is the **smallest** recurring line once the thing is in production. This post walks through one real-shaped workload, an invoice-processing bot on Azure OpenAI handling 50,000 documents a month, and puts a number on each cost driver that the hype line leaves out. The pricing is the same public list pricing used in the [token counting post](/posts/azure-openai-token-counting-cost-dotnet/) and the [PTU vs pay-as-you-go comparison](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/); the labour numbers are deliberately conservative.
+"It is just an API call, the tokens cost a few hundred dollars, we switch it on next week." That sentence has started more AI automation projects than any business case, and it is wrong in a specific, measurable way: the token bill is the **smallest** recurring line once the thing is in production. This post walks through one real-shaped workload, an invoice-processing bot on Azure OpenAI handling 50,000 documents a month, and puts a number on each cost driver that the hype line leaves out. The pricing is the same public list pricing used in the [token counting post](/posts/azure-openai-token-counting-cost-dotnet/) and the [PTU vs pay-as-you-go comparison](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) (its cost totals are estimates and its latency figures are unpublished data); the labour numbers are deliberately conservative.
 
 ## The hype estimate
 
@@ -105,7 +105,7 @@ AI automation is neither free nor instant. It is a production system with an unu
 ## Related posts
 
 - [Enterprise AI: LLM cost and latency SLOs in production](/posts/enterprise-ai-llm-cost-latency-slos-production/)
-- [Azure OpenAI PTU vs pay-as-you-go under sustained load](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/)
+- [Azure OpenAI PTU vs pay-as-you-go: estimated cost and unpublished latency figures](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/)
 - [Canary rollout and rollback for LLM model and prompt changes](/posts/enterprise-ai-canary-rollout-llm-model-prompt-rollback/)
 - [Azure OpenAI cost observability dashboard](/posts/enterprise-ai-azure-openai-cost-observability-dashboard/)
 - [AI SDLC: human vs agent PR review, test coverage and quality](/posts/ai-sdlc-human-vs-agent-pr-review-test-coverage-quality/)

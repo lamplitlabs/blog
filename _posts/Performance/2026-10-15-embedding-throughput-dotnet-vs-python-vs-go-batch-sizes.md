@@ -13,7 +13,7 @@ image:
 
 Every RAG ingestion pipeline ends up with the same loop: read documents, chunk them, call an embedding endpoint, write vectors. The embedding call is where the wall-clock goes, and the two knobs the team controls are the batch size per request and the language the ingestion worker is written in. Teams argue about the second knob far more than it deserves. We measured both so the argument can stop.
 
-The setup follows the method of our [pgvector vs Qdrant](/posts/pgvector-vs-qdrant-vector-search-latency/) and [.NET vs Node gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) posts (the gateway post's figures are unpublished data): one workload, three implementations, same hardware, numbers reported at the tail.
+The setup follows the method of our [pgvector vs Qdrant](/posts/pgvector-vs-qdrant-vector-search-latency/) and [.NET vs Node gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) posts (the figures in both are unpublished data): one workload, three implementations, same hardware, numbers reported at the tail.
 
 ## The workload
 
@@ -75,6 +75,6 @@ We kept the Python worker for the document-parsing stage, where its libraries ar
 
 ## Related
 
-- [pgvector vs Qdrant Vector Search Latency](/posts/pgvector-vs-qdrant-vector-search-latency/) - what happens to these vectors on the read side, same corpus size.
+- [pgvector vs Qdrant Vector Search Latency](/posts/pgvector-vs-qdrant-vector-search-latency/) - what happens to vectors like these on the read side. Its figures are unpublished data.
 - [.NET 9 vs Node 22 as an LLM API Gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) - how to choose between two runtimes on the serving side. Its figures are unpublished data.
 - [Go vs Rust for an AI Inference Gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - what Go's GC costs under a streaming load, next to the batch-256 JSON parsing tail here. Its figures are unpublished data.

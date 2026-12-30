@@ -93,4 +93,4 @@ Before you commit, put the busiest route of your own gateway behind a stub backe
 - [Go vs Rust for an AI Inference Gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - how to choose between the two languages platform teams usually reach for, and what Go's GC costs. Its figures are unpublished data.
 - [Go vs Node.js JSON API Throughput](/posts/go-vs-nodejs-json-api/) - Node's event loop against Go's scheduler on a plain JSON API, where the single-thread ceiling shows up the same way.
 - [Java Virtual Threads vs .NET async Throughput](/posts/java-virtual-threads-vs-dotnet-async-throughput/) - how .NET's thread pool compares on a pure I/O-bound service.
-- [gRPC Server-Streaming vs REST Long-Polling Latency on .NET 8](/posts/grpc-server-streaming-vs-rest-long-polling-latency-dotnet/) - the streaming-shape question that sits behind the SSE choice here.
+- [gRPC Server-Streaming vs REST Long-Polling Latency on .NET 8](/posts/grpc-server-streaming-vs-rest-long-polling-latency-dotnet/) - the streaming-shape question that sits behind the SSE choice here. Its figures are unpublished data.

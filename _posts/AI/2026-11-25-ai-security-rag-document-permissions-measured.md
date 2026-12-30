@@ -84,7 +84,7 @@ A post-filter that fetches only k is the version I see most often. "We already h
 
 Fetching deeper fixes most of it. At fetch 20 the contractor was down to 42 short contexts, and at fetch 100 to 13, the same as the pre-filter. But the right depth depends on what share of the corpus the user can see, and that share changes with every group you add. A pre-filter does not need tuning: the ranker only ever sees permitted rows. It also improved recall on questions the user was allowed to ask, from 93.1% to 95.7% for the contractor, because restricted distractors no longer crowd the top 4.
 
-Latency was not the deciding factor. In SQLite, the pre-filter join was the slowest variant at the tail (p99 14.8 ms against 7.4 ms with no ACL), because SQLite joins the ACL table for every full-text match before it sorts out the top 4. A vector database with native filtered search behaves differently. The [pgvector vs Qdrant post]({% post_url Performance/2026-10-09-pgvector-vs-qdrant-vector-search-latency %}) measured a tenant filter at p99, and that is the number to check in your own store. Either way it is milliseconds next to the 570-660 ms the model took per answer here.
+Latency was not the deciding factor. In SQLite, the pre-filter join was the slowest variant at the tail (p99 14.8 ms against 7.4 ms with no ACL), because SQLite joins the ACL table for every full-text match before it sorts out the top 4. A vector database with native filtered search behaves differently. The [pgvector vs Qdrant post]({% post_url Performance/2026-10-09-pgvector-vs-qdrant-vector-search-latency %}) explains how a tenant filter changes the search; its figures are unpublished data, so check the p99 in your own store. Either way it is milliseconds next to the 570-660 ms the model took per answer here.
 
 ## Result 3: the shared answer cache leaks around both filters
 
@@ -139,6 +139,6 @@ The numbers above come from [`scripts/data/rag-acl-enforcement.json`](https://gi
 - [Enterprise AI: RAG vs Fine-tuning for an Internal Copilot - Cost, Latency, Freshness and Governance]({% post_url AI/2026-10-04-rag-vs-fine-tuning-enterprise-internal-copilot %})
 - [Enterprise AI: Semantic Caching for Azure OpenAI with Azure API Management]({% post_url AI/2026-10-02-enterprise-ai-apim-semantic-caching-azure-openai %})
 - [AI Security: Prompt Injection Defenses for Agents That Actually Hold]({% post_url AI/2026-10-29-ai-security-prompt-injection-defenses-agents %})
-- [pgvector vs Qdrant: Vector Search Latency on 1M Embeddings, Measured at p99]({% post_url Performance/2026-10-09-pgvector-vs-qdrant-vector-search-latency %})
+- [pgvector vs Qdrant: Vector Search Latency, Tenant Filters, and How to Choose]({% post_url Performance/2026-10-09-pgvector-vs-qdrant-vector-search-latency %}) (its figures are unpublished data)
 - [Evaluating a RAG Retriever in .NET: Precision@k, Recall@k, MRR and a Golden Set You Can Run in CI]({% post_url AI/2026-09-30-evaluating-rag-retriever-golden-set-dotnet %})
 - [Hive: Lamplit Labs' open-source, self-improving (RSI) agent harness]({% post_url AI/2026-10-25-hive-self-improving-rsi-agent-harness %})

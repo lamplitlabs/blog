@@ -1,0 +1,46 @@
+9 rounds, load average before a run 13.9 / 24.2 / 40.8 (min / median / max)
+{ "date": "2026-12-30T19:08:41Z", "cpu": "Apple M2 Pro, 12 cores", "os": "macOS 27.0.1", "go": "go1.27.5", "node": "v22.18.0", "dotnet": "10.0.10", "nice": 10, "first_token_ms": 90, "token_gap_ms": 14, "tokens": 128, "warm_s": 6, "secs": 12}
+variant                    streams    p50 ms      min      max    p90 ms    p99 ms      min      max  cores  rss MB  errors  firsts
+direct                         100      0.11     0.06     0.39      3.02      9.24     0.21    12.89   0.00       0       0     639
+net10-write                    100      1.86     0.18     3.46     12.37     25.31    15.80    31.01   0.52     134       0     638
+node22-fetch                   100      2.31     0.25     3.90      8.96     55.71    11.12    93.73   0.28     135       0     638
+node22-http                    100      1.63     0.14     3.35     10.86     41.29     6.28    78.45   0.20     103       0     641
+direct                         500      0.21     0.09     1.13      4.16     12.18     8.26    48.75   0.00       0       0    3183
+net10-stream-writer            500    154.91   154.16   167.54    172.86    196.23   185.98   248.65   0.96     597       0    3186
+net10-whole-body               500   1778.96  1778.27  1790.44   1804.37   1841.69  1797.92  1960.81   0.55     218       0    3181
+net10-write                    500      3.14     1.60     4.51     13.12     33.38    23.23    46.99   0.90     216       0    3147
+net10-write-flush              500      2.46     0.20     5.02     12.57     33.49    24.73    51.19   1.06     217       1    3167
+node22-fetch                   500     20.86     9.53   112.26     73.40    127.45    68.11   279.13   0.56     237       0    3121
+node22-http                    500      8.50     4.38    33.05     50.67     97.15    74.58   214.06   0.54     133       0    3151
+node22-whole-body              500   1790.53  1782.09  1836.60   1844.22   1881.15  1839.92  2144.97   0.53     291       1    3122
+direct                        1000      0.21     0.10     0.28      4.65     19.27    10.11    27.85   0.00       0       0    6367
+net10-write                   1000      4.43     3.42     7.19     16.73     57.36    39.76    82.75   1.50     392       0    6344
+node22-fetch                  1000     87.78    71.89   341.75    148.49    216.30   159.95   797.67   0.64     349       1    5977
+node22-fetch-cluster-4        1000     21.01     9.43    94.57     87.28    199.43    92.36   712.11   1.23     766       0    6093
+node22-http                   1000     56.37    10.88   257.80    114.75    277.43    93.70   846.75   0.45     175       0    5946
+  100 streams, p50: node22-fetch minus net10-write: +0.19 ms, higher in 6 of 9 rounds
+  100 streams, p99: node22-fetch minus net10-write: +27.07 ms, higher in 8 of 9 rounds
+  100 streams, p50: node22-http minus net10-write: -0.08 ms, higher in 3 of 9 rounds
+  100 streams, p99: node22-http minus net10-write: +16.85 ms, higher in 7 of 9 rounds
+  100 streams, p50: node22-http minus node22-fetch: -0.11 ms, higher in 2 of 9 rounds
+  100 streams, p99: node22-http minus node22-fetch: -10.93 ms, higher in 4 of 9 rounds
+  500 streams, p50: node22-fetch minus net10-write: +18.88 ms, higher in 9 of 9 rounds
+  500 streams, p99: node22-fetch minus net10-write: +93.63 ms, higher in 9 of 9 rounds
+  500 streams, p50: node22-http minus net10-write: +6.21 ms, higher in 9 of 9 rounds
+  500 streams, p99: node22-http minus net10-write: +60.51 ms, higher in 9 of 9 rounds
+  500 streams, p50: node22-http minus node22-fetch: -8.16 ms, higher in 0 of 9 rounds
+  500 streams, p99: node22-http minus node22-fetch: -22.96 ms, higher in 3 of 9 rounds
+  500 streams, p50: net10-write-flush minus net10-write: +0.09 ms, higher in 5 of 9 rounds
+  500 streams, p99: net10-write-flush minus net10-write: +4.64 ms, higher in 5 of 9 rounds
+  500 streams, p50: net10-stream-writer minus net10-write: +152.82 ms, higher in 9 of 9 rounds
+  500 streams, p99: net10-stream-writer minus net10-write: +162.41 ms, higher in 9 of 9 rounds
+ 1000 streams, p50: node22-fetch minus net10-write: +82.05 ms, higher in 9 of 9 rounds
+ 1000 streams, p99: node22-fetch minus net10-write: +154.17 ms, higher in 9 of 9 rounds
+ 1000 streams, p50: node22-http minus net10-write: +50.33 ms, higher in 9 of 9 rounds
+ 1000 streams, p99: node22-http minus net10-write: +231.24 ms, higher in 9 of 9 rounds
+ 1000 streams, p50: node22-http minus node22-fetch: -45.96 ms, higher in 2 of 9 rounds
+ 1000 streams, p99: node22-http minus node22-fetch: -66.25 ms, higher in 3 of 9 rounds
+ 1000 streams, p50: node22-fetch-cluster-4 minus node22-fetch: -67.71 ms, higher in 0 of 9 rounds
+ 1000 streams, p99: node22-fetch-cluster-4 minus node22-fetch: -35.75 ms, higher in 4 of 9 rounds
+ 1000 streams, p50: node22-fetch-cluster-4 minus net10-write: +17.34 ms, higher in 9 of 9 rounds
+ 1000 streams, p99: node22-fetch-cluster-4 minus net10-write: +153.25 ms, higher in 9 of 9 rounds

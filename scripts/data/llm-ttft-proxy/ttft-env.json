@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-30T19:08:41Z",
+ "cpu": "Apple M2 Pro, 12 cores",
+ "os": "macOS 27.0.1",
+ "go": "go1.27.5",
+ "node": "v22.18.0",
+ "dotnet": "10.0.10",
+ "nice": 10,
+ "first_token_ms": 90,
+ "token_gap_ms": 14,
+ "tokens": 128,
+ "warm_s": 6,
+ "secs": 12
+}

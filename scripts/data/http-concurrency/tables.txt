@@ -1,0 +1,68 @@
+== echo: 9 rounds, 256 connections, load average before a run 9.6 / 29.05 / 41.8 (min / median / max)
+{"date": "2026-12-30T17:53:37Z", "cpu": "Apple M2 Pro, 12 cores", "os": "macOS 27.0.1", "go": "go1.27.5", "dotnet": ["8.0.14", "10.0.10"], "downstream_wait": "20ms", "nice": 10, "warm_s": 5, "secs": 10, "connections": 256}
+stub alone, 1 connections: 50 req/s, p50 20.17 ms, p99 20.22 ms
+stub alone, 256 connections: 10795 req/s, p50 20.91 ms, p99 76.67 ms
+variant                           req/s     min     max   p50 ms   p99 ms  threads  rss MB  cores  errors  start ms
+go-echo                           49897   43479   83492     1.99    51.56       21      31   1.36       0        12
+net8-echo                         60341   39190   84308     2.25    37.54       53     218   1.45       0       283
+net10-echo                        69436   44783   82201     2.23    30.21       53     225   1.50       0       283
+go-wait                            8466    5972   11190    24.42    84.20       17      42   0.71       0        35
+net8-async                         8243    6144   10851    25.97    72.97       49     273   1.00       0       353
+net10-async                        8658    6475   11168    26.35    81.60       50     230   0.76       0       324
+net8-blocking                       842     614    1083   297.47   517.64       61     175   0.16       0       341
+net10-blocking                      837     678    1184   291.55   476.92       58     195   0.17       0       329
+net10-echo / go-echo: 1.07x (0.84 to 1.87), ahead in 6 of 9
+net8-echo / go-echo: 1.09x (0.79 to 1.79), ahead in 6 of 9
+net10-echo / net8-echo: 1.04x (0.72 to 1.76), ahead in 5 of 9
+net10-async / go-wait: 0.91x (0.73 to 1.37), ahead in 4 of 9
+net8-async / go-wait: 0.97x (0.73 to 1.16), ahead in 4 of 9
+net10-async / net10-blocking: 9.43x (8.07 to 11.64), ahead in 9 of 9
+net8-async / net8-blocking: 9.77x (7.61 to 13.00), ahead in 9 of 9
+
+== wait: 9 rounds, 1000 connections, load average before a run 13.2 / 23.5 / 40.9 (min / median / max)
+{"date": "2026-12-30T18:13:51Z", "cpu": "Apple M2 Pro, 12 cores", "os": "macOS 27.0.1", "go": "go1.27.5", "dotnet": ["8.0.14", "10.0.10"], "downstream_wait": "100ms", "nice": 10, "warm_s": 5, "secs": 10, "connections": 1000, "java": ["openjdk version \"21.0.13.1\" 2026-11-17", "openjdk version \"27.0.1.1\" 2026-11-17"]}
+stub alone, 1 connections: 9 req/s, p50 103.03 ms, p99 194.93 ms
+stub alone, 1000 connections: 8694 req/s, p50 105.77 ms, p99 162.17 ms
+variant                           req/s     min     max   p50 ms   p99 ms  threads  rss MB  cores  errors  start ms
+java21-platform-200                1754    1638    1960   556.83   740.78      411     402   0.64       0       599
+java21-platform-1000               3831    2680    5426   238.21   513.61     1269     586   2.35       0       670
+java21-virtual                     6149    4512    9012   153.43   311.53      362     606   1.39       0       566
+java27-virtual                     7766    5550    8733   118.54   253.39      338     710   1.43       0       466
+java21-virtual-synchronized         110      92     119  8832.42  9278.36       66     158   0.16       0       457
+java27-virtual-synchronized        7983    4911    9763   114.24   263.68      326    1048   1.57       0       402
+net8-async                         8268    6951    9307   115.72   192.13       53     315   0.73       0       430
+net10-async                        8477    7348    9476   113.85   173.87       53     402   0.58       0       363
+net10-blocking                      228     108     295  4783.18  7943.80       60     138   0.06       0       565
+net10-sync-over-async                 0       0       0     0.00     0.00      137     116   0.02       0       436
+go                                 9109    8436    9958   105.40   157.45       24     103   0.71       0       116
+java21-virtual / java21-platform-200: 3.40x (2.68 to 5.01), ahead in 9 of 9
+java21-virtual / java21-platform-1000: 1.61x (1.16 to 2.02), ahead in 9 of 9
+java27-virtual / java21-virtual: 1.13x (0.87 to 1.48), ahead in 8 of 9
+java21-virtual / java21-virtual-synchronized: 56.94x (42.11 to 82.91), ahead in 9 of 9
+java27-virtual / java27-virtual-synchronized: 1.03x (0.70 to 1.36), ahead in 5 of 9
+java21-virtual / net10-async: 0.72x (0.53 to 1.03), ahead in 1 of 9
+java21-virtual / go: 0.64x (0.51 to 0.99), ahead in 0 of 9
+net10-async / go: 0.91x (0.79 to 1.04), ahead in 2 of 9
+net10-async / net10-blocking: 35.26x (29.54 to 80.32), ahead in 9 of 9
+
+== cold: 5 rounds, 1000 connections, load average before a run 14.3 / 22.9 / 37.7 (min / median / max)
+{"date": "2026-12-30T18:42:49Z", "cpu": "Apple M2 Pro, 12 cores", "os": "macOS 27.0.1", "go": "go1.27.5", "dotnet": ["8.0.14", "10.0.10"], "downstream_wait": "100ms", "nice": 10, "warm_s": 0, "secs": 60, "connections": 1000}
+stub alone, 1 connections: 9 req/s, p50 104.94 ms, p99 155.48 ms
+stub alone, 1000 connections: 9090 req/s, p50 105.92 ms, p99 149.50 ms
+variant                           req/s     min     max   p50 ms   p99 ms  threads  rss MB  cores  errors  start ms
+net8-sync-over-async                  0       0       0     0.00     0.00      279     110   0.01       0         -
+net10-sync-over-async                 0       0       0     0.00     0.00      281     119   0.02       0         -
+net8-blocking                       236     166     313  3429.84  9762.86       81     198   0.05       1         -
+net10-blocking                      219     189     324  4245.44  8848.27       74     189   0.05       0         -
+net10-async                        7505    6920    8300   126.30   207.30       54     924   0.45    2499         -
+answers in each second after a cold start, median over the rounds
+net8-sync-over-async    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                        first second with an answer, per round: [None, None, None, None, None]; answers in the whole run: [0, 0, 0, 0, 0]
+net10-sync-over-async   0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+                        first second with an answer, per round: [None, None, None, None, None]; answers in the whole run: [0, 0, 0, 0, 0]
+net8-blocking           0 0 0 0 0 0 0 0 0 0 97 0 326 67 84 276 0 0 0 405 21 7 0 0 3 31 83 190 305 9 1 66 164 360 344 1 473 0 258 402 309 266 441 114 417 0 494 167 249 407 365 487 0 51 500 0 509 404 372 476
+                        first second with an answer, per round: [5, 5, 10, 3, 3]; answers in the whole run: [15504, 14151, 9960, 18773, 12584]
+net10-blocking          0 0 0 0 0 0 354 214 14 0 483 0 35 97 0 474 75 190 0 497 119 307 0 161 393 239 167 0 153 359 491 167 0 2 504 326 84 158 333 205 399 158 166 84 417 83 476 334 247 251 493 0 415 371 416 167 417 166 405 221
+                        first second with an answer, per round: [2, 4, 7, 6, 3]; answers in the whole run: [13161, 11350, 19414, 17131, 11619]
+net10-async             5342 7617 7187 7368 7107 7448 6999 7074 7427 7096 7257 8000 6927 7365 7705 8200 8004 6709 7351 8000 7272 7164 7526 7705 7875 7607 8030 8566 8419 7247 7293 7166 7773 8183 7898 7515 6919 7413 8000 8000 8005 8000 7253 8064 7641 7196 6368 7048 7354 7309 8110 7080 7062 7778 6883 6420 6515 7077 8129 7381
+                        first second with an answer, per round: [0, 0, 0, 0, 0]; answers in the whole run: [422745, 415199, 498002, 450301, 459140]

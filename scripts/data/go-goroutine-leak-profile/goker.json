@@ -1,0 +1,745 @@
+{
+ "go": "go version go1.27.5 darwin/arm64",
+ "runs": 50,
+ "bugs": [
+  {
+   "bug": "Cockroach10214",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 1444,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach1055",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 6820,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach10790",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 9986,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach13197",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach13755",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach1462",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 25210,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach16167",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 9996,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach18101",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 5000,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach2448",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 99700,
+   "unreported_states": {
+    "select": 156,
+    "sleep": 115,
+    "runnable": 29
+   }
+  },
+  {
+   "bug": "Cockroach24808",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach25456",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach35073",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 100,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach35931",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach3710",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 10140,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach584",
+   "runs": 50,
+   "errors": [],
+   "first": 1,
+   "second": 1,
+   "only_unreported": 49,
+   "clean": 0,
+   "goroutines_reported": 1,
+   "unreported_states": {
+    "sync.Mutex.Lock": 49
+   }
+  },
+  {
+   "bug": "Cockroach584Padded",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach6181",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 18178,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach7504",
+   "runs": 50,
+   "errors": [],
+   "first": 49,
+   "second": 49,
+   "only_unreported": 0,
+   "clean": 1,
+   "goroutines_reported": 7756,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Cockroach9935",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 3734,
+   "unreported_states": {
+    "sync.Mutex.Lock": 46
+   }
+  },
+  {
+   "bug": "Etcd10492",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Etcd5509",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Etcd6708",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Etcd6857",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 5028,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Etcd6873",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 10000,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Etcd7492",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 10809,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Etcd7902",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 19780,
+   "unreported_states": {
+    "sync.WaitGroup.Wait": 55,
+    "sync.Mutex.Lock": 108,
+    "chan receive": 54,
+    "sleep": 3
+   }
+  },
+  {
+   "bug": "Grpc1275",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Grpc1424",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Grpc1460",
+   "runs": 50,
+   "errors": [],
+   "first": 49,
+   "second": 49,
+   "only_unreported": 0,
+   "clean": 1,
+   "goroutines_reported": 944,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Grpc3017",
+   "runs": 50,
+   "errors": [],
+   "first": 49,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 14618,
+   "unreported_states": {
+    "chan receive": 23,
+    "sync.Mutex.Lock": 47
+   }
+  },
+  {
+   "bug": "Grpc660",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Grpc795",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 9902,
+   "unreported_states": {
+    "sync.Mutex.Lock": 98
+   }
+  },
+  {
+   "bug": "Grpc862",
+   "runs": 50,
+   "errors": [],
+   "first": 48,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Hugo3251",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50783,
+   "unreported_states": {
+    "sync.WaitGroup.Wait": 47,
+    "sync.Mutex.Lock": 4652,
+    "sync.RWMutex.RLock": 47
+   }
+  },
+  {
+   "bug": "Hugo5379",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 19952,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Istio16224",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 9900,
+   "unreported_states": {
+    "sync.Mutex.Lock": 50,
+    "chan send": 50
+   }
+  },
+  {
+   "bug": "Istio17860",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 9899,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Istio18454",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 892,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes10182",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 98666,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes11298",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 5352,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes13135",
+   "runs": 50,
+   "errors": [],
+   "first": 34,
+   "second": 48,
+   "only_unreported": 0,
+   "clean": 2,
+   "goroutines_reported": 400,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes1321",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 99880,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes25331",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes26980",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 32355,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes30872",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 14861,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes38669",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes5316",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes58107",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 146894,
+   "unreported_states": {
+    "sync.Cond.Wait": 91,
+    "sync.RWMutex.Lock": 62,
+    "semacquire": 631,
+    "sync.RWMutex.RLock": 31,
+    "runnable": 920
+   }
+  },
+  {
+   "bug": "Kubernetes62464",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 758,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes6632",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 9988,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Kubernetes70277",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50000,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby17176",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 5000,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby21233",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 11405,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby25348",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby27782",
+   "runs": 50,
+   "errors": [],
+   "first": 0,
+   "second": 0,
+   "only_unreported": 0,
+   "clean": 50,
+   "goroutines_reported": 0,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby28462",
+   "runs": 50,
+   "errors": [],
+   "first": 9,
+   "second": 9,
+   "only_unreported": 0,
+   "clean": 41,
+   "goroutines_reported": 18,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby30408",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 100,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby33781",
+   "runs": 50,
+   "errors": [],
+   "first": 49,
+   "second": 49,
+   "only_unreported": 0,
+   "clean": 1,
+   "goroutines_reported": 345,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby36114",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 4950,
+   "unreported_states": {
+    "sync.Mutex.Lock": 50
+   }
+  },
+  {
+   "bug": "Moby4951",
+   "runs": 50,
+   "errors": [],
+   "first": 17,
+   "second": 17,
+   "only_unreported": 0,
+   "clean": 33,
+   "goroutines_reported": 34,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Moby7559",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 950,
+   "unreported_states": {
+    "sync.Mutex.Lock": 50
+   }
+  },
+  {
+   "bug": "Serving2137",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 6510,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Syncthing4829",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 50,
+   "unreported_states": {}
+  },
+  {
+   "bug": "Syncthing5795",
+   "runs": 50,
+   "errors": [],
+   "first": 50,
+   "second": 50,
+   "only_unreported": 0,
+   "clean": 0,
+   "goroutines_reported": 100,
+   "unreported_states": {}
+  }
+ ]
+}

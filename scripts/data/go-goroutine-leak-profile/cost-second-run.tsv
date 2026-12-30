@@ -1,0 +1,11 @@
+# go1.27.5 darwin/arm64 GOMAXPROCS=12, medians of 21 pairs, milliseconds
+heap_mb	goroutines	shape	gc_ms	leak_profile_ms	gc_pause_ms	leak_pause_ms	gc_gap_ms	leak_gap_ms	reported
+10	100	flat	13.44	73.08	2.77	5.31	3.74	30.82	0
+10	10000	flat	30.87	45.59	1.25	8.13	34.85	14.48	0
+10	100000	flat	131.65	214.30	1.35	61.24	54.51	92.65	0
+500	100	flat	182.47	196.28	0.50	1.45	91.91	56.12	0
+500	10000	flat	186.74	195.77	0.56	4.47	50.88	52.15	0
+500	100000	flat	253.45	376.53	0.64	26.23	57.52	79.18	0
+10	100	chain	4.47	75.87	0.21	20.19	0.78	8.09	0
+10	1000	chain	5.09	1023.15	0.17	420.08	0.70	58.91	0
+10	10000	chain	5.55	2401.80	0.08	1552.75	0.26	22.46	0

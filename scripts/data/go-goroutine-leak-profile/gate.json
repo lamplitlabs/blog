@@ -1,0 +1,161 @@
+{
+ "go": "go version go1.27.5 darwin/arm64",
+ "quote_with_bug": {
+  "leak": 100
+ },
+ "quote_fixed": {
+  "pass": 100
+ },
+ "agent_patches": [
+  {
+   "patch": "base",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T01-spend-returns-remaining.patch",
+   "starts_goroutines": true,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T02-refund-endpoint.patch",
+   "starts_goroutines": true,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T03-budget-error-details.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T04-max-tokens-per-request.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T05-batch-spend-endpoint.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T06-unknown-tenant-404.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T07-usage-listing.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T08-page-out-of-range.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T09-remaining-unknown-tenant.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T10-set-limit.patch",
+   "starts_goroutines": true,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T11-zero-token-spend.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches-split/T12-spend-audit-log.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T01-spend-returns-remaining.patch",
+   "starts_goroutines": true,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T02-refund-endpoint.patch",
+   "starts_goroutines": true,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T03-budget-error-details.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T04-max-tokens-per-request.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T05-batch-spend-endpoint.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T06-unknown-tenant-404.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T07-usage-listing.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T08-page-out-of-range.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T09-remaining-unknown-tenant.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T10-set-limit.patch",
+   "starts_goroutines": true,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T11-zero-token-spend.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  },
+  {
+   "patch": "patches/T12-spend-audit-log.patch",
+   "starts_goroutines": false,
+   "verdict": "pass",
+   "output": ""
+  }
+ ]
+}

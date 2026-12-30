@@ -1,0 +1,7 @@
+# go1.27.5 darwin/arm64 GOMAXPROCS=12
+variant	bytes	processes	goroutines_leaked	reported_at_once	reported_after_gc
+bare mutex	8	100	100	0	100
+bare mutex next to a live int32	8	100	100	0	0
+mutex padded to 16 bytes	16	100	100	100	100
+mutex in a struct with a pointer	16	100	100	100	100
+1,000 bare mutexes	8	100	100000	99620	99998

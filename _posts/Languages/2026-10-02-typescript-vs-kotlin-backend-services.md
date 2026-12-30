@@ -106,7 +106,7 @@ Neither choice is wrong. The costly mistake is picking one and then skipping the
 ## Related
 
 - [Node.js 22 vs Deno 2 vs Bun 1.1: HTTP JSON API Throughput, Measured with wrk]({% post_url Performance/2026-10-04-node-vs-deno-vs-bun-http-performance %}) - the JavaScript runtime under the TypeScript numbers above.
-- [Java 21 Virtual Threads vs .NET 8 async/await: Blocking I/O Throughput, Measured with wrk]({% post_url Performance/2026-10-01-java-virtual-threads-vs-dotnet-async-throughput %}) - the JVM runtime under the Kotlin numbers.
+- [Java 21 Virtual Threads vs .NET 8 async/await: Blocking I/O Throughput, Measured]({% post_url Performance/2026-10-01-java-virtual-threads-vs-dotnet-async-throughput %}) - how the JVM handles requests that wait.
 - [pg vs Prisma vs Drizzle: PostgreSQL Driver Latency from Node.js 22, Measured with autocannon]({% post_url Performance/2026-10-08-postgres-driver-latency-pg-vs-prisma-vs-drizzle %}) - why the NestJS version lost ground in the ORM.
 - [Go Goroutines vs .NET Tasks: HTTP Concurrency Throughput, Measured]({% post_url Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput %}) - two runtimes that use every core from a single process.
 - [Python vs Rust in a Hot Loop: What 10 Million Iterations Cost, Measured with hyperfine]({% post_url Performance/2026-10-07-python-vs-rust-hot-loop-performance %}) - another language comparison in this series.

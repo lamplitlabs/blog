@@ -1,0 +1,50 @@
+{
+ "stub": {
+  "1": {
+   "answers": 46,
+   "connections": 1,
+   "errors": 0,
+   "first_error": "",
+   "max_ms": 155.481,
+   "p50_ms": 104.938,
+   "p90_ms": 132.77,
+   "p999_ms": 155.481,
+   "p99_ms": 155.481,
+   "per_second": [
+    9,
+    10,
+    8,
+    9,
+    10,
+    9,
+    10
+   ],
+   "req_s": 9.2,
+   "warmup_errors": 0
+  },
+  "1000": {
+   "answers": 45448,
+   "connections": 1000,
+   "errors": 0,
+   "first_error": "",
+   "max_ms": 169.904,
+   "p50_ms": 105.917,
+   "p90_ms": 121.952,
+   "p999_ms": 157.881,
+   "p99_ms": 149.505,
+   "per_second": [
+    8057,
+    8585,
+    9520,
+    8940,
+    9864,
+    9016,
+    8108
+   ],
+   "req_s": 9089.6,
+   "warmup_errors": 0
+  }
+ },
+ "startup_ms": {},
+ "one_connection": {}
+}

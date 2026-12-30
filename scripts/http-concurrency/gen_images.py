@@ -15,6 +15,7 @@ sys.path[:0] = [str(HERE.parent / "rust-vs-go-cpu-bound"), str(HERE)]
 from gen_images import BOLD, Canvas  # noqa: E402
 from summarise import DATA, by_variant, rows  # noqa: E402
 
+JAVA = (249, 115, 22)
 GO, NET, SLOW = (0, 173, 216), (139, 92, 246), (239, 68, 68)
 IMG = "assets/img"
 
@@ -76,6 +77,25 @@ def go_vs_dotnet():
            ("p99 latency, lower is better", [(n, p99[k], c) for n, k, c in names], " ms")])
 
 
+def java_vs_dotnet():
+    q, p99 = medians("wait", "req_s"), medians("wait", "p99_ms")
+    header(f"{IMG}/headers/performance/java-virtual-threads-vs-dotnet-async.webp",
+           "Java virtual threads vs .NET", "Requests per second, 100 ms downstream call, 1,000 connections",
+           [("Java 21, pool of 200 platform threads", q["java21-platform-200"], SLOW), ("Java 21, virtual threads", q["java21-virtual"], JAVA),
+            (".NET 10, async/await", q["net10-async"], NET), ("Go, goroutines", q["go"], GO)], "", "Apple M2 Pro, median of 9 rounds, busy host")
+    names = [("Java 21, 200 threads", "java21-platform-200", SLOW), ("Java 21, 1,000 threads", "java21-platform-1000", SLOW),
+             ("Java 21, virtual", "java21-virtual", JAVA), ("Java 27, virtual", "java27-virtual", JAVA),
+             (".NET 8, await", "net8-async", NET), (".NET 10, await", "net10-async", NET), ("Go", "go", GO)]
+    held = [("Java 21, synchronized", "java21-virtual-synchronized", SLOW), ("Java 27, synchronized", "java27-virtual-synchronized", JAVA)]
+    chart(f"{IMG}/posts/performance/java-virtual-threads-wrk-output.webp",
+          "One 100 ms downstream call per request, 1,000 connections", "Median of 9 rounds on a busy Apple M2 Pro. The ceiling is 10,000 requests per second.",
+          [("Requests per second, higher is better", [(n, q[k], c) for n, k, c in names], ""),
+           ("The same, virtual threads holding a lock across the call", [(n, q[k], c) for n, k, c in held], ""),
+           ("p99 latency, lower is better", [(n, p99[k], c) for n, k, c in names], " ms")])
+
+
 if __name__ == "__main__":
     if (DATA / "echo.jsonl").exists():
         go_vs_dotnet()
+    if (DATA / "wait.jsonl").exists():
+        java_vs_dotnet()

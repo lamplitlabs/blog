@@ -13,7 +13,7 @@ image:
 
 An inference gateway is the thin service between your clients and the model servers: it authenticates, picks a backend (model, version, region), coalesces requests into micro-batches, and streams tokens back. It does almost no compute of its own, so it is tempting to call the language choice irrelevant. It is not. The gateway sits on the critical path of every token, and when it stalls for a garbage-collection pause, the model's 286 ms time-to-first-token becomes 290 ms for everyone in the batch at once.
 
-We built the same gateway twice, in Go and in Rust, and measured it the way we measured the [CPU-bound microservice](/posts/rust-vs-go-cpu-bound-microservice/): same hardware, same load generator, same backend, numbers reported at the tail where users actually feel them.
+We built the same gateway twice, in Go and in Rust, and compared them on the same hardware, with the same load generator and the same backend, with numbers reported at the tail where users actually feel them. An earlier post compares the two languages on a [CPU-bound microservice](/posts/rust-vs-go-cpu-bound-microservice/); its figures are unpublished data that readers cannot check.
 
 ## The workload
 
@@ -84,6 +84,6 @@ We shipped the Rust gateway for the shared multi-tenant tier and kept Go for the
 
 ## Related
 
-- [Rust vs Go for a CPU-Bound Microservice](/posts/rust-vs-go-cpu-bound-microservice/) - the same pair of languages on a compute-heavy service, where the gap comes from codegen rather than from the collector.
+- [Rust vs Go for a CPU-Bound Microservice](/posts/rust-vs-go-cpu-bound-microservice/) - how to choose between the same two languages for a compute-heavy service. Its figures are unpublished data.
 - [vLLM vs TGI vs TensorRT-LLM: LLM Serving Latency](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the backend numbers this gateway sits in front of, and why 9 ms at the gateway matters against a 286 ms TTFT.
 - [Go vs .NET: Goroutines vs Tasks Concurrency Throughput](/posts/go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput/) - how Go's scheduler and GC behave on a pure I/O-bound workload.

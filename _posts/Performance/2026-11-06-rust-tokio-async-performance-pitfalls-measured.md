@@ -155,7 +155,7 @@ What these numbers do not cover: Linux and its scheduler, `io_uring`-based runti
 
 ## Related reading
 
-- [Rust Async Under Load: Tokio Backpressure in an LLM Gateway](/posts/rust-tokio-async-llm-gateway-backpressure/): the other big Tokio tail-latency trap, unbounded channels.
+- [Rust Async Under Load: Tokio Backpressure in an LLM Gateway](/posts/rust-tokio-async-llm-gateway-backpressure/): the other big Tokio tail-latency trap, unbounded channels. Its figures are unpublished data.
 - [parking_lot vs std RwLock](/posts/rust-parking-lot-vs-std-rwlock/): the reader-writer locks of the same two libraries, with 1 to 16 readers and a writer.
 - [Rust RwLock vs Sharded Cache: p99](/posts/rust-rwlock-vs-sharded-cache-p99/): what to do when even the fast lock is contended.
 - [Rust Profiling Practical Guide: sample, Flame Graphs and a Counting Allocator](/posts/rust-profiling-practical-guide-sample-flamegraph/): how to find the blocking call in the first place.

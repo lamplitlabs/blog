@@ -73,7 +73,7 @@ We also tried `DOTNET_GCgen0size=0x4000000` (64 MB) and Server GC. Server GC lif
 
 ## Decision
 
-If your gateway runs on a single core per replica and you scale horizontally anyway - a Container Apps or Lambda-style deployment - Node's lower floor and faster cold start make it the cheaper runtime, and its p99 of 15 ms against a 286 ms time-to-first-token is noise to the end user. If you give each replica more than one core, .NET uses them without multiplying the runtime, keeps p99 under 7 ms at 3,000 req/s, and reaches a ceiling the Node cluster does not.
+If your gateway runs on a single core per replica and you scale horizontally anyway - a Container Apps or Lambda-style deployment - Node's lower floor and faster cold start make it the cheaper runtime, and its p99 of 15 ms is small next to the time a model takes to produce its first token. (For scale, the [vLLM vs TGI vs TensorRT-LLM post](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) lists 286 ms at p99, an unpublished figure that readers cannot check.) If you give each replica more than one core, .NET uses them without multiplying the runtime, keeps p99 under 7 ms at 3,000 req/s, and reaches a ceiling the Node cluster does not.
 
 We kept the Node gateway for the per-tenant isolated tier, where each tenant gets a small single-core replica, and moved the shared multi-tenant tier to .NET. The numbers, not the language, decided both.
 

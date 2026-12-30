@@ -111,7 +111,7 @@ To estimate how many tokens your own prompts need per slot, the [Lamplit Labs to
 | Offline batch jobs | the highest `-np` the KV cache allows, `-kvu` | Only total tokens/s matters; the sweep flattens at 32 sequences here |
 | Any of the above | never `-nocb` for interactive traffic | Head-of-line blocking made it barely better than serial |
 
-Three caveats. First, this is a 3.1B model on a laptop GPU. Absolute numbers on an H100 running vLLM are an order of magnitude higher, but the scheduler effects have the same shape; the [vLLM vs TGI vs TensorRT-LLM comparison](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) shows the datacenter end. Second, the machine was shared with other work, with load averages between 3.7 and 16 at the start of the runs. That is why we report medians of three runs, and why the ranges above matter more than the second digit. Third, the [quantization post](/posts/quantization-gguf-vs-awq-vs-gptq-quality-latency/) ran a smaller version of this experiment with a different seeded workload. Its absolute TTFT numbers differ, but the ordering of the schedulers is the same.
+Three caveats. First, this is a 3.1B model on a laptop GPU. Expect much higher throughput from an H100 running vLLM, and test the scheduler effects there yourself; the [vLLM vs TGI vs TensorRT-LLM post](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) covers the datacenter end, but its figures are unpublished data that readers cannot check. Second, the machine was shared with other work, with load averages between 3.7 and 16 at the start of the runs. That is why we report medians of three runs, and why the ranges above matter more than the second digit. Third, the [quantization post](/posts/quantization-gguf-vs-awq-vs-gptq-quality-latency/) ran a smaller version of this experiment with a different seeded workload. Its absolute TTFT numbers differ, but the ordering of the schedulers is the same.
 
 ## Reproducing it
 
@@ -122,6 +122,6 @@ Repeating a benchmark three times on every change, checking the results in next 
 ## Related
 
 - [GGUF vs AWQ vs GPTQ: what 4-bit quantization really costs in quality and latency](/posts/quantization-gguf-vs-awq-vs-gptq-quality-latency/) - the format choice that sets the bandwidth this sweep starts from.
-- [vLLM vs TGI vs TensorRT-LLM: LLM Serving Latency and Throughput on One H100, Measured at p99](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the same scheduler questions on datacenter servers.
+- [vLLM vs TGI vs TensorRT-LLM: How to Choose a Server](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the same scheduler questions on datacenter servers. Its figures are unpublished data.
 - [Enterprise AI: Cost and Latency SLOs for LLM Workloads](/posts/enterprise-ai-llm-cost-latency-slos-production/) - where TTFT and time-per-token targets come from.
 - [Profiling a Rust LLM Token Batcher with cargo flamegraph](/posts/rust-flamegraph-llm-token-batcher-allocation-reduction/) - the batching layer from the application side.

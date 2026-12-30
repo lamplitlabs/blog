@@ -100,5 +100,5 @@ Either way, put a TTFT panel on the dashboard measured from a synthetic client o
 
 - [Streaming Azure OpenAI Responses in .NET](/posts/streaming-azure-openai-responses-dotnet/) - the .NET streaming code this post measures, including the `IAsyncEnumerable` handler.
 - [.NET 9 vs Node 22 as an LLM API Gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) - throughput, whole-request p99 and memory for the same two runtimes.
-- [vLLM vs TGI vs TensorRT-LLM Serving Latency](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the model-side TTFT that the proxy overhead here sits on top of.
+- [vLLM vs TGI vs TensorRT-LLM Serving Latency](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the model servers whose TTFT the proxy overhead here sits on top of. Its figures are unpublished data.
 - [gRPC Server-Streaming vs REST Long-Polling Latency on .NET 8](/posts/grpc-server-streaming-vs-rest-long-polling-latency-dotnet/) - the transport choice behind SSE.

@@ -1057,8 +1057,6 @@ check_measured_claims_backed() {
   local MEASURED_CLAIM_GRANDFATHERED="
     # Next to be backed or labelled, one commit each. Keep the blank lines: they
     # stop two deletions from conflicting.
-    _posts/Performance/2026-10-18-llm-streaming-time-to-first-token-dotnet-vs-node.md
-
     _posts/Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput.md
 
     _posts/AI/2026-10-08-enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load.md

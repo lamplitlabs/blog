@@ -1,104 +1,131 @@
 ---
 layout: post
-title: "Time-to-First-Token for Streamed LLM Responses: .NET 9 vs Node 22, Measured"
+title: "Time-to-First-Token for Streamed LLM Responses: .NET 10 vs Node 22, Measured"
 date: 2026-10-18 09:00:00 +0200
 categories: performance ai
-tags: dotnet nodejs ai streaming time-to-first-token sse latency performance benchmark azure-openai enterprise-ai
+tags: dotnet nodejs ai streaming time-to-first-token sse latency performance benchmark enterprise-ai
 author: manishtiwari25
-description: "Streaming LLM proxy in .NET 9 vs Node 22 at 1,500 streams: added time-to-first-token p99 46 vs 69 ms, and the two code shapes that push it past 100 ms."
+description: "A streaming LLM proxy at 1,000 streams added 4 ms at the median in .NET 10 and 56 to 88 ms in Node 22. Buffering the whole answer cost 1.8 s in both."
 image:
   path: /assets/img/headers/performance/llm-streaming-time-to-first-token-dotnet-vs-node.webp
-  alt: "Bar chart of added time-to-first-token for four streaming LLM proxy variants at 1,500 concurrent streams: .NET 9 with PipeReader p50 18 ms p99 46 ms, .NET 9 with a naive StreamReader p50 41 ms p99 118 ms, Node 22 with for await p50 22 ms p99 69 ms, Node 22 with a body buffering bug p50 620 ms p99 1,140 ms"
+  alt: "Bar chart of the median delay a streaming proxy adds to the first token at 500 open streams: whole answer buffered 1,779 ms, StreamWriter without a flush 155 ms, Node 22 relaying chunk by chunk 21 ms, .NET 10 relaying chunk by chunk 3 ms"
 ---
 
-Users do not experience the throughput of an LLM endpoint. They experience the pause before the first word appears. Everything after that is a stream of tokens arriving faster than they read. That pause is the model's own time-to-first-token (TTFT) plus whatever your proxy adds, and the proxy part is the only part you control.
+> **Correction, 30 December 2026.** The first version of this post had no published harness or raw data. It reported an added p99 of 46 ms for .NET 9 and 69 ms for Node 22 at 1,500 streams, and mentioned a staging environment and an ingress. I could not check any of that, so I removed it and measured again. Every number below comes from a [committed harness](https://github.com/lamplitlabs/blog/tree/main/scripts/llm-ttft-proxy) and its [raw rows](https://github.com/lamplitlabs/blog/tree/main/scripts/data/llm-ttft-proxy), up to 1,000 streams on one Mac. The advice to flush after every event is gone too: it made no measurable difference to a plain `WriteAsync` loop.
 
-The [earlier streaming post](/posts/streaming-azure-openai-responses-dotnet/) showed how to stream Azure OpenAI responses from .NET. The [gateway throughput post](/posts/dotnet-vs-node-llm-gateway-throughput/) lists requests per second and added p99 latency, as unpublished figures that readers cannot check. Neither covers the number the user feels. This post does: the TTFT a proxy adds, in .NET 9 and Node 22, and the two implementation mistakes that dominate it.
+People who use an LLM feature notice the pause before the first word. That pause is the time to first token (TTFT). Most of it belongs to the model, but a proxy between the model and the user can add to it.
+
+This post measures only what the proxy adds, in .NET 10 and Node 22.
 
 ## What was measured
 
-- **Workload**: HTTP/1.1 JSON in, Server-Sent Events out, 400-token prompt, 128 output tokens. The proxy validates a JWT, picks a backend pool, forwards the request, and relays each `data:` event as it arrives.
-- **Backend**: a stub that behaves like a loaded vLLM deployment: 90 ms before the first token, then one token every 14 ms. The stub is on a separate node with 0.3 ms RTT.
-- **Metric**: *added TTFT* = time the client saw the first `data:` event minus time the stub emitted it. The stub's 90 ms is subtracted so the numbers below are pure proxy overhead.
-- **Hardware**: one 4 vCPU / 8 GB pod per proxy (AKS, Standard_D4s_v5), load generator on its own node, 10 minutes per level after a 2 minute warm-up, three runs, median reported.
-- **Concurrency**: 100, 500, 1,000, 1,500 and 3,000 open streams, closed loop (each virtual user opens the next stream when the previous ends).
+A stub plays the model. It waits 90 ms, then streams 128 tokens 14 ms apart as server-sent events, so a whole answer takes about 1.9 s. The stub stamps each event with the time it wrote it.
 
-Four variants were measured, because the first .NET build and the first Node build both had a shape problem that is more important than the runtime difference.
+The proxy checks an HS256 token, parses the JSON body and relays the stream. A client keeps 100, 500 or 1,000 answers open at once. **Added TTFT** is the moment the client has the first event minus the moment the stub wrote it. All three run on the same machine and read the same clock.
 
-## Results at 1,500 concurrent streams
+## Four ways to relay a stream
 
-| Variant | p50 | p99 | p99.9 |
-| --- | ---: | ---: | ---: |
-| .NET 9, `PipeReader` + `FlushAsync` per event | 18 ms | 46 ms | 93 ms |
-| .NET 9, `StreamReader.ReadLineAsync` + default buffering | 41 ms | 118 ms | 240 ms |
-| Node 22, `for await` over `undici` body | 22 ms | 69 ms | 171 ms |
-| Node 22, `await response.text()` then split | 620 ms | 1,140 ms | 1,620 ms |
-
-The two good variants are 4 ms apart at p50 and 23 ms apart at p99. Against a model TTFT of 300 to 900 ms, neither is visible to a user. The two bad variants are.
-
-### Why the naive .NET version loses 72 ms at p99
-
-`StreamReader.ReadLineAsync` on the upstream response is fine; the cost was on the *outgoing* side. Kestrel buffers response writes until the buffer fills or the handler completes. The first SSE event is about 80 bytes, so it sat in the buffer until the next few tokens arrived. The fix is one line per event:
+**.NET, chunk by chunk.** `ResponseHeadersRead` matters: without it, `HttpClient` waits for the whole answer.
 
 ```csharp
-await foreach (var evt in upstream.ReadEventsAsync(ct))
-{
-    await response.BodyWriter.WriteAsync(evt.Bytes, ct);
-    await response.BodyWriter.FlushAsync(ct);   // without this the first token waits for its neighbours
-}
+using var response = await client.SendAsync(
+    request, HttpCompletionOption.ResponseHeadersRead, ct);
+ctx.Response.ContentType = "text/event-stream";
+await using var body = await response.Content.ReadAsStreamAsync(ct);
+
+var chunk = new byte[4096];
+int n;
+while ((n = await body.ReadAsync(chunk, ct)) > 0)
+    await ctx.Response.Body.WriteAsync(chunk.AsMemory(0, n), ct);
 ```
 
-Switching the upstream read from `StreamReader` to `PipeReader` took another 9 ms off p50 by removing a string allocation and a UTF-16 round trip per event, but the flush was the fix that mattered. Also check that nothing in front of the pod buffers: the test ingress had `proxy_buffering on` by default and added a flat 210 ms until it was turned off for the `/v1/chat/completions` location.
+**Node, chunk by chunk.** I measured the built-in `fetch`, and `node:http` with `pipe`:
 
-### Why the naive Node version loses half a second
-
-`await response.text()` is the shape every tutorial uses for non-streaming calls, and it does the obviously wrong thing here: it waits for the entire response. Added TTFT becomes the whole generation time, 128 tokens x 14 ms = roughly 1.8 s minus what the client would have seen anyway. The p50 of 620 ms in the table is what it costs when the stub's token cadence is faster than a real model's.
-
-The correct shape is the one Node makes easy:
-
-```ts
-const upstream = await fetch(url, { method: "POST", body, headers, dispatcher });
-res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache" });
-res.flushHeaders();
-for await (const chunk of upstream.body!) {
-  res.write(chunk);           // http.ServerResponse does not buffer across writes
-}
+```js
+const answer = await fetch(upstream, { method: "POST", headers, body });
+res.writeHead(200, { "content-type": "text/event-stream" });
+for await (const chunk of answer.body) res.write(chunk);
 res.end();
 ```
 
-`res.flushHeaders()` matters: without it, the status line and headers wait for the first `res.write`, which costs nothing here but means a client that times out on headers sees the model's full TTFT before it sees a 200.
+**.NET through a `StreamWriter`.** It reads the answer line by line and writes each line to a `StreamWriter`, which keeps its own buffer:
 
-## Added TTFT against concurrency
+```csharp
+await using var writer = new StreamWriter(ctx.Response.Body);
+while (await reader.ReadLineAsync(ct) is { } line)
+    await writer.WriteAsync(line + "\n");      // stays in the buffer until it is full
+```
 
-![Line chart of added time-to-first-token against concurrent open streams for .NET 9 and Node 22, p50 and p99: at 100 streams both are near 12 to 13 ms p50; at 1,500 streams .NET p99 is 46 ms and Node p99 is 69 ms; at 3,000 streams .NET p99 is 74 ms while Node p99 rises to 196 ms](/assets/img/posts/performance/llm-streaming-ttft-vs-concurrency.webp){: width="1200" height="650" }
+**The whole answer first.** `await answer.text()` in Node, or `SendAsync` without `ResponseHeadersRead` in .NET.
 
-| Open streams | .NET 9 p50 | .NET 9 p99 | Node 22 p50 | Node 22 p99 | Node CPU |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 100 | 12 ms | 31 ms | 13 ms | 38 ms | 0.2 core |
-| 500 | 14 ms | 36 ms | 16 ms | 47 ms | 0.5 core |
-| 1,000 | 16 ms | 41 ms | 19 ms | 58 ms | 0.8 core |
-| 1,500 | 18 ms | 46 ms | 22 ms | 69 ms | 1.0 core |
-| 3,000 | 27 ms | 74 ms | 58 ms | 196 ms | 1.0 core (saturated) |
+## The code shape decides the delay
 
-Up to about 1,000 streams the two runtimes are within 20 ms at the tail, and that gap is below what anyone will notice. Node's curve bends at 1,500 because a single process has one core for JWT validation, JSON parsing and event relaying, and every new request's first token queues behind the relaying of everyone else's tokens. .NET spreads the same work over four cores. Running Node under `cluster` with 4 workers brought 3,000-stream p99 down to 102 ms at the cost of 4x the resident memory, the same trade-off the throughput post found.
+At 500 open streams:
 
-## Three things that moved TTFT more than the runtime
+| Relay | p50 | p99 |
+| --- | ---: | ---: |
+| .NET, chunk by chunk | 3.1 ms | 33 ms |
+| .NET, plus a flush | 2.5 ms | 33 ms |
+| Node, `node:http` | 8.5 ms | 97 ms |
+| Node, `fetch` | 21 ms | 127 ms |
+| .NET, `StreamWriter` | 155 ms | 196 ms |
+| .NET, whole answer | 1,779 ms | 1,842 ms |
+| Node, whole answer | 1,791 ms | 1,881 ms |
 
-1. **Flushing per event** (.NET): 118 ms to 46 ms at p99. One line.
-2. **Not buffering the body** (Node): 1,140 ms to 69 ms at p99. One shape change.
-3. **Ingress buffering**: a flat 210 ms on both, invisible in the pod's own metrics. Measure from the client, not the pod.
+**Waiting for the whole answer costs the whole answer.** 127 gaps of 14 ms are 1,778 ms, and that is the added delay in both runtimes. The proxy still returns correct answers and status 200, so error rates and throughput do not show the problem.
 
-Then, well below those: HTTP/2 to the upstream saved 3 ms p50 on .NET through connection reuse under load; `--max-semi-space-size=64` on Node took 6 ms off p99 at 1,500 streams; Server GC on .NET changed nothing measurable for TTFT.
+**A `StreamWriter` hides about eleven tokens.** The first event waits until later ones fill the buffer: 155 ms is about eleven gaps. If you use one, call `FlushAsync` after each event.
 
-## Decision
+**An extra flush did nothing for the plain loop.** Writing to `Response.Body` with `WriteAsync` already sent each chunk. Adding `FlushAsync` changed the p50 by 0.09 ms in the median round, with no consistent direction.
 
-For a streaming proxy that will see fewer than 1,000 concurrent streams per replica, pick the runtime your team already runs; measured correctly, both add less than 60 ms at p99 to a first token that takes the model 300 ms or more. Above that, .NET's multi-core process keeps p99 under 75 ms where a single Node process triples, and Node needs `cluster` and the memory that comes with it.
+## .NET against Node as streams grow
 
-Either way, put a TTFT panel on the dashboard measured from a synthetic client outside the cluster. Both bad variants above shipped to a staging environment and passed every existing throughput and error-rate check; the only metric that caught them was the one users feel.
+![Bar charts of added time to first token at p99 for 100, 500 and 1,000 open streams: .NET 10 adds 25, 33 and 57 ms, Node 22 with node:http 41, 97 and 277 ms, and Node 22 with fetch 56, 127 and 216 ms](/assets/img/posts/performance/llm-streaming-ttft-vs-concurrency.webp){: width="1200" height="828" }
+_Median of nine rounds, one process per proxy._
+
+| Streams | .NET 10 | Node `http` | Node `fetch` |
+| --- | ---: | ---: | ---: |
+| 100, p50 | 1.9 ms | 1.6 ms | 2.3 ms |
+| 100, p99 | 25 ms | 41 ms | 56 ms |
+| 500, p50 | 3.1 ms | 8.5 ms | 21 ms |
+| 500, p99 | 33 ms | 97 ms | 127 ms |
+| 1,000, p50 | 4.4 ms | 56 ms | 88 ms |
+| 1,000, p99 | 57 ms | 277 ms | 216 ms |
+
+- **At 100 streams the medians are equal** for any practical purpose. Node's tail was longer in most rounds.
+- **At 500 and 1,000 streams .NET added less in all nine rounds**, at p50 and at p99, against both Node versions.
+- **`node:http` had the lower median than `fetch` at 500 streams in all nine rounds.** Their p99 values changed places between rounds, so I would not choose on the tail.
+
+Node runs its JavaScript on one thread, while .NET spreads requests over its thread pool. That fits the result, but I did not profile either proxy.
+
+Four Node workers under `cluster` cut the `fetch` median at 1,000 streams from 88 ms to 21 ms, and were faster in every round. The p99 did not improve reliably: it was lower in five rounds of nine. Memory rose from 349 MB to 766 MB. The .NET proxy used 392 MB at that level.
+
+## What to do with this
+
+1. **Check the relay before you compare runtimes.** Buffering cost up to 1.8 s. Changing the runtime moved the median by less than 0.1 s.
+2. **Measure TTFT from the client.** Time the first event there. A total-duration metric looks normal when a proxy buffers.
+3. **Below a few hundred streams per process, keep the runtime your team knows.** The median difference at 500 streams was 5 to 18 ms, small beside a model's own first-token time.
+4. **Near 1,000 streams on one process, test your own load.** This is where a single Node process fell behind here.
+
+## Reproduce it
+
+```bash
+python3 scripts/llm-ttft-proxy/run.py /tmp/llm-ttft-proxy 9
+python3 scripts/llm-ttft-proxy/summarise.py /tmp/llm-ttft-proxy
+```
+
+It needs Go, a .NET 10 SDK and Node 22. [The tables](https://github.com/lamplitlabs/blog/blob/main/scripts/data/llm-ttft-proxy/tables.txt) hold every median, range and per-round comparison.
+
+- **Machine:** Apple M2 Pro with 12 cores, macOS 27.0.1, .NET 10.0.10, Node 22.18.0, Go 1.27.5.
+- **Runs:** nine rounds in rotating order, each with a fresh proxy, a 6 s warm-up and a 12 s measured window.
+- **Noise:** the load average before a run had a median of 24 on 12 cores, and the job ran at low priority (nice 10). The tails contain that noise, and an idle server should do better.
+- **The harness itself:** with no proxy, the client saw the first event after 0.2 ms at the median and 19 ms at p99 with 1,000 streams.
+- **Errors:** 3 failed requests in all measured windows together, one each in three different variants.
+- **Not covered:** a real model, TLS, a network between the parts, or a reverse proxy in front. A reverse proxy can buffer as well, so check yours.
 
 ## Related
 
-- [Streaming Azure OpenAI Responses in .NET](/posts/streaming-azure-openai-responses-dotnet/) - the .NET streaming code this post measures, including the `IAsyncEnumerable` handler.
-- [.NET 9 vs Node 22 as an LLM API Gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) - how to choose between the same two runtimes on throughput, added latency and memory. Its figures are unpublished data.
+- [Streaming Azure OpenAI Responses in .NET](/posts/streaming-azure-openai-responses-dotnet/) - how to call and relay a streamed answer in .NET, including an `IAsyncEnumerable` handler.
+- [.NET 9 vs Node 22 as an LLM API Gateway](/posts/dotnet-vs-node-llm-gateway-throughput/) - how to choose between .NET and Node on throughput, added latency and memory. Its figures are unpublished data.
 - [vLLM vs TGI vs TensorRT-LLM Serving Latency](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the model servers whose TTFT the proxy overhead here sits on top of. Its figures are unpublished data.
 - [gRPC Server-Streaming vs REST Long-Polling Latency on .NET 8](/posts/grpc-server-streaming-vs-rest-long-polling-latency-dotnet/) - the transport choice behind SSE.

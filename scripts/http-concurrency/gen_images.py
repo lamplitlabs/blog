@@ -43,7 +43,7 @@ def header(path, title, sub, bars, unit, foot):
 
 
 def chart(path, title, sub, panels):
-    """Panels of horizontal bars; each panel has its own scale."""
+    """Panels of horizontal bars; panels with the same unit share one scale."""
     fg, muted = (26, 26, 26), (85, 85, 85)
     n = sum(len(b) for _, b, _ in panels)
     h = 130 + 58 * len(panels) + 56 * n + 20
@@ -54,7 +54,7 @@ def chart(path, title, sub, panels):
     for head, bars, unit in panels:
         c.text(40, y + 36, head, 26, fg, BOLD)
         y += 58
-        top = max(v for _, v, _ in bars)
+        top = max(v for _, group, u in panels if u == unit for _, v, _ in group)
         for name, value, colour in bars:
             c.text(40, y + 34, name, 25, fg)
             c.rect((430, y + 8, 430 + max(value / top * 560, 3), y + 44), colour, what=f"bar {name}")

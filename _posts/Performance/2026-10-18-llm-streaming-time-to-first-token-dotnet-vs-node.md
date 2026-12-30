@@ -57,14 +57,24 @@ Switching the upstream read from `StreamReader` to `PipeReader` took another 9 m
 The correct shape is the one Node makes easy:
 
 ```ts
+import { once } from "node:events";
+
+const clientGone = new AbortController();
+res.once("close", () => clientGone.abort());
+
 const upstream = await fetch(url, { method: "POST", body, headers, dispatcher });
 res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache" });
 res.flushHeaders();
 for await (const chunk of upstream.body!) {
-  res.write(chunk);           // http.ServerResponse does not buffer across writes
+  if (!res.write(chunk)) {    // false: too much is waiting for this client
+    await once(res, "drain", { signal: clientGone.signal }).catch(() => {});
+    if (res.destroyed) break; // the client left, so stop reading upstream
+  }
 }
 res.end();
 ```
+
+`res.write` never blocks. When the client reads more slowly than the model writes, Node keeps the unsent chunks in memory, and a loop that ignores the return value lets that queue grow until the response ends. `false` means the queue has passed its high-water mark (64 KiB by default on Node 22), and `drain` fires once it is empty. The `close` handler is there because `drain` never fires for a client that has disconnected: without it, the loop would wait forever. The wait does not delay the first token, because a new response has nothing queued.
 
 `res.flushHeaders()` matters: without it, the status line and headers wait for the first `res.write`, which costs nothing here but means a client that times out on headers sees the model's full TTFT before it sees a 200.
 

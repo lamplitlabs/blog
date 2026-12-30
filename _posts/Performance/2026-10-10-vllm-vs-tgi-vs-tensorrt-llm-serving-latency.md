@@ -116,5 +116,5 @@ Watch the prefix cache between runs. [vLLM's benchmark guide](https://github.com
 ## Related
 
 - [Enterprise AI: Cost and Latency SLOs for LLM Workloads](/posts/enterprise-ai-llm-cost-latency-slos-production/) - how to turn latency and cost targets into alerts.
-- [Enterprise AI: Azure OpenAI PTU vs Pay-as-you-go Under Sustained Load](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) - the managed alternative to self-hosting.
+- [Enterprise AI: Azure OpenAI PTU vs Pay-as-you-go](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) - the managed alternative to self-hosting. Its costs are estimates and its latency figures are unpublished data.
 - [Enterprise AI: Model Routing with Azure OpenAI and APIM](/posts/enterprise-ai-model-routing-azure-openai-apim/) - the layer that lets you swap one of these servers in behind an existing endpoint.

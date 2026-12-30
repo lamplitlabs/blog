@@ -19,7 +19,7 @@ This post is the spreadsheet, plus a load test. One real internal workload, pric
 
 ## The workload
 
-The same back-office document-processing service from the PTU post, one quarter later, after the team moved the bulk of the traffic from `gpt-4o` to `gpt-4o-mini` with the [cheap-model-first routing]({% post_url AI/2026-10-02-enterprise-ai-model-routing-azure-openai-apim %}).
+The same back-office document-processing service from the PTU post (whose workload and latency figures are unpublished data, and whose costs are estimates), one quarter later, after the team moved the bulk of the traffic from `gpt-4o` to `gpt-4o-mini` with the [cheap-model-first routing]({% post_url AI/2026-10-02-enterprise-ai-model-routing-azure-openai-apim %}).
 
 - Average **60 requests/min**, 24x7; business-hours peak **9 req/s** (540/min).
 - **800 input tokens** and **200 output tokens** per request on average, measured with the token counter from the [token counting post]({% post_url AI/2026-09-29-azure-openai-token-counting-cost-dotnet %}).
@@ -119,7 +119,7 @@ Stay on Azure OpenAI `gpt-4o-mini` behind APIM for this service, keep the cost d
 
 ## Related
 
-- [Enterprise AI: Azure OpenAI Provisioned Throughput (PTU) vs Pay-as-you-go - Cost and Latency Under Sustained Load](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) - the same workload a quarter earlier, priced across the managed-service options.
+- [Enterprise AI: Azure OpenAI Provisioned Throughput (PTU) vs Pay-as-you-go - Estimated Cost and Unpublished Latency Figures](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) - an example workload priced across the managed-service options. Its costs are estimates and its latency figures are unpublished data.
 - [Enterprise AI: Model Routing for Azure OpenAI - Cheap Model First, Escalate Only When Needed](/posts/enterprise-ai-model-routing-azure-openai-apim/) - how the workload got from gpt-4o to gpt-4o-mini in the first place.
 - [Enterprise AI: Cost and Latency SLOs for LLM Workloads - Burn-Rate Alerts for Azure OpenAI in Production](/posts/enterprise-ai-llm-cost-latency-slos-production/) - where the 3 s p95 target came from.
 - [Counting Tokens and Controlling Azure OpenAI Cost in .NET](/posts/azure-openai-token-counting-cost-dotnet/) - how the 800/200 token averages were measured.

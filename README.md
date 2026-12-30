@@ -70,6 +70,13 @@ included) and prints one summary line per check:
   `description:` or its description is outside 50-160 characters. When all posts
   pass it prints `description-coverage: all <total> posts have a front-matter
   description of 50-160 characters (...)`.
+- `measured-claims-backed`: the build **fails** if a post claims a measurement of
+  its own ("Measured" in the title or description, "we measured", "we ran",
+  "I ran") but neither names a harness folder that exists here
+  (`scripts/<dir>`) nor carries the label "unpublished data", for example
+  `> **Note, <date>.** The figures in this post are unpublished data.` Figures
+  measured by someone else do not count. `MEASURED_CLAIM_GRANDFATHERED` in
+  `tools/test.sh` holds the older posts that still fail; it only shrinks.
 - `image-coverage`: reports posts without an image (front-matter `image:`,
   Markdown `![` or `<img`). Prints
   `image-coverage: <count>/<total> posts without image (...)` followed by the

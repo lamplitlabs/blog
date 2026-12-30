@@ -110,7 +110,7 @@ The build went from 7.4 to 8.8 s to 3.2 to 4.5 s, and the output is the same: `d
 
 Three to four seconds per build is not dramatic on its own. It compounds: the site's test script builds once, every local preview builds once, and GitHub Pages builds on every push. More to the point, the 4.4 s floor with the plugin removed says the remaining time is Liquid rendering of 432 pages, which the profile does see and which can be attacked separately. The lesson is the one every profiling post ends up with: the profiler's blind spot is where the time hides, and anything that forks a process per item in a loop is the first place to look.
 
-This is the same shape as the [pgvector vs Qdrant](/posts/pgvector-vs-qdrant-vector-search-latency/) finding where per-query connection setup dominated the measured latency, and the [HybridCache](/posts/dotnet-cache-latency-memory-vs-redis-hybridcache/) post where the network round trip, not the lookup, set the floor. Batch the round trips and the real cost shows up.
+This is the same shape as the [HybridCache](/posts/dotnet-cache-latency-memory-vs-redis-hybridcache/) post where the network round trip, not the lookup, set the floor. Batch the round trips and the real cost shows up.
 
 ## Decision
 
@@ -122,4 +122,4 @@ This is the same shape as the [pgvector vs Qdrant](/posts/pgvector-vs-qdrant-vec
 
 - [Go vs Rust as a GC-sensitive AI inference gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/)
 - [.NET cache latency: memory vs Redis vs HybridCache](/posts/dotnet-cache-latency-memory-vs-redis-hybridcache/)
-- [pgvector vs Qdrant vector search latency](/posts/pgvector-vs-qdrant-vector-search-latency/)
+- [pgvector vs Qdrant vector search latency](/posts/pgvector-vs-qdrant-vector-search-latency/) (its figures are unpublished data)

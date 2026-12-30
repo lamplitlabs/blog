@@ -1059,8 +1059,6 @@ check_measured_claims_backed() {
     # stop two deletions from conflicting.
     _posts/Performance/2026-10-18-llm-streaming-time-to-first-token-dotnet-vs-node.md
 
-    _posts/Performance/2026-10-09-pgvector-vs-qdrant-vector-search-latency.md
-
     _posts/Performance/2026-10-01-java-virtual-threads-vs-dotnet-async-throughput.md
 
     _posts/Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput.md

@@ -1031,6 +1031,255 @@ check_header_not_inline_body_image() {
   fi
 }
 
+# Fail when a post claims a measurement of its own but gives a reader nothing to
+# check it with. A claim is the word "measured" in the title or description, or
+# in the body a capitalised "Measured" (a heading, a table head, "Measured on
+# ...") or "we/I measured" and "we/I ran". It is backed when the post names a
+# harness folder that exists in this tree (scripts/<dir>; for scripts/data the
+# named file must exist), or when it carries the label "unpublished data" in
+# its description, in a "> **Note, ...**" block, or in a paragraph that says
+# "this post". The same words beside a link to another post label that post, not
+# this one, so they do not count.
+#
+# Not claims: a lower-case "measured" elsewhere in the body ("their team
+# measured", "as measured by X"), "measured by", "not measured", "not a
+# benchmark I ran", "we ran into", quoted text, block quotes, link and image
+# text, fenced code and inline code, and a sentence that only points to the post
+# with the numbers ("when I measured that rule (link), ..."). "We ran" counts
+# when its sentence names a test or a number, or the post gives figures with
+# units.
+#
+# MEASURED_CLAIM_GRANDFATHERED lists the posts that already failed on
+# 2026-12-30; the list only shrinks: back or label the post and delete the line
+# (a note names entries that pass now). Any other post fails.
+check_measured_claims_backed() {
+  # Blank lines and lines starting with # are skipped.
+  local MEASURED_CLAIM_GRANDFATHERED="
+    # Next to be backed or labelled, one commit each. Keep the blank lines: they
+    # stop two deletions from conflicting.
+    _posts/Performance/2026-10-18-llm-streaming-time-to-first-token-dotnet-vs-node.md
+
+    _posts/Performance/2026-10-09-pgvector-vs-qdrant-vector-search-latency.md
+
+    _posts/Performance/2026-10-01-java-virtual-threads-vs-dotnet-async-throughput.md
+
+    _posts/Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput.md
+
+    _posts/Performance/2026-10-07-grpc-server-streaming-vs-rest-long-polling-latency-dotnet.md
+
+    _posts/Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput.md
+
+    _posts/AI/2026-10-08-enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load.md
+
+    # The rest, sorted.
+    _posts/AI/2026-10-01-llm-test-generation-mutation-testing-dotnet.md
+    _posts/AI/2026-10-04-rag-vs-fine-tuning-enterprise-internal-copilot.md
+    _posts/AI/2026-10-08-ai-sdlc-code-review-agent-metrics.md
+    _posts/AI/2026-10-08-ai-sdlc-human-vs-agent-pr-review-test-coverage-quality.md
+    _posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
+    _posts/AI/2026-10-09-real-cost-of-ai-automation.md
+    _posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
+    _posts/AI/2026-10-11-ai-sdlc-prompt-injection-defences-for-coding-agents.md
+    _posts/AI/2026-10-12-ai-sdlc-dotnet-framework-to-dotnet8-migration-coding-agent.md
+    _posts/AI/2026-10-13-ai-sdlc-practices.md
+    _posts/AI/2026-10-16-lamplit-tools-d365-walkthrough.md
+    _posts/AI/2026-10-18-ai-sdlc-agents-md-instruction-files-coding-agents-actually-follow.md
+    _posts/AI/2026-10-18-ai-sdlc-cost-per-merged-pr-coding-agent-token-budgets.md
+    _posts/AI/2026-10-18-enterprise-ai-shadow-ai-llm-usage-register-governance.md
+    _posts/AI/2026-10-21-enterprise-ai-client-side-rate-limiting-azure-openai-429-storms.md
+    _posts/AI/2026-10-28-quantization-gguf-vs-awq-vs-gptq-quality-latency.md
+    _posts/Languages/2026-10-02-typescript-vs-kotlin-backend-services.md
+    _posts/Languages/2026-10-06-python-vs-typescript-internal-cli-tool.md
+    _posts/Languages/2026-10-08-swift-vs-rust-data-cli.md
+    _posts/Languages/2026-10-10-go-vs-nodejs-json-api.md
+    _posts/Languages/2026-10-11-java-vs-kotlin-spring-boot-microservice.md
+    _posts/Languages/2026-10-11-rust-vs-python-ai-inference-microservice.md
+    _posts/Languages/2026-10-14-typescript-vs-go-vs-rust-for-llm-tooling.md
+    _posts/Languages/2026-10-16-rust-ownership-for-dotnet-developers.md
+    _posts/Languages/2026-10-21-rust-vs-go-error-handling-ai-agent-tool-calls.md
+    _posts/Languages/2026-10-22-go-context-cancellation-llm-streaming-agents.md
+    _posts/Languages/2026-10-25-go-llm-gateway-hedged-requests-load-shedding.md
+    _posts/Languages/2026-10-26-go-pprof-alloc-space-escape-analysis.md
+    _posts/Languages/2026-10-31-go-pprof-profiling-guide-cpu-goroutine-mutex.md
+    _posts/OData/2026-10-08-odata-batch-requests-dotnet-one-round-trip.md
+    _posts/OData/2026-10-09-odata-paging-strategies-large-d365-datasets-dotnet.md
+    _posts/OData/2026-10-10-odata-bulk-writes-d365-dotnet-throttling.md
+    _posts/Performance/2026-09-30-dotnet-cache-latency-memory-vs-redis-hybridcache.md
+    _posts/Performance/2026-10-03-regex-engine-performance-rust-go-dotnet-node.md
+    _posts/Performance/2026-10-04-node-vs-deno-vs-bun-http-performance.md
+    _posts/Performance/2026-10-05-ef-core-query-performance-dotnet.md
+    _posts/Performance/2026-10-06-grpc-vs-rest-json-performance-dotnet-go.md
+    _posts/Performance/2026-10-07-python-vs-rust-hot-loop-performance.md
+    _posts/Performance/2026-10-08-postgres-driver-latency-pg-vs-prisma-vs-drizzle.md
+    _posts/Performance/2026-10-09-cosmos-db-sdk-serialization-cost-dotnet.md
+    _posts/Performance/2026-10-15-embedding-throughput-dotnet-vs-python-vs-go-batch-sizes.md
+    _posts/Performance/2026-10-21-rust-mimalloc-vs-glibc-malloc.md
+    _posts/Performance/2026-10-22-go-sync-pool-http-p99-live-handler.md
+    _posts/Performance/2026-10-22-go-sync-pool-vs-allocation-benchmark.md
+    _posts/Performance/2026-10-22-rust-small-string-optimization-llm-tokenizer-sidecar.md
+    _posts/Performance/2026-10-24-rust-lto-codegen-units-release-profile.md
+    _posts/Performance/2026-10-29-rust-flamegraph-llm-token-batcher-allocation-reduction.md
+"
+  local scan
+  scan="$(for f in $_posts; do
+    awk "$_AWK_STRIP_CODE"'
+      # The words the post says itself: code, quoted text, images and link text
+      # (titles of other posts carry "Measured") are blanked. A link to another
+      # post leaves the marker <POST>.
+      function own_words(s,   out, t) {
+        s = strip_code_spans(s)
+        gsub(/\]\([^)]*(\/posts\/|post_url)[^)]*\)/, "](<POST>)", s)
+        out = ""
+        while (match(s, /!?\[[^]]*\](\([^)]*\)|\[[^]]*\])/)) {
+          t = substr(s, RSTART, RLENGTH)
+          out = out substr(s, 1, RSTART - 1) (t ~ /<POST>/ ? " <POST> " : " ")
+          s = substr(s, RSTART + RLENGTH)
+        }
+        s = out s
+        gsub(/“|”/, "\"", s); gsub(/’/, "\x27", s)
+        gsub(/"[^"]*"/, " ", s)
+        gsub(/[*_]/, "", s)
+        gsub(/[[:space:]]+/, " ", s)
+        return " " s " "
+      }
+      # Text up to the end of the first sentence.
+      function sentence(s) {
+        if (match(s, /[.!?:;]([[:space:])]|$)/)) return substr(s, 1, RSTART)
+        return s
+      }
+      # The unfinished sentence at the end of s.
+      function sentence_start(s) {
+        while (match(s, /[.!?:;][[:space:])]/)) s = substr(s, RSTART + RLENGTH)
+        return s
+      }
+      function claim(why) {
+        if (first == "") { gsub(/[[:space:]]+/, " ", why); sub(/^ /, "", why); first = substr(why, 1, 110) }
+      }
+      function scan_meta(   s) {
+        if (key == "description" && tolower(val) ~ /unpublished data/) label = 1
+        s = " " tolower(val) " "
+        gsub(/(not|never|nobody|nor|than|be|as) measured/, " ", s)
+        gsub(/measured by[^a-z0-9]/, " ", s)
+        gsub(/[^a-z0-9](they|their [a-z]+|authors|researchers|study|paper|survey) measured/, " ", s)
+        if (key != "" && (s ~ /[^a-z0-9-]measured[^a-z0-9]/ || s ~ /[^a-z0-9](we|i) ran[^a-z0-9]/)) claim(key ": " val)
+        key = val = ""
+      }
+      function scan_para(   s, m, before, rest) {
+        if (para == "") return
+        s = own_words(para); para = ""
+        if (tolower(s) ~ /unpublished data/ && tolower(s) ~ /this post/ && s !~ /<POST>/) label = 1
+        if (s ~ FIGURE) figures = 1
+        m = s; gsub(/[^A-Za-z0-9-]Measured by[^A-Za-z0-9]/, " ", m)
+        if (match(m, /[^A-Za-z0-9-]Measured[^A-Za-z0-9]/)) claim(substr(m, RSTART + 1))
+        while (match(s, OWN)) {
+          # Cut s first: the helpers call match() and reset RSTART.
+          m = substr(s, RSTART + 1, RLENGTH - 2)
+          before = substr(s, 1, RSTART)
+          s = substr(s, RSTART + RLENGTH - 1)
+          before = sentence_start(before)
+          rest = sentence(s)
+          if (rest ~ /<POST>/ && tolower(before) ~ /(what|when|numbers?|figures?|results?) $/) continue
+          if (m !~ /ran$/) { claim(m rest); continue }
+          if (rest ~ /^ (into|out|over|short|up|through) /) continue
+          if (before ~ /(^| )(not|no|never) [^,;]*$/) continue
+          if (tolower(before rest) ~ /benchmark|test|experiment|measur|request|[0-9]/) claim(m rest)
+          else if (ran == "") ran = m rest
+        }
+      }
+      function scan_quote() {
+        if (tolower(quote) ~ /unpublished data/) label = 1
+        quote = ""
+      }
+      BEGIN {
+        OWN = "[^A-Za-z0-9]([Ww]e|I)( have|\x27ve)?( also| then| first| only| actually| just| each| even| again)? (re-?)?(measured|ran)[^A-Za-z0-9]"
+        FIGURE = "[0-9] ?(%|ms|us|ns|s|x|[kKMG]i?B|req/s|rps|seconds?|minutes?|hours?|days?|weeks?)[^A-Za-z0-9]"
+      }
+      { sub(/\r$/, "") }
+      /^---[[:space:]]*$/ && fm < 2 { scan_meta(); fm++; next }
+      fm == 1 {
+        # A folded value goes on over indented lines.
+        if ($0 ~ /^[[:space:]]/) { if (key != "") val = val " " $0; next }
+        scan_meta()
+        if ($0 ~ /^(title|description):/) {
+          key = $0; sub(/:.*/, "", key)
+          val = $0; sub(/^[a-z]+:[[:space:]]*/, "", val)
+        }
+        next
+      }
+      fm != 2 { next }
+      /^[[:space:]]*(```|~~~)/ { fence = !fence; scan_para(); scan_quote(); next }
+      fence { next }
+      /^[[:space:]]*>/ { scan_para(); sub(/^[[:space:]]*>/, ""); quote = quote " " $0; next }
+      { scan_quote() }
+      /^[[:space:]]*$/ { scan_para(); next }
+      # A heading, list item, table row or image starts a paragraph of its own.
+      /^[[:space:]]*([-*+][[:space:]]|[0-9]+\.[[:space:]]|#|\||!\[)/ { scan_para() }
+      { para = para " " $0 }
+      /^[[:space:]]*#/ { scan_para() }
+      END {
+        scan_para(); scan_quote()
+        if (ran != "" && figures) claim(ran)
+        if (first != "") print (label ? "LABEL" : "CLAIM") "\t" FILENAME "\t" first
+      }
+    ' "$f"
+  done)"
+  local kind post why refs ref dir report=""
+  while IFS=$'\t' read -r kind post why; do
+    [[ -n $kind ]] || continue
+    if [[ $kind == CLAIM ]]; then
+      # Paths of another repository or folder (x/scripts/y) are not ours; the
+      # blog/ checkout and its GitHub URLs are.
+      refs="$(sed -E 's#(^|[^A-Za-z0-9_-])((https://github\.com/)?lamplitlabs/)?blog/((blob|tree)/main/)?scripts/#\1 scripts/#g' "$post" |
+        { grep -oE '(^|[^A-Za-z0-9_./-])/?(\./)?scripts/[A-Za-z0-9_][A-Za-z0-9_./-]*' || true; } |
+        sed -E 's#^.*scripts/#scripts/#; s#[./]+$##' | sort -u)"
+      for ref in $refs; do
+        dir="${ref#scripts/}"
+        dir="scripts/${dir%%/*}"
+        if [[ $dir == scripts/data ]]; then
+          [[ $ref == scripts/data/?* && -e $ref ]] || continue
+        elif [[ ! -d $dir ]]; then
+          continue
+        fi
+        kind=HARNESS
+        break
+      done
+    fi
+    report+="$kind"$'\t'"$post"$'\t'"$why"$'\n'
+  done <<<"$scan"
+  report="$(printf '%s' "$report" | MEASURED_CLAIM_GRANDFATHERED="$MEASURED_CLAIM_GRANDFATHERED" awk -F '\t' '
+    BEGIN {
+      n = split(ENVIRON["MEASURED_CLAIM_GRANDFATHERED"], list, "\n")
+      for (i = 1; i <= n; i++) {
+        g = list[i]; gsub(/^[[:space:]]+|[[:space:]]+$/, "", g)
+        if (g != "" && g !~ /^#/) keep[g] = 1
+      }
+    }
+    { total++; count[$1]++; seen[$2] = $1 }
+    $1 != "CLAIM" { next }
+    $2 in keep { held++; next }
+    { print "BAD\t" $2 " -> " $3 }
+    END {
+      for (g in keep) if (seen[g] != "CLAIM") print "STALE\t" g
+      printf "SUM\t%d\t%d\t%d\t%d\t%d\n", count["CLAIM"], total, held, count["HARNESS"], count["LABEL"]
+    }
+  ')"
+  local bad stale sum
+  bad="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "BAD" { print $2 }')"
+  stale="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "STALE" { print $2 }' | sort)"
+  sum="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "SUM" { print $2 "/" $3 " posts that claim their own measurement have no harness and no label, " $4 " of them grandfathered (" $5 " name a harness, " $6 " are labelled)" }')"
+  echo "measured-claims-backed: $sum (rule: a post that says it measured or ran something names an existing scripts/<dir> or carries the \"unpublished data\" label)"
+  if [[ -n $stale ]]; then
+    echo "note: grandfathered post(s) that now pass or are gone; delete them from MEASURED_CLAIM_GRANDFATHERED in tools/test.sh:" >&2
+    printf '       %s\n' $stale >&2
+  fi
+  if [[ -n $bad ]]; then
+    echo "error: $(printf '%s\n' "$bad" | grep -c .) post(s) claim their own measurement with nothing a reader can check:" >&2
+    printf '%s\n' "$bad" | sed 's/^/       /' >&2
+    echo "       Commit the harness and name its folder (scripts/<dir>) in the post, or put a note under the front matter: \"> **Note, <date>.** The figures in this post are unpublished data. ...\". If the figures are someone else's, say whose they are." >&2
+    exit 1
+  fi
+}
+
 # Fail when a post has no front-matter `description:` key. jekyll-seo-tag and the
 # Atom feed fall back to the generic site description otherwise, so every post
 # would show the same search snippet. Same rule as
@@ -1711,6 +1960,7 @@ main() {
   report_image_link_coverage
   check_header_aspect_ratio
   check_header_not_inline_body_image
+  check_measured_claims_backed
   report_alt_coverage
   report_body_image_coverage
   check_body_image_alt_length

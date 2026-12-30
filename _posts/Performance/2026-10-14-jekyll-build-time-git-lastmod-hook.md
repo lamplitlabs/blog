@@ -11,7 +11,7 @@ image:
   alt: "Three summary cards for the Jekyll build of this blog: 8.0 seconds as-is, 4.4 seconds without the last-modified hook, 3.3 seconds with the hook batched into a single git log call"
 ---
 
-Most Performance posts here measure other systems: the [Go vs Rust inference gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/), cache layers, vector databases. This one measures the blog's own build, because an eight-second `bundle exec jekyll build` for 139 Markdown posts felt wrong, and the number showed up on every run of the test script and every preview while writing a post.
+Most Performance posts here are about other systems: the [Go vs Rust inference gateway](/posts/go-vs-rust-ai-inference-gateway-latency-memory/), cache layers, vector databases. This one measures the blog's own build, because an eight-second `bundle exec jekyll build` for 139 Markdown posts felt wrong, and the number showed up on every run of the test script and every preview while writing a post.
 
 The usual suspects for a slow Jekyll build are Liquid-heavy layouts, Sass, and the feed. All three are in the profile below and together they do not explain the time. What does is a 14-line plugin that nobody had looked at since it was added.
 

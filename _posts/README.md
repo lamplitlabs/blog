@@ -16,7 +16,7 @@ fails the build when `categories:` does not include the lowercased folder name.
 | --- | --- | --- | --- |
 | **AI SDLC** | `_posts/AI/` | Coding agents in the development lifecycle: gates, hand-off points, review, test generation, migrations, debugging. Title prefix `AI SDLC:`. | `AI/2026-10-12-ai-sdlc-gating-ai-coding-agent-pull-requests-before-merge.md` |
 | **Enterprise AI** | `_posts/AI/` | Running Azure OpenAI in production: APIM, quotas, cost, observability, governance, data residency, RAG vs fine-tuning. Title prefix `Enterprise AI:`. | `AI/2026-10-12-enterprise-ai-azure-openai-data-residency-compliance-checklist.md` |
-| **Performance** | `_posts/Performance/` | Measured comparisons with numbers: .NET, Go, Rust, Java, Node, databases, vector stores, LLM serving. | `Performance/2026-10-12-go-vs-rust-ai-inference-gateway-latency-memory.md` |
+| **Performance** | `_posts/Performance/` | Measured comparisons with numbers: .NET, Go, Rust, Java, Node, databases, vector stores, LLM serving. | `Performance/2026-12-01-go-false-sharing-cache-line-padding-measured.md` |
 | **Own products** | `_posts/AI/` (tools) or `_posts/Automation/` (pipeline) | A walkthrough of one tool on `tools.lamplitlabs.com` (token counter, text chunker, schema builder, ...) or of this blog's own publishing pipeline, with screenshots of the product. | `AI/2026-10-12-token-counter-checking-prompt-size-and-context-window-fit.md` |
 
 Programming-language comparisons go under `_posts/Languages/` and count as

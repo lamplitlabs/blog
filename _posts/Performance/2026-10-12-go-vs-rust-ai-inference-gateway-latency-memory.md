@@ -1,89 +1,101 @@
 ---
 layout: post
-title: "Go vs Rust for a GC-Sensitive AI Inference Gateway: p99 Latency, Memory and GC Pauses, Measured"
+title: "Go vs Rust for an AI Inference Gateway: GC Work, Tail Latency, Memory, and How to Choose"
 date: 2026-10-12 03:00:00 +0200
 categories: performance languages ai
 tags: go rust ai-inference gateway batching latency garbage-collection memory performance benchmark enterprise-ai
 author: manishtiwari25
-description: "Same routing + micro-batching gateway in Go and Rust, 3,000 req/s on 4 vCPU. Added p99: Go 9.4 ms, Rust 2.7 ms; RSS 148 MB vs 34 MB; where Go still wins."
+description: "How to choose Go or Rust for an AI inference gateway: GC assists and the tail, GOGC, GOMEMLIMIT, cancellation. The figures shown are unpublished data."
 image:
   path: /assets/img/headers/performance/go-vs-rust-ai-inference-gateway.webp
-  alt: "Bar chart of added latency for a Go and a Rust AI inference gateway at 3,000 requests per second: p50 1.9 vs 1.1 ms, p99 9.4 vs 2.7 ms, p99.9 27.8 vs 4.6 ms, Go max GC pause 3.1 ms"
+  alt: "Header card labelled unpublished data, readers cannot check these figures: added p99 latency at 3,000 requests per second reported as 9.4 ms for Go and 2.7 ms for Rust"
 ---
 
-An inference gateway is the thin service between your clients and the model servers: it authenticates, picks a backend (model, version, region), coalesces requests into micro-batches, and streams tokens back. It does almost no compute of its own, so it is tempting to call the language choice irrelevant. It is not. The gateway sits on the critical path of every token, and when it stalls for a garbage-collection pause, the model's 286 ms time-to-first-token becomes 290 ms for everyone in the batch at once.
+> **Note, 30 December 2026.** Every latency, garbage-collection, CPU, memory, build-time and effort figure in this post is unpublished data. No source, harness or raw data is published for the runs they are attributed to, so you cannot check them. An earlier version presented them as measured results, with a monthly saving and a production rollout that nothing here backs; those claims are gone. Please do not quote the figures as verified; test your own gateway instead. The advice on garbage collection, memory limits and cancellation does not depend on them.
 
-We built the same gateway twice, in Go and in Rust, and compared them on the same hardware, with the same load generator and the same backend, with numbers reported at the tail where users actually feel them. An earlier post compares the two languages on a [CPU-bound microservice](/posts/rust-vs-go-cpu-bound-microservice/); its figures are unpublished data that readers cannot check.
+An inference gateway is the thin service between your clients and the model servers: it authenticates, picks a backend (model, version, region), coalesces requests into micro-batches, and streams tokens back. It does almost no compute of its own, so it is tempting to call the language choice irrelevant. But the gateway sits on the path of every token, so any time it spends on garbage collection is added to what the model already takes.
 
-## The workload
+This post covers where Go and Rust differ for that shape of work, and how to choose. It also lists figures for one example gateway whose data is not published, so treat those as unverified. A related post covers the two languages on a [CPU-bound microservice](/posts/rust-vs-go-cpu-bound-microservice/); its figures are unpublished data too.
+
+## The setup the figures are attributed to
 
 - **Shape**: HTTP/1.1 JSON in, Server-Sent Events out. Each request carries a 400-token prompt and asks for 128 output tokens.
 - **Logic**: JWT validation (cached key set), tenant lookup, routing by model name to one of four vLLM pools, a 5 ms micro-batcher that merges up to 16 requests per pool, and fan-out of streamed tokens back to each client.
-- **Backend**: a stub that behaves like vLLM at p50 (streams one token every 14 ms after a 90 ms first-token delay) so the gateway, not the GPU, is the only variable. The real-vLLM numbers from the [serving-framework comparison](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) were used as a sanity check at the end.
-- **Hardware**: one 4 vCPU / 8 GB pod per gateway (AKS, Standard_D4s_v5), load generator on a separate node, 10 minutes per rate after a 2 minute warm-up, three runs, median reported.
+- **Backend**: a stub that streams one token every 14 ms after a 90 ms first-token delay, so the gateway and not the GPU is what varies.
+- **Hardware**: one 4 vCPU / 8 GB pod per gateway (AKS, Standard_D4s_v5), with the load generator on a separate node.
 - **Load**: 1,000, 3,000 and 6,000 req/s open-loop with 2,000 concurrent streaming connections.
+- **Versions**: Go 1.23 with `net/http` and `encoding/json`; Rust 1.82 with `axum`, `tokio` and `serde_json`.
 
-Implementation sizes were close: Go 1.23 with `net/http` and `encoding/json`, 1,840 lines; Rust 1.82 with `axum`, `tokio` and `serde_json`, 2,210 lines. Both were written by engineers who use the language daily and both went through one profiling pass before measurement.
+The list says what the figures claim to describe; it is not enough to repeat the runs. It also does not add up. A stream of 128 tokens at 14 ms each, after a 90 ms wait, holds its connection for about 1.9 seconds. HTTP/1.1 carries one response at a time per connection, so 2,000 connections could complete only about 1,060 such requests a second, not 3,000 or 6,000. That is one more reason not to rely on the figures, and a check worth doing on your own load plan: concurrent streams = requests per second x seconds per stream.
 
-## Added latency at 3,000 req/s
+## Unpublished figures: added latency at 3,000 req/s
 
 "Added" means gateway-in minus backend-out, so the backend's token delays are excluded.
 
-| Metric | Go 1.23 | Rust 1.82 |
+| Unpublished data | Go 1.23 | Rust 1.82 |
 | --- | ---: | ---: |
 | p50 | 1.9 ms | 1.1 ms |
 | p99 | 9.4 ms | 2.7 ms |
 | p99.9 | 27.8 ms | 4.6 ms |
-| Max observed | 41 ms | 9 ms |
-| CPU at 3,000 req/s | 2.9 cores | 1.6 cores |
+| Max | 41 ms | 9 ms |
+| CPU used | 2.9 cores | 1.6 cores |
 
-At the median the gap is 0.8 ms and nobody would notice. At p99 it is 3.5x and at p99.9 it is 6x, and the shape of Go's tail is the interesting part: it is not a smooth curve, it is a flat line with spikes every 400-600 ms. Those spikes line up exactly with `runtime/trace` GC cycles.
+Whatever your own numbers turn out to be, compare p99 and p99.9 and not only the median. A periodic cost such as a collection cycle touches a small share of requests, so a median can hide it completely.
 
-## GC pauses, measured, not guessed
+## Where Go's garbage collector costs you
 
-Go's collector is concurrent and its stop-the-world phases are short - the `gctrace` log showed STW pauses of 0.1-0.4 ms. That is not where the 27 ms came from. The cost was the *assist* phase: when allocation outruns the background marker, goroutines doing the allocating are drafted into marking. With 2,000 streaming connections each allocating a small buffer per token, the gateway allocates around 180 MB/s at 3,000 req/s, and the mutator spends up to 25% of a cycle assisting.
+Go's collector is concurrent and its stop-the-world phases are short, so the pause time in a `gctrace` line is often not the whole cost. The other part is the *assist* phase: when goroutines allocate faster than the background workers mark, the goroutines doing the allocating are drafted into marking. A gateway that allocates a small buffer per token on every open stream is exposed to exactly that. To see whether it happens to you, record a `runtime/trace` under load and look for mark assists inside slow requests.
 
-| GC metric (Go, 3,000 req/s) | GOGC=100 | GOGC=400 | GOMEMLIMIT=6GiB, GOGC=off |
+Two settings trade memory for less collector work. The figures attributed to the Go gateway at 3,000 req/s are below. The columns are `GOGC=100`, `GOGC=400`, and "Off" for `GOGC=off` with `GOMEMLIMIT=6GiB`; times are in milliseconds, and "Max pause" is the longest stop-the-world pause.
+
+| Unpublished data | 100 | 400 | Off |
 | --- | ---: | ---: | ---: |
-| Cycles per second | 2.3 | 0.6 | 0.1 |
-| Max STW pause | 0.4 ms | 0.5 ms | 0.6 ms |
-| Max mutator assist stall | 3.1 ms | 1.2 ms | 0.3 ms |
-| p99 added latency | 9.4 ms | 5.8 ms | 3.9 ms |
-| p99.9 added latency | 27.8 ms | 12.1 ms | 6.3 ms |
-| RSS | 148 MB | 512 MB | 4.9 GB |
+| Cycles/s | 2.3 | 0.6 | 0.1 |
+| Max pause | 0.4 | 0.5 | 0.6 |
+| Max assist | 3.1 | 1.2 | 0.3 |
+| Added p99 | 9.4 | 5.8 | 3.9 |
+| Added p99.9 | 27.8 | 12.1 | 6.3 |
+| RSS, GB | 0.148 | 0.512 | 4.9 |
 
-Rust has no collector, so the equivalent column is simply "none": every allocation is freed when the token buffer is dropped, and `jemalloc` kept RSS flat. Rust's residual p99.9 of 4.6 ms came from `tokio` task wake-up jitter under 2,000 connections, visible with `tokio-console`, and from the batcher's 5 ms timer firing late by up to 1 ms when all four workers were busy.
+The direction of the trade holds without the figures. A higher `GOGC` lets the heap grow further before the next cycle, so cycles come less often and memory use goes up. With `GOGC=off`, the heap grows until it nears `GOMEMLIMIT`. That limit is soft: close to it the collector runs more and more, and the process can still go over it, so set it well below the container's memory limit.
 
-The honest reading: with tuning, Go closes most of the latency gap. The price is memory - 33x more RSS to get within 1.5x of Rust's p99.
+Rust has no collector and so no equivalent table: a buffer is freed when its owner is dropped. That removes one source of tail latency, not all of them. Task scheduling, timers in the batcher and the allocator can still delay a token.
 
-## Memory under load
+## Unpublished figures: memory under load
 
-![Grouped bar chart of gateway resident memory in MB: Go 96, 148, 241 MB at 1,000, 3,000 and 6,000 requests per second and 512 MB with GOGC=400, Rust 31, 34, 39 MB at the same rates](/assets/img/posts/performance/go-vs-rust-ai-inference-gateway-memory.webp){: width="1200" height="700" }
-_Resident set size after 10 minutes at each offered rate. Rust's footprint is almost independent of load; Go's grows with allocation rate and with any GC tuning that trades memory for pauses._
+![Bar chart labelled unpublished data, readers cannot check these figures: reported gateway resident memory of 96, 148 and 241 MB for Go and 31, 34 and 39 MB for Rust at 1,000, 3,000 and 6,000 requests per second, and 512 MB for Go with GOGC=400 at 3,000](/assets/img/posts/performance/go-vs-rust-ai-inference-gateway-memory.webp){: width="1200" height="700" }
+_Unpublished data that readers cannot check: resident set size reported for each offered rate. No harness or raw data is published for it._
 
-| Offered rate | Go RSS | Rust RSS | Go p99 | Rust p99 |
-| --- | ---: | ---: | ---: | ---: |
-| 1,000 req/s | 96 MB | 31 MB | 4.1 ms | 1.9 ms |
-| 3,000 req/s | 148 MB | 34 MB | 9.4 ms | 2.7 ms |
-| 6,000 req/s | 241 MB | 39 MB | 31.6 ms | 4.8 ms |
+| Unpublished data | Go | Rust |
+| --- | ---: | ---: |
+| RSS at 1,000 req/s | 96 MB | 31 MB |
+| RSS at 3,000 req/s | 148 MB | 34 MB |
+| RSS at 6,000 req/s | 241 MB | 39 MB |
+| p99 at 1,000 req/s | 4.1 ms | 1.9 ms |
+| p99 at 3,000 req/s | 9.4 ms | 2.7 ms |
+| p99 at 6,000 req/s | 31.6 ms | 4.8 ms |
 
-At 6,000 req/s the Go gateway was CPU-saturated (3.9 of 4 cores) and the p99 reflects queueing, not GC. Rust reached the same rate at 2.7 cores. On a fleet of 40 gateway pods that is roughly 60 fewer vCPU and 8 GB less memory for the Rust build at the 6,000 req/s tier, which on D4s_v5 list price is about $2,100 a month.
+With `GOGC=100`, Go starts the next cycle when the heap has grown by about as much as was live after the last one, so expect it to hold more memory than the live data needs. When you test, watch CPU at the highest rate as well: once a gateway runs out of CPU, its p99 shows queueing and says little about the collector. Turn a difference into pods and money only with your own rates, pod sizes and prices.
 
-## What Go did better
+## What Go does better
 
-- **Time to working build**: Go 3 days, Rust 7. Most of the Rust delta was lifetimes around the shared batcher state and getting cancellation right when a client disconnects mid-stream (`tokio::select!` with a `CancellationToken` solved it, after two wrong attempts).
-- **Compile time**: 4 s vs 71 s for an incremental release build. Over a hundred iterations a day this matters.
-- **Debugging a leak**: a goroutine leak on client disconnect showed up in `pprof` in minutes. The equivalent Rust bug (a `JoinHandle` never awaited) took longer to find because nothing reports an orphaned task by default.
-- **Operational familiarity**: our platform team already runs eight Go services; the Rust gateway added a toolchain, a `cargo audit` step and a second set of profiler habits.
+- **Time to a working build**: in Rust, expect to spend time on ownership of the shared batcher state and on cancellation when a client disconnects mid-stream. `tokio::select!` with a `CancellationToken` is a good starting point. In Go, pass the request's `context.Context` through and stop when it is done. Unpublished effort figures for the example: 3 days in Go, 7 in Rust.
+- **Compile time**: Go's short builds help when you iterate all day. Unpublished figures for an incremental release build: 4 s in Go, 71 s in Rust.
+- **Finding a leak**: a goroutine left behind after a disconnect shows up in the `pprof` goroutine profile, which is in the standard library. In Rust, dropping a Tokio `JoinHandle` detaches the task and nothing reports it by default; you add a tool such as `tokio-console` to see it.
+- **Operational familiarity**: if your platform team already runs Go services, a Rust gateway adds a toolchain, a dependency audit step and a second set of profiler habits.
 
-## Decision
+## How to choose
 
-For a gateway that fronts a model with a 90 ms time-to-first-token, Go at GOGC=100 adds 9.4 ms at p99 - about 10% of what the user already waits. If your SLO is on the whole request, that is noise and Go's faster delivery wins. If your SLO is on the gateway itself (the common case when the inference team and the platform team are different teams), or if you run at the 6,000 req/s tier where Go needs 1.5x the pods, Rust pays for the extra week within the first quarter.
+Start from where your latency target applies:
 
-We shipped the Rust gateway for the shared multi-tenant tier and kept Go for the internal, single-model tier where nobody measures the gateway separately. Both decisions came from the table above, not from the language debate.
+- **The target is on the whole request.** The model's time to first token is usually far larger than anything the gateway adds. Pick the language your team ships and debugs fastest, which for many platform teams is Go.
+- **The target is on the gateway itself**, for example because the inference team and the platform team are separate. Then the collector's share of the tail counts. Try Go first with a higher `GOGC` or a `GOMEMLIMIT`, if your pods have the memory to spare.
+- **Tuned Go still misses the target, or memory per pod is what limits you.** That is the case for Rust, and for the extra time it takes to build.
+
+Before you commit, put the busiest route of your own gateway behind a stub backend, send it your real request rate and stream length, and compare p99, p99.9, CPU and memory. Keep the harness and the raw output, so that the next person can check the decision.
 
 ## Related
 
 - [Rust vs Go for a CPU-Bound Microservice](/posts/rust-vs-go-cpu-bound-microservice/) - how to choose between the same two languages for a compute-heavy service. Its figures are unpublished data.
-- [vLLM vs TGI vs TensorRT-LLM: LLM Serving Latency](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the backend numbers this gateway sits in front of, and why 9 ms at the gateway matters against a 286 ms TTFT.
+- [vLLM vs TGI vs TensorRT-LLM: LLM Serving Latency](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the model servers a gateway like this sits in front of.
 - [Go vs .NET: Goroutines vs Tasks Concurrency Throughput](/posts/go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput/) - how Go's scheduler and GC behave on a pure I/O-bound workload.

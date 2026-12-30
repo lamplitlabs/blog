@@ -29,7 +29,7 @@ The Go program is `scripts/go-pgo/logroute` from the Go PGO post, unchanged. The
 
 The Go generator writes 1,000,000 seeded lines per config (143 MB each). Both programs read the same files and print the same checksum: `11463464160021572079` for api and `124650555801876366` for batch. All 12 builds in this post agree, so no build wins by doing less work.
 
-Rust starts ahead. The default release build runs **15.9% fewer instructions and 7.3% fewer cycles per line than Go** on api (18.4% and 12.6% on batch). That fits our earlier [Rust vs Go CPU-bound microservice](/posts/rust-vs-go-cpu-bound-microservice/) numbers. The question here is only what PGO adds on top of each.
+Rust starts ahead. The default release build runs **15.9% fewer instructions and 7.3% fewer cycles per line than Go** on api (18.4% and 12.6% on batch). Our earlier [Rust vs Go CPU-bound microservice](/posts/rust-vs-go-cpu-bound-microservice/) post also has Rust ahead, but its figures are unpublished data that readers cannot check, so they do not confirm this result. The question here is only what PGO adds on top of each.
 
 **Test machine:** Apple M2 Pro, macOS 27.0.1, rustc 1.95.0 (LLVM 22.1.2), go1.27.4 darwin/arm64, llvm-profdata from Homebrew llvm@22.
 
@@ -168,5 +168,5 @@ This is one program of about 420 lines with a tight loop. Published Rust PGO win
 - [Go PGO in Practice: What go build -pgo Changed in a Log Router, Measured](/posts/go-pgo-profile-guided-optimization-measured/): the Go half of this comparison, with eight Go builds.
 - [Rust Release Profiles: LTO, codegen-units and target-cpu](/posts/rust-lto-codegen-units-release-profile/): the release-profile knobs to try before PGO.
 - [Rust Profiling Practical Guide: sample, Flame Graphs and a Counting Allocator, Measured](/posts/rust-profiling-practical-guide-sample-flamegraph/): the `/usr/bin/sample` and counter method used here.
-- [Rust vs Go for a CPU-Bound Microservice](/posts/rust-vs-go-cpu-bound-microservice/): the same two languages on throughput, tail latency and memory.
+- [Rust vs Go for a CPU-Bound Microservice](/posts/rust-vs-go-cpu-bound-microservice/): how to choose between the same two languages on tail latency, memory and build friction. Its figures are unpublished data.
 - [Hive: Lamplit Labs' open-source, self-improving (RSI) agent harness](/posts/hive-self-improving-rsi-agent-harness/): the product mentioned above.

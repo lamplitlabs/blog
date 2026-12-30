@@ -121,4 +121,4 @@ For the benchmark harness shape — closed-loop client, percentile capture, the 
 - [Go vs Rust for an AI Inference Gateway: Latency and Memory at the Tail](/posts/go-vs-rust-ai-inference-gateway-latency-memory/) - the gateway this post profiles, and where its 2.4x tail advantage comes from.
 - [LLM Streaming: Time to First Token, .NET vs Node](/posts/llm-streaming-time-to-first-token-dotnet-vs-node/) - the same missing-backpressure bug in two other runtimes.
 - [.NET vs Node.js: Building an AI Inference Gateway for Maximum Throughput](/posts/dotnet-vs-node-llm-gateway-throughput/) - the benchmark harness and closed-loop methodology this post reuses.
-- [Rust vs Go: CPU-Bound Microservice Performance](/posts/rust-vs-go-cpu-bound-microservice/) - where the runtime difference is computation rather than flow control.
+- [Rust vs Go: CPU-Bound Microservice Performance](/posts/rust-vs-go-cpu-bound-microservice/) - how to choose when the work is computation rather than flow control. Its figures are unpublished data.

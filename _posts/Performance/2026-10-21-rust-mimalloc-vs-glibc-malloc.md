@@ -75,6 +75,6 @@ Profile first. If `perf` shows double-digit percentages in `malloc`/`free` and y
 ## Related
 
 - [Python vs Rust in a Hot Loop: What 10 Million Iterations Cost, Measured with hyperfine](/posts/python-vs-rust-hot-loop-performance/) - the bigger jump: when the whole language runtime is the bottleneck, not just the allocator.
-- [Rust vs Go for a CPU-Bound Microservice: Throughput, Tail Latency, Memory and Deploy Friction, Measured](/posts/rust-vs-go-cpu-bound-microservice/) - allocator effects show up in p99 latency too, not just batch jobs.
+- [Rust vs Go for a CPU-Bound Microservice: Tail Latency, Memory and Deploy Friction, and How to Choose](/posts/rust-vs-go-cpu-bound-microservice/) - why memory management can show up in a service's tail latency too, not just in batch jobs. Its figures are unpublished data.
 - [Regex Engine Performance: Rust regex vs Go regexp vs .NET 8 Regex vs Node 22, Measured with hyperfine](/posts/regex-engine-performance-rust-go-dotnet-node/) - another hyperfine-measured comparison where the library, not the language, does the work.
 - [Rust vs Go for a CLI Tool: Startup, Binary Size, Build Time and the Day-Two Costs](/posts/rust-vs-go-cli-tool/) - the day-two costs of the binary you ship, where allocator-linked size matters.

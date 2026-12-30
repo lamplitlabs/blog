@@ -8,10 +8,10 @@ author: manishtiwari25
 description: "What it actually costs to leave: a lock-in audit and a priced exit plan for one 1.4 B token a month workload on Azure OpenAI vs self-hosted Llama 3.1 70B."
 image:
   path: /assets/img/headers/ai/enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.webp
-  alt: "Horizontal bar chart of three-year run cost plus one-time exit cost in thousands of dollars: Azure OpenAI gpt-4o-mini pay-as-you-go 39k run plus 41k exit, Azure OpenAI gpt-4o PTU with one-year reservation 312k plus 118k (from an assumed example price), self-hosted Llama 3.1 70B on reserved A100 122k plus 76k, self-hosted three-node HA cluster 366k plus 76k"
+  alt: "Horizontal bar chart of three-year run cost plus one-time exit cost before mitigation, in thousands of dollars: Azure OpenAI gpt-4o-mini pay-as-you-go 39k run plus 105k exit, Azure OpenAI gpt-4o on 50 PTU with one-year reservations at list price 398k plus 186k, self-hosted Llama 3.1 70B on a reserved A100 VM 122k plus 64k, self-hosted three-node HA cluster 366k plus 108k"
 ---
 
-![Bar chart of 3-year run cost plus exit cost: Azure OpenAI gpt-4o-mini $39k + $41k, gpt-4o PTU $312k + $118k (from an assumed example price), self-hosted reserved A100 $122k + $76k, self-hosted 3-node HA $366k + $76k](/assets/img/headers/ai/enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.webp){: width="1200" height="630" }
+![Bar chart of 3-year run cost plus exit cost before mitigation: Azure OpenAI gpt-4o-mini $39k + $105k, gpt-4o 50 PTU at list price $398k + $186k, self-hosted reserved A100 $122k + $64k, self-hosted 3-node HA $366k + $108k](/assets/img/headers/ai/enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.webp){: width="1200" height="630" }
 
 Every architecture review of a managed LLM endpoint eventually reaches the sentence *"but what if we need to leave?"*. It is usually said by the person arguing for self-hosting, and it is usually answered with a shrug, because nobody has priced the exit. The previous post in this series priced the [run cost of self-hosted Llama 3.1 70B against Azure OpenAI]({% post_url AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency %}) and the managed API won by 3 to 9 times. This post prices the other half of the decision: **what it costs to migrate off each option**, where the lock-in actually lives, and how much of it you can design away for a few weeks of work.
 
@@ -19,16 +19,18 @@ The short version: the lock-in is real but it is **not where people think**. The
 
 ## The workload, again
 
-Same back-office document-processing service as the last two posts: about 2.6 M requests and 1.4 B tokens a month, p95 target under 3 s, a 400-item golden set as the quality bar, a retrieval index of 2.1 M chunks. Four candidate platforms, priced per month (A, C and D from the previous post, B from an assumed price) and here extended to a three-year horizon:
+Same back-office document-processing service as the last two posts: about 2.6 M requests and 1.4 B tokens a month, p95 target under 3 s, a 400-item golden set as the quality bar, a retrieval index of 2.1 M chunks. Four candidate platforms, priced per month (A, C and D from the previous post, B from Azure's public list price) and here extended to a three-year horizon:
 
 | Option | Monthly run cost | 3-year run cost |
 |---|---|---|
 | A. Azure OpenAI `gpt-4o-mini`, pay-as-you-go, behind APIM | $1,092 | $39,312 |
-| B. Azure OpenAI `gpt-4o`, 50 PTU, 1-year (assumed price) | $8,660 | $311,760 |
+| B. Azure OpenAI `gpt-4o`, 50 PTU, reserved 1-year | $11,050 | $397,800 |
 | C. Self-hosted Llama 3.1 70B, 1x NC48ads A100 reserved 1-year | $3,387 | $121,932 |
 | D. Self-hosted, 3-node HA cluster, reserved | $10,161 | $365,796 |
 
-**Option B is an estimate from an assumed price.** $8,660 is about $173 per PTU per month, and no source is published for that rate. On 30 December 2026 the [Azure Retail Prices API](https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&$filter=armRegionName%20eq%20%27eastus2%27%20and%20contains%28meterName,%27Provisioned%20Managed%27%29) listed a one-year Global reservation in East US 2 at $2,652 per PTU, or $221 a month, which makes 50 PTU $11,050. Every option B figure built on the $8,660 (the three-year cost, the chart, the parallel run and the reservation write-off) carries the same assumption.
+**You can check option B's price.** On 30 December 2026 the [Azure Retail Prices API](https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&$filter=armRegionName%20eq%20%27eastus2%27%20and%20meterName%20eq%20%27Provisioned%20Managed%20Global%20Unit%27%20and%20reservationTerm%20eq%20%271%20Year%27) listed a one-year Global reservation in East US 2 at $2,652 per PTU. (The row's unit says `1/Hour`, but the price is for the whole year.) That is $221 a month, so 50 PTU cost $11,050 a month, and three one-year reservations in a row cost $397,800 if the price does not change. The 50 PTU size is an input of this example, not a sizing result.
+
+*Updated 30 December 2026: option B used to rest on an unsourced price of about $173 per PTU per month. Its run cost, exit cost and the chart now use the list price.*
 
 Run cost tells you nothing about lock-in. For that you need to count the touch points.
 
@@ -56,18 +58,20 @@ For each option we wrote the migration plan to the *other* side (A/B to self-hos
 | Re-index + dual-read validation (2 weeks) | $8,800 | $8,800 | $8,800 | $8,800 |
 | Guardrails / content filter replacement | $13,200 | $13,200 | $0 | $0 |
 | Auth and quota re-plumbing in APIM | $4,400 | $4,400 | $2,200 | $2,200 |
-| Parallel run, both platforms live (2 months) | $6,774 | $17,320 | $2,184 | $2,184 |
-| Unused reserved commitment write-off (mid-term) | $0 | $51,960 | $20,322 | $60,966 |
+| Parallel run, both platforms live (2 months) | $6,774 | $22,100 | $2,184 | $2,184 |
+| Unused reserved commitment write-off (mid-term) | $0 | $66,300 | $20,322 | $60,966 |
 | New-platform stand-up (GPU quota, IaC, on-call runbook) | $26,400 | $26,400 | $0 | $0 |
 | Shrink a 3-node cluster: decommission, data egress | $0 | $0 | $0 | $4,100 |
-| **Total exit cost** | **$104,794** | **$167,300** | **$63,746** | **$108,490** |
+| **Total exit cost** | **$104,794** | **$186,420** | **$63,746** | **$108,490** |
+
+Option B's two price-based lines are two months ($22,100) and six months ($66,300) of its $11,050 PTU bill.
 
 Reading the table honestly:
 
 - **Leaving the cheap managed option costs 2.7 years of its run cost.** That is the number the self-hosting advocate is pointing at, and it is correct. But it is a one-time $105k against a run-cost gap of $82k *per year* versus option C. The managed option still wins on three-year total (run + exit) at **$144k vs $186k**, and it wins by more if you never actually leave.
-- **Reservations are the exit cost nobody budgets.** Half of option B's exit is the unused PTU reservation; a third of C's and more than half of D's is the unused VM reservation. Commitment length, not platform, is the lever. One-month PTU and pay-as-you-go GPUs cost 25 to 40 % more per month and cut the exit by $20k to $60k. Price both and let finance choose knowingly.
+- **Reservations are the exit cost nobody budgets.** About a third of option B's exit is the unused PTU reservation; a third of C's and more than half of D's is the unused VM reservation. Commitment length, not platform, is the lever. A one-month PTU reservation lists at $260 per PTU, 18 % more per month than the one-year price, and the pay-as-you-go GPU VM costs 59 % more than the reserved one ($5,376 against $3,387). In return they remove most or all of a write-off of $20k to $66k. Price both and let finance choose knowingly.
 - **Prompt re-tuning dominates and it is symmetric.** Moving in either direction costs three weeks of three people. The only mitigation is the one we already recommended for [model routing]({% post_url AI/2026-10-02-enterprise-ai-model-routing-azure-openai-apim %}): keep the golden set in CI and run every prompt change against two models, so the second model never drifts more than one release behind.
-- **The header chart uses rounded one-time exits of $41k, $118k, $76k, $76k** because it assumes the three mitigations in the next section are already in place, which removes the guardrail, auth and most of the prompt gap. The table above is the unmitigated number.
+- **The header chart plots these totals**, rounded to $105k, $186k, $64k and $108k. They are the unmitigated numbers: the three mitigations in the next section are not in them.
 
 ## Step 3: Buy down the lock-in before you need it
 
@@ -92,6 +96,6 @@ Lock-in is not a property of the vendor. It is a property of how many of your ow
 ## Related
 
 - [Enterprise AI: Self-Hosted Llama 3.1 70B on vLLM vs Azure OpenAI - Cost and Latency at 1.4 B Tokens a Month](/posts/enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency/) - the run-cost half of this decision.
-- [Enterprise AI: Azure OpenAI Provisioned Throughput (PTU) vs Pay-as-you-go - Estimated Cost and Unpublished Latency Figures](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) - how PTU pricing and sizing work. Its costs are estimates and its latency figures are unpublished data; it does not contain option B's monthly number, which is an assumed example price.
+- [Enterprise AI: Azure OpenAI Provisioned Throughput (PTU) vs Pay-as-you-go - Estimated Cost and Unpublished Latency Figures](/posts/enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load/) - how PTU pricing and sizing work. Its price table has the $2,652 one-year price used for option B. Its costs are estimates and its latency figures are unpublished data.
 - [Enterprise AI: Model Routing for Azure OpenAI - Cheap Model First, Escalate Only When Needed](/posts/enterprise-ai-model-routing-azure-openai-apim/) - the golden-set gate that keeps a second model within reach.
 - [Enterprise AI: Cost and Latency SLOs for LLM Workloads - Burn-Rate Alerts for Azure OpenAI in Production](/posts/enterprise-ai-llm-cost-latency-slos-production/) - the SLO that the parallel-run phase has to keep meeting.

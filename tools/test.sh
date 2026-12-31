@@ -1882,6 +1882,24 @@ RUBY
 
 # A page must let its reader zoom; _plugins/accessible-viewport.rb removes the
 # theme's `user-scalable=no`, and a theme upgrade could reword it past the plugin.
+# A bare "|" in a line of prose makes kramdown read the whole line as a table
+# with no header row: an image whose alt says "string | undefined" is never
+# drawn (the page shows its markdown in two cells), and "|A| is 1.1265" turns a
+# bullet into a boxed table. htmlproofer sees valid HTML either way. A table
+# written on purpose has a header row, so it starts with <thead>.
+check_accidental_tables() {
+  local root="$SITE_DIR$_baseurl/posts" rows count
+  rows="$(grep -rl --include=index.html '<table><tbody>' "$root" || true)"
+  count="$(printf '%s\n' "$rows" | grep -c . || true)"
+  if ((count > 0)); then
+    echo "error: $count built post page(s) hold a table with no header row:" >&2
+    printf '%s\n' "$rows" | sed 's/^/       /' >&2
+    echo "       A bare '|' in prose or image alt text does this. Write it as '\\|' or put it in a code span." >&2
+    exit 1
+  fi
+  echo "accidental-table-coverage: $count built post pages hold a table with no header row (rule: any >0 fails)"
+}
+
 check_zoom_allowed() {
   if grep -rlE --include='*.html' '<meta[^>]*name="viewport"|user-scalable' "$SITE_DIR" |
     xargs grep -lE 'user-scalable *= *(no|0)|maximum-scale *= *1' >/dev/null; then
@@ -1967,6 +1985,7 @@ main() {
   check_glightbox_before_bundle
   check_feed_well_formed
   check_raw_markdown_links
+  check_accidental_tables
   check_product_ads
   check_blog_privacy
   check_social_preview_images

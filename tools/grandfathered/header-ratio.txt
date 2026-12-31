@@ -1,0 +1,46 @@
+# Posts whose header image was already off 40:21 on 2026-10-31. Read by
+# check_header_aspect_ratio in tools/test.sh; any other post fails that check.
+# The list only shrinks: re-export the header at 40:21 and delete its line (a
+# note names entries that pass now). One path per line; blank lines and lines
+# starting with # are skipped.
+
+_posts/2023-03-25-GCP_Authentication_Without_JSON_file.md
+_posts/2023-04-03-Automatic_Database_Backup_Of_Golden_Configuration_Environment_D365_FO.md
+_posts/2023-04-21-D365_FO_EDMX_Trimmer.md
+_posts/2023-07-25-Azure_B2C_Custom_Policies_Deployment.md
+_posts/2023-08-09-Moq_Issue.md
+_posts/2024-01-10-Cosmos_DB_Sdk_System_Text_Json_Issue.md
+_posts/AI/2024-05-23-things-to-consider-azure-openai.md
+_posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
+_posts/AI/2026-10-12-ai-pricing-calculator-estimating-llm-api-costs-before-you-ship.md
+_posts/AI/2026-10-12-api-format-converter-one-chat-request-four-provider-payloads.md
+_posts/AI/2026-10-12-embedding-visualizer-checking-vector-similarity-before-you-trust-retrieval.md
+_posts/AI/2026-10-12-function-call-schema-builder-tool-definitions-without-hand-written-json.md
+_posts/AI/2026-10-12-model-context-window-chart-how-much-fits-before-you-start-trimming.md
+_posts/AI/2026-10-12-openapi-to-mcp-server-generator-turning-rest-apis-into-agent-tools.md
+_posts/AI/2026-10-12-prompt-template-editor-and-prompt-diff-versioning-prompts-like-code.md
+_posts/AI/2026-10-12-structured-output-validator-catching-schema-drift-before-it-reaches-your-code.md
+_posts/AI/2026-10-12-text-chunker-for-rag-previewing-chunk-boundaries-before-you-embed.md
+_posts/AI/2026-10-12-token-counter-checking-prompt-size-and-context-window-fit.md
+_posts/AI/2026-10-19-enterprise-ai-use-case-intake-risk-tiers-governance.md
+_posts/Automation/2024-02-09-auto-post-RSS-feed-to-twitter-and-mastodon-using-logicapps.md
+_posts/Automation/2024-02-11-auto-post-RSS-feed-to-social-media-using-github.md
+_posts/Automation/2024-02-11-how-to-post-on-linkedin-using-rest-api-part1.md
+_posts/Automation/2024-02-11-how-to-post-on-linkedin-using-rest-api-part2.md
+_posts/Automation/2024-02-14-how-to-post-on-facebook-page-using-rest-api-part1.md
+_posts/Automation/2024-02-18-how-to-post-on-facebook-page-using-rest-api-part2.md
+_posts/Automation/2024-07-05-how-to-post-content-on-thread-using-api-part1.md
+_posts/Automation/2024-07-05-how-to-post-content-on-thread-using-api-part2.md
+_posts/Automation/2025-04-16-automate-drawio-azure-devops.md
+_posts/Automation/2025-04-16-automate-drawio-github-actions.md
+_posts/Beginner/2024-01-11-Software_Engineer-Beginner.md
+_posts/Beginner/2024-01-12-Language_Of_Computers.md
+_posts/Beginner/2026-10-05-Variables_Values_References.md
+_posts/Beginner/2026-10-06-How_Language_Models_Work.md
+_posts/Languages/2026-10-22-go-sync-pool-string-interning-tokenizer-sidecar.md
+_posts/OData/2024-01-13-odata-csharp-benchmark.md
+_posts/OData/2024-01-13-odata-csharp-custom-httpclient-client.md
+_posts/OData/2024-01-13-odata-csharp-odata-client.md
+_posts/OData/2024-01-13-odata-csharp-simple-odata-client.md
+_posts/OData/2024-01-13-odata.md
+_posts/OData/2026-10-05-odata-query-performance-pitfalls-dotnet.md

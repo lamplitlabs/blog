@@ -134,6 +134,19 @@ preflight() {
   fi
 }
 
+# Print the post paths in tools/grandfathered/$1, one per line, without blank
+# lines and # comment lines. A list that cannot be read fails the check: it must
+# not pass for an empty one. Assign the output on a line of its own, since
+# `local x="$(...)"` hides the exit status from `set -e`.
+read_grandfathered() {
+  local list="tools/grandfathered/$1"
+  if [[ ! -f $list || ! -r $list ]]; then
+    echo "error: grandfather list $list is missing or unreadable; restore it (a list with no posts left is a file with only comments)." >&2
+    exit 1
+  fi
+  sed -E '/^[[:space:]]*(#|$)/d' "$list"
+}
+
 # Print one "<file><TAB><value>" line for every value of the front-matter list
 # key $1 (tags or categories) in every post. Reads the three styles used in
 # _posts: space-separated (`key: a b`), inline list (`key: [a, b]`) and
@@ -710,52 +723,11 @@ report_image_link_coverage() {
 # Rule: |(w/h) / (40/21) - 1| <= 3%, in integers 100*|21w - 40h| <= 120h
 # (1200x630 and 1500x788 pass, 1500x640 fails). Sizes come from the file
 # headers (WebP VP8/VP8L/VP8X, PNG, GIF, JPEG) with plain Ruby, no gems.
-# HEADER_RATIO_GRANDFATHERED lists the posts whose header was already off-ratio
-# on 2026-10-31; the list only shrinks: re-export the header at 40:21 and delete
-# its line (a note names entries that pass now). Any other post fails.
+# tools/grandfathered/header-ratio.txt lists the posts whose header was already
+# off-ratio; any other post fails.
 check_header_aspect_ratio() {
-  local HEADER_RATIO_GRANDFATHERED="
-    _posts/2023-03-25-GCP_Authentication_Without_JSON_file.md
-    _posts/2023-04-03-Automatic_Database_Backup_Of_Golden_Configuration_Environment_D365_FO.md
-    _posts/2023-04-21-D365_FO_EDMX_Trimmer.md
-    _posts/2023-07-25-Azure_B2C_Custom_Policies_Deployment.md
-    _posts/2023-08-09-Moq_Issue.md
-    _posts/2024-01-10-Cosmos_DB_Sdk_System_Text_Json_Issue.md
-    _posts/AI/2024-05-23-things-to-consider-azure-openai.md
-    _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
-    _posts/AI/2026-10-12-ai-pricing-calculator-estimating-llm-api-costs-before-you-ship.md
-    _posts/AI/2026-10-12-api-format-converter-one-chat-request-four-provider-payloads.md
-    _posts/AI/2026-10-12-embedding-visualizer-checking-vector-similarity-before-you-trust-retrieval.md
-    _posts/AI/2026-10-12-function-call-schema-builder-tool-definitions-without-hand-written-json.md
-    _posts/AI/2026-10-12-model-context-window-chart-how-much-fits-before-you-start-trimming.md
-    _posts/AI/2026-10-12-openapi-to-mcp-server-generator-turning-rest-apis-into-agent-tools.md
-    _posts/AI/2026-10-12-prompt-template-editor-and-prompt-diff-versioning-prompts-like-code.md
-    _posts/AI/2026-10-12-structured-output-validator-catching-schema-drift-before-it-reaches-your-code.md
-    _posts/AI/2026-10-12-text-chunker-for-rag-previewing-chunk-boundaries-before-you-embed.md
-    _posts/AI/2026-10-12-token-counter-checking-prompt-size-and-context-window-fit.md
-    _posts/AI/2026-10-19-enterprise-ai-use-case-intake-risk-tiers-governance.md
-    _posts/Automation/2024-02-09-auto-post-RSS-feed-to-twitter-and-mastodon-using-logicapps.md
-    _posts/Automation/2024-02-11-auto-post-RSS-feed-to-social-media-using-github.md
-    _posts/Automation/2024-02-11-how-to-post-on-linkedin-using-rest-api-part1.md
-    _posts/Automation/2024-02-11-how-to-post-on-linkedin-using-rest-api-part2.md
-    _posts/Automation/2024-02-14-how-to-post-on-facebook-page-using-rest-api-part1.md
-    _posts/Automation/2024-02-18-how-to-post-on-facebook-page-using-rest-api-part2.md
-    _posts/Automation/2024-07-05-how-to-post-content-on-thread-using-api-part1.md
-    _posts/Automation/2024-07-05-how-to-post-content-on-thread-using-api-part2.md
-    _posts/Automation/2025-04-16-automate-drawio-azure-devops.md
-    _posts/Automation/2025-04-16-automate-drawio-github-actions.md
-    _posts/Beginner/2024-01-11-Software_Engineer-Beginner.md
-    _posts/Beginner/2024-01-12-Language_Of_Computers.md
-    _posts/Beginner/2026-10-05-Variables_Values_References.md
-    _posts/Beginner/2026-10-06-How_Language_Models_Work.md
-    _posts/Languages/2026-10-22-go-sync-pool-string-interning-tokenizer-sidecar.md
-    _posts/OData/2024-01-13-odata-csharp-benchmark.md
-    _posts/OData/2024-01-13-odata-csharp-custom-httpclient-client.md
-    _posts/OData/2024-01-13-odata-csharp-odata-client.md
-    _posts/OData/2024-01-13-odata-csharp-simple-odata-client.md
-    _posts/OData/2024-01-13-odata.md
-    _posts/OData/2026-10-05-odata-query-performance-pitfalls-dotnet.md
-"
+  local HEADER_RATIO_GRANDFATHERED
+  HEADER_RATIO_GRANDFATHERED="$(read_grandfathered header-ratio.txt)"
   local measured
   measured="$(for f in $_posts; do
     awk -v file="$f" '
@@ -857,7 +829,7 @@ check_header_aspect_ratio() {
   sum="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "SUM" { print $2 "/" $3 " header images off 40:21 by more than 3%, " $4 " of them grandfathered" }')"
   echo "header-aspect-ratio: $sum (rule: the front-matter image:/path: file of each post has width/height within 3% of 40:21, the box Chirpy crops post headers to)"
   if [[ -n $stale ]]; then
-    echo "note: grandfathered post(s) whose header now passes or is gone; delete them from HEADER_RATIO_GRANDFATHERED in tools/test.sh:" >&2
+    echo "note: grandfathered post(s) whose header now passes or is gone; delete them from tools/grandfathered/header-ratio.txt:" >&2
     printf '       %s\n' $stale >&2
   fi
   if [[ -n $bad ]]; then
@@ -877,35 +849,11 @@ check_header_aspect_ratio() {
 # post. Fix: give the header its own file under assets/img/headers/<cat>/ and
 # repoint only the front matter, or embed a different body figure. Fenced code
 # blocks and inline code spans are skipped, as in the other body-image scans.
-# HEADER_INLINE_GRANDFATHERED lists the posts that already shared the file on
-# 2026-11-05; the list only shrinks: split the files and delete the line (a note
-# names entries that pass now). Any other post fails.
+# tools/grandfathered/header-inline.txt lists the posts that already shared the
+# file; any other post fails.
 check_header_not_inline_body_image() {
-  local HEADER_INLINE_GRANDFATHERED="
-    _posts/AI/2026-09-29-structured-outputs-azure-openai-dotnet.md
-    _posts/AI/2026-09-30-azure-openai-function-calling-dotnet.md
-    _posts/AI/2026-09-30-evaluating-rag-retriever-golden-set-dotnet.md
-    _posts/AI/2026-09-30-streaming-azure-openai-responses-dotnet.md
-    _posts/AI/2026-10-01-azure-openai-batch-api-dotnet.md
-    _posts/AI/2026-10-01-azure-openai-embeddings-semantic-search-dotnet.md
-    _posts/AI/2026-10-01-llm-test-generation-mutation-testing-dotnet.md
-    _posts/AI/2026-10-02-azure-openai-content-filter-dotnet.md
-    _posts/AI/2026-10-02-testing-llm-prompts-dotnet.md
-    _posts/AI/2026-10-03-ai-sdlc-dotnet-teams.md
-    _posts/AI/2026-10-03-enterprise-ai-governance-azure-openai.md
-    _posts/AI/2026-10-04-enterprise-ai-canary-rollout-llm-model-prompt-rollback.md
-    _posts/AI/2026-10-07-enterprise-ai-azure-openai-fine-tuning-vs-rag-knowledge-base.md
-    _posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
-    _posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
-    _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
-    _posts/AI/2026-10-12-enterprise-ai-azure-openai-data-residency-compliance-checklist.md
-    _posts/AI/2026-10-12-enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.md
-    _posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
-    _posts/Beginner/2026-10-06-How_Language_Models_Work.md
-    _posts/Beginner/2026-10-07-Calling_A_Model_From_Code.md
-    _posts/Beginner/2026-10-08-Grounding_A_Model_With_Your_Documents.md
-    _posts/Beginner/2026-10-09-Retries_Timeouts_And_Rate_Limits.md
-"
+  local HEADER_INLINE_GRANDFATHERED
+  HEADER_INLINE_GRANDFATHERED="$(read_grandfathered header-inline.txt)"
   local report
   report="$(for f in $_posts; do
     awk "$_AWK_STRIP_CODE"'
@@ -981,7 +929,7 @@ check_header_not_inline_body_image() {
   sum="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "SUM" { print $2 "/" $3 " posts embed their header image in the body, " $4 " of them grandfathered" }')"
   echo "header-inline-body-image: $sum (rule: the front-matter image:/path: file is not also a body ![...]() or <img> of the same post)"
   if [[ -n $stale ]]; then
-    echo "note: grandfathered post(s) whose header is no longer embedded in the body; delete them from HEADER_INLINE_GRANDFATHERED in tools/test.sh:" >&2
+    echo "note: grandfathered post(s) whose header is no longer embedded in the body; delete them from tools/grandfathered/header-inline.txt:" >&2
     printf '       %s\n' $stale >&2
   fi
   if [[ -n $bad ]]; then
@@ -1010,67 +958,11 @@ check_header_not_inline_body_image() {
 # when its sentence names a test or a number, or the post gives figures with
 # units.
 #
-# MEASURED_CLAIM_GRANDFATHERED lists the posts that already failed on
-# 2026-12-30; the list only shrinks: back or label the post and delete the line
-# (a note names entries that pass now). Any other post fails.
+# tools/grandfathered/measured-claim.txt lists the posts that already failed; any
+# other post fails.
 check_measured_claims_backed() {
-  # Blank lines and lines starting with # are skipped.
-  local MEASURED_CLAIM_GRANDFATHERED="
-    # Next to be backed or labelled, one commit each. Keep the blank lines: they
-    # stop two deletions from conflicting.
-    _posts/Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput.md
-
-    _posts/AI/2026-10-08-enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load.md
-
-    # The rest, sorted.
-    _posts/AI/2026-10-01-llm-test-generation-mutation-testing-dotnet.md
-    _posts/AI/2026-10-04-rag-vs-fine-tuning-enterprise-internal-copilot.md
-    _posts/AI/2026-10-08-ai-sdlc-code-review-agent-metrics.md
-    _posts/AI/2026-10-08-ai-sdlc-human-vs-agent-pr-review-test-coverage-quality.md
-    _posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
-    _posts/AI/2026-10-09-real-cost-of-ai-automation.md
-    _posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
-    _posts/AI/2026-10-11-ai-sdlc-prompt-injection-defences-for-coding-agents.md
-    _posts/AI/2026-10-12-ai-sdlc-dotnet-framework-to-dotnet8-migration-coding-agent.md
-    _posts/AI/2026-10-13-ai-sdlc-practices.md
-    _posts/AI/2026-10-16-lamplit-tools-d365-walkthrough.md
-    _posts/AI/2026-10-18-ai-sdlc-agents-md-instruction-files-coding-agents-actually-follow.md
-    _posts/AI/2026-10-18-ai-sdlc-cost-per-merged-pr-coding-agent-token-budgets.md
-    _posts/AI/2026-10-18-enterprise-ai-shadow-ai-llm-usage-register-governance.md
-    _posts/AI/2026-10-21-enterprise-ai-client-side-rate-limiting-azure-openai-429-storms.md
-    _posts/AI/2026-10-28-quantization-gguf-vs-awq-vs-gptq-quality-latency.md
-    _posts/Languages/2026-10-02-typescript-vs-kotlin-backend-services.md
-    _posts/Languages/2026-10-06-python-vs-typescript-internal-cli-tool.md
-    _posts/Languages/2026-10-08-swift-vs-rust-data-cli.md
-    _posts/Languages/2026-10-10-go-vs-nodejs-json-api.md
-    _posts/Languages/2026-10-11-java-vs-kotlin-spring-boot-microservice.md
-    _posts/Languages/2026-10-11-rust-vs-python-ai-inference-microservice.md
-    _posts/Languages/2026-10-14-typescript-vs-go-vs-rust-for-llm-tooling.md
-    _posts/Languages/2026-10-16-rust-ownership-for-dotnet-developers.md
-    _posts/Languages/2026-10-21-rust-vs-go-error-handling-ai-agent-tool-calls.md
-    _posts/Languages/2026-10-22-go-context-cancellation-llm-streaming-agents.md
-    _posts/Languages/2026-10-25-go-llm-gateway-hedged-requests-load-shedding.md
-    _posts/Languages/2026-10-26-go-pprof-alloc-space-escape-analysis.md
-    _posts/Languages/2026-10-31-go-pprof-profiling-guide-cpu-goroutine-mutex.md
-    _posts/OData/2026-10-08-odata-batch-requests-dotnet-one-round-trip.md
-    _posts/OData/2026-10-09-odata-paging-strategies-large-d365-datasets-dotnet.md
-    _posts/OData/2026-10-10-odata-bulk-writes-d365-dotnet-throttling.md
-    _posts/Performance/2026-09-30-dotnet-cache-latency-memory-vs-redis-hybridcache.md
-    _posts/Performance/2026-10-03-regex-engine-performance-rust-go-dotnet-node.md
-    _posts/Performance/2026-10-04-node-vs-deno-vs-bun-http-performance.md
-    _posts/Performance/2026-10-05-ef-core-query-performance-dotnet.md
-    _posts/Performance/2026-10-06-grpc-vs-rest-json-performance-dotnet-go.md
-    _posts/Performance/2026-10-07-python-vs-rust-hot-loop-performance.md
-    _posts/Performance/2026-10-08-postgres-driver-latency-pg-vs-prisma-vs-drizzle.md
-    _posts/Performance/2026-10-09-cosmos-db-sdk-serialization-cost-dotnet.md
-    _posts/Performance/2026-10-15-embedding-throughput-dotnet-vs-python-vs-go-batch-sizes.md
-    _posts/Performance/2026-10-21-rust-mimalloc-vs-glibc-malloc.md
-    _posts/Performance/2026-10-22-go-sync-pool-http-p99-live-handler.md
-    _posts/Performance/2026-10-22-go-sync-pool-vs-allocation-benchmark.md
-    _posts/Performance/2026-10-22-rust-small-string-optimization-llm-tokenizer-sidecar.md
-    _posts/Performance/2026-10-24-rust-lto-codegen-units-release-profile.md
-    _posts/Performance/2026-10-29-rust-flamegraph-llm-token-batcher-allocation-reduction.md
-"
+  local MEASURED_CLAIM_GRANDFATHERED
+  MEASURED_CLAIM_GRANDFATHERED="$(read_grandfathered measured-claim.txt)"
   local scan
   scan="$(for f in $_posts; do
     awk "$_AWK_STRIP_CODE"'
@@ -1202,7 +1094,7 @@ check_measured_claims_backed() {
       n = split(ENVIRON["MEASURED_CLAIM_GRANDFATHERED"], list, "\n")
       for (i = 1; i <= n; i++) {
         g = list[i]; gsub(/^[[:space:]]+|[[:space:]]+$/, "", g)
-        if (g != "" && g !~ /^#/) keep[g] = 1
+        if (g != "") keep[g] = 1
       }
     }
     { total++; count[$1]++; seen[$2] = $1 }
@@ -1220,7 +1112,7 @@ check_measured_claims_backed() {
   sum="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "SUM" { print $2 "/" $3 " posts that claim their own measurement have no harness and no label, " $4 " of them grandfathered (" $5 " name a harness, " $6 " are labelled)" }')"
   echo "measured-claims-backed: $sum (rule: a post that says it measured or ran something names an existing scripts/<dir> or carries the \"unpublished data\" label)"
   if [[ -n $stale ]]; then
-    echo "note: grandfathered post(s) that now pass or are gone; delete them from MEASURED_CLAIM_GRANDFATHERED in tools/test.sh:" >&2
+    echo "note: grandfathered post(s) that now pass or are gone; delete them from tools/grandfathered/measured-claim.txt:" >&2
     printf '       %s\n' $stale >&2
   fi
   if [[ -n $bad ]]; then

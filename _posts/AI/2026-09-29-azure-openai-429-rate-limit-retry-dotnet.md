@@ -15,8 +15,6 @@ The first time an Azure OpenAI integration goes to production, somebody demos it
 
 This post explains what the 429 really means, how to retry it properly from .NET, and where the boundary sits between what the SDK does for you and what you still have to build.
 
-![Timeline of four Azure OpenAI calls: three 429 responses with growing waits, then a 200 success](/assets/img/headers/ai/azure-openai-429-retry-dotnet.webp){: width="1200" height="630" }
-
 ## Why you get 429 when you are "under quota"
 
 An Azure OpenAI deployment has two limits that are derived from each other:
@@ -90,6 +88,10 @@ ChatCompletion completion = await pipeline.ExecuteAsync(
     async ct => (await chatClient.CompleteChatAsync(messages, chatOptions, ct)).Value,
     cancellationToken);
 ```
+
+This is the path one call takes through that pipeline:
+
+![Flowchart of the Polly retry: a 429 or 503 with retries left waits for Retry-After, or for backoff with jitter when the header is missing, then calls again; anything else returns or fails](/assets/img/posts/ai/azure-openai-429-retry-decision-flow.webp){: width="900" height="920" }
 
 Three details matter here:
 

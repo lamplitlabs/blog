@@ -920,7 +920,6 @@ check_header_aspect_ratio() {
 # names entries that pass now). Any other post fails.
 check_header_not_inline_body_image() {
   local HEADER_INLINE_GRANDFATHERED="
-    _posts/AI/2026-09-29-azure-openai-429-rate-limit-retry-dotnet.md
     _posts/AI/2026-09-29-structured-outputs-azure-openai-dotnet.md
     _posts/AI/2026-09-30-azure-openai-function-calling-dotnet.md
     _posts/AI/2026-09-30-evaluating-rag-retriever-golden-set-dotnet.md

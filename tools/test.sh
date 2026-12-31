@@ -134,6 +134,31 @@ preflight() {
   fi
 }
 
+# Print one "<file><TAB><value>" line for every value of the front-matter list
+# key $1 (tags or categories) in every post. Reads the three styles used in
+# _posts: space-separated (`key: a b`), inline list (`key: [a, b]`) and
+# multi-line YAML list (`key:` followed by `  - a` lines).
+front_matter_values() {
+  awk -v key="$1" '
+    FNR == 1 { fm = 0; in_list = 0 }
+    /^---[[:space:]]*$/ { fm++; in_list = 0; next }
+    fm != 1 { next }
+    in_list && /^[[:space:]]*-[[:space:]]+/ {
+      sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
+      if ($0 != "") print FILENAME "\t" $0
+      next
+    }
+    { in_list = 0 }
+    index($0, key ":") == 1 {
+      $0 = substr($0, length(key) + 2)
+      sub(/^[[:space:]]+/, "")
+      if ($0 == "") { in_list = 1; next }
+      gsub(/[][,"'"'"']/, " ")
+      for (i = 1; i <= NF; i++) print FILENAME "\t" $i
+    }
+  ' $_posts
+}
+
 # Fail when two posts use the same tag with different letter case (e.g. "Azurite"
 # vs "azurite"): Jekyll would then emit a "Conflict:" line buried in the build
 # output and silently drop one tag page. Reads every front-matter style used in
@@ -142,23 +167,7 @@ preflight() {
 # recursively (_posts/AI, _posts/Beginner, ... too), not just _posts/*.md.
 check_tag_case_duplicates() {
   local tags dupes
-  tags="$(awk '
-    FNR == 1 { fm = 0; in_tags = 0 }
-    /^---[[:space:]]*$/ { fm++; in_tags = 0; next }
-    fm != 1 { next }
-    in_tags && /^[[:space:]]*-[[:space:]]+/ {
-      sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
-      if ($0 != "") print $0
-      next
-    }
-    { in_tags = 0 }
-    /^tags:/ {
-      sub(/^tags:[[:space:]]*/, "")
-      if ($0 == "") { in_tags = 1; next }
-      gsub(/[][,"'"'"']/, " ")
-      for (i = 1; i <= NF; i++) print $i
-    }
-  ' $_posts | sort -u)"
+  tags="$(front_matter_values tags | cut -f2 | sort -u)"
 
   dupes="$(printf '%s\n' "$tags" | awk '{ k = tolower($0); if (k in seen) print seen[k] " / " $0; else seen[k] = $0 }')"
 
@@ -181,62 +190,29 @@ check_tag_case_duplicates() {
 # split after sort -u) so a failure names the posts to fix instead of leaving
 # the author to bisect which post introduced "ai" vs "AI".
 check_category_case_duplicates() {
-  local categories dupes
-  categories="$(awk '
-    FNR == 1 { fm = 0; in_categories = 0 }
-    /^---[[:space:]]*$/ { fm++; in_categories = 0; next }
-    fm != 1 { next }
-    in_categories && /^[[:space:]]*-[[:space:]]+/ {
-      sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
-      if ($0 != "") print $0 SUBSEP FILENAME
-      next
-    }
-    { in_categories = 0 }
-    /^categories:/ {
-      sub(/^categories:[[:space:]]*/, "")
-      if ($0 == "") { in_categories = 1; next }
-      gsub(/[][,"'"'"']/, " ")
-      for (i = 1; i <= NF; i++) print $i SUBSEP FILENAME
-    }
-  ' $_posts | sort -u)"
+  local values dupes distinct
+  values="$(front_matter_values categories | sort)"
 
-  dupes="$(printf '%s\n' "$categories" | awk '
-    BEGIN { FS = OFS = SUBSEP }
+  # One block per category spelled in more than one way: the spellings, then
+  # every post that uses one of them.
+  dupes="$(printf '%s\n' "$values" | awk -F '\t' '
+    NF < 2 { next }
     {
-      k = tolower($1)
-      if (k in seen) {
-        key = seen[k] OFS $1
-        if ($1 == seen[k]) {
-          # Same spelling in another post: not a collision. Remember the file
-          # (or extend an already-flagged pair) so a later real variant lists it.
-          if (key in files) {
-            if (!((OFS files[key] OFS) ~ (OFS $2 OFS))) files[key] = files[key] OFS $2
-          } else if (!((OFS seen_file[k] OFS) ~ (OFS $2 OFS))) seen_file[k] = seen_file[k] OFS $2
-        } else if (!(key in files)) files[key] = seen_file[k] OFS $2
-        else if (!((OFS files[key] OFS) ~ (OFS $2 OFS))) files[key] = files[key] OFS $2
-      } else { seen[k] = $1; seen_file[k] = $2 }
+      k = tolower($2)
+      if (!(($2) in spelled)) { spelled[$2] = 1; n[k]++; names[k] = (k in names) ? names[k] " / " $2 : $2 }
+      if (!((k, $1) in seen)) { seen[k, $1] = 1; files[k] = files[k] "\n         in: " $1 }
     }
-    END { for (key in files) print key, files[key] }
-  ' | sort)"
+    END { for (k in n) if (n[k] > 1) print "       " names[k] files[k] }
+  ')"
 
   if [[ -n $dupes ]]; then
     echo "error: categories that differ only by letter case were found in _posts/:" >&2
-    while IFS= read -r line; do
-      variants="${line%% ~ *}"; files="${line#* ~ }"
-      printf '       %s\n' "$variants" >&2
-      printf '         in: %s\n' "${files//, /$'\n'         in: }" >&2
-    done <<< "$(printf '%s\n' "$dupes" | awk '
-      BEGIN { FS = SUBSEP }
-      {
-        variants = $1 " / " $2; flist = ""
-        for (i = 3; i <= NF; i++) flist = (flist == "" ? $i : flist ", " $i)
-        print variants " ~ " flist
-      }
-    ' )"
+    printf '%s\n' "$dupes" >&2
     echo "       Use one spelling per category so Jekyll does not drop a category page with a 'Conflict:' warning." >&2
     exit 1
   fi
-  echo "category-case-duplicates: 0 case-variant category collisions across $(printf '%s\n' "$categories" | grep -c .) distinct categories in $_posts_total posts (rule: categories equal under tolower() but spelled differently)"
+  distinct="$(printf '%s\n' "$values" | cut -f2 | sort -u | grep -c .)"
+  echo "category-case-duplicates: 0 case-variant category collisions across $distinct distinct categories in $_posts_total posts (rule: categories equal under tolower() but spelled differently)"
 }
 
 # Report (and ratchet) tag synonym clusters: posts tagged ".NET", ".NET7", ".NET8" or
@@ -249,7 +225,7 @@ TAG_SYNONYM_GROUPS='dotnet .NET .NET7 .NET8 dotnet8 net net8;csharp c# C# CSharp
 TAG_SYNONYM_ALLOWED=0
 check_tag_synonym_groups() {
   local hits count
-  hits="$(awk -v groups="$TAG_SYNONYM_GROUPS" '
+  hits="$(front_matter_values tags | awk -F '\t' -v groups="$TAG_SYNONYM_GROUPS" '
     BEGIN {
       n = split(groups, lines, ";")
       for (l = 1; l <= n; l++) {
@@ -257,22 +233,8 @@ check_tag_synonym_groups() {
         for (i = 2; i <= m; i++) canon[w[i]] = w[1]
       }
     }
-    FNR == 1 { fm = 0; in_tags = 0 }
-    /^---[[:space:]]*$/ { fm++; in_tags = 0; next }
-    fm != 1 { next }
-    in_tags && /^[[:space:]]*-[[:space:]]+/ {
-      sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
-      if ($0 in canon) print FILENAME ": " $0 " -> " canon[$0]
-      next
-    }
-    { in_tags = 0 }
-    /^tags:/ {
-      sub(/^tags:[[:space:]]*/, "")
-      if ($0 == "") { in_tags = 1; next }
-      gsub(/[][,"'"'"']/, " ")
-      for (i = 1; i <= NF; i++) if ($i in canon) print FILENAME ": " $i " -> " canon[$i]
-    }
-  ' $_posts | sort)"
+    $2 in canon { print $1 ": " $2 " -> " canon[$2] }
+  ' | sort)"
   count="$(printf '%s\n' "$hits" | grep -c . || true)"
 
   if ((count > TAG_SYNONYM_ALLOWED)); then
@@ -1334,30 +1296,15 @@ check_post_descriptions() {
 # multi-line YAML list. Posts directly under _posts/ are not checked.
 check_folder_categories() {
   local bad
-  bad="$(for f in $_posts; do
-    folder="${f#_posts/}"
-    [[ $folder == */* ]] || continue
-    folder="${folder%%/*}"
-    want="$(printf '%s' "$folder" | tr '[:upper:]' '[:lower:]')"
-    awk -v want="$want" '
-      FNR == 1 { fm = 0; in_cat = 0; found = 0 }
-      /^---[[:space:]]*$/ { fm++; in_cat = 0; next }
-      fm != 1 { next }
-      in_cat && /^[[:space:]]*-[[:space:]]+/ {
-        sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
-        if (tolower($0) == want) found = 1
-        next
-      }
-      { in_cat = 0 }
-      /^categories:/ {
-        sub(/^categories:[[:space:]]*/, "")
-        if ($0 == "") { in_cat = 1; next }
-        gsub(/[][,"'"'"']/, " ")
-        for (i = 1; i <= NF; i++) if (tolower($i) == want) found = 1
-      }
-      END { exit found ? 0 : 1 }
-    ' "$f" || echo "$f (expected category: $want)"
-  done)"
+  # The first input lists the posts, the second their category values.
+  bad="$(awk -F '\t' '
+    function folder(f,   part) { return split(f, part, "/") > 2 ? tolower(part[2]) : "" }
+    NR == FNR { if (folder($0) != "") post[++n] = $0; next }
+    tolower($2) == folder($1) { found[$1] = 1 }
+    END {
+      for (i = 1; i <= n; i++) if (!(post[i] in found)) print post[i] " (expected category: " folder(post[i]) ")"
+    }
+  ' <(printf '%s\n' "$_posts") <(front_matter_values categories))"
   if [[ -n $bad ]]; then
     echo "error: posts whose front-matter 'categories' does not contain their _posts/ folder name were found:" >&2
     printf '       %s\n' "$bad" >&2

@@ -228,6 +228,10 @@ included) and prints one summary line per check:
 - `raw-markdown-link-coverage`: after the build, **fails** if a post page shows
   a Markdown link to `/posts/...` as plain text outside code.
 
+- `accidental-table-coverage`: after the build, **fails** if a post page holds a
+  table with no header row. A bare `|` in prose or image alt text does that and
+  hides the image; write `\|` or use a code span.
+
 - `blog-privacy`: after the build, **fails** if the AdSense account tag on the
   home or privacy page does not match `ads.txt`, a required footer link is
   missing, or the privacy notice loads analytics, ads, consent prompts or

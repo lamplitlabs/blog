@@ -48,6 +48,27 @@ for await (const chunk of answer.body) res.write(chunk);
 res.end();
 ```
 
+**Do not copy this `fetch` loop as it stands.** It is what I measured, but it ignores what `res.write` returns. The call never blocks, so when a client reads more slowly than the model writes, Node keeps the unsent chunks in memory. `false` means the queue has passed its high-water mark (64 KiB by default on Node 22), and `drain` fires once it is empty. Wait for it, and stop when the client has gone:
+
+```js
+import { once } from "node:events";
+
+const clientGone = new AbortController();
+res.once("close", () => clientGone.abort());   // add before any await
+
+const answer = await fetch(upstream, { method: "POST", headers, body });
+res.writeHead(200, { "content-type": "text/event-stream" });
+for await (const chunk of answer.body) {
+  if (!res.write(chunk)) {
+    await once(res, "drain", { signal: clientGone.signal }).catch(() => {});
+    if (res.destroyed) break;                  // the client left
+  }
+}
+res.end();
+```
+
+The `pipe` call in the `node:http` version already pauses the upstream answer while the client is behind. The timings below come from the first loop; I did not measure the second one.
+
 **.NET through a `StreamWriter`.** It reads the answer line by line and writes each line to a `StreamWriter`, which keeps its own buffer:
 
 ```csharp

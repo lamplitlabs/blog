@@ -54,14 +54,14 @@ res.end();
 import { once } from "node:events";
 
 const clientGone = new AbortController();
-res.once("close", () => clientGone.abort());   // register before the first await
+res.once("close", () => clientGone.abort());   // add before any await
 
 const answer = await fetch(upstream, { method: "POST", headers, body });
 res.writeHead(200, { "content-type": "text/event-stream" });
 for await (const chunk of answer.body) {
   if (!res.write(chunk)) {
     await once(res, "drain", { signal: clientGone.signal }).catch(() => {});
-    if (res.destroyed) break;                  // drain never fires for a client that left
+    if (res.destroyed) break;                  // the client left
   }
 }
 res.end();

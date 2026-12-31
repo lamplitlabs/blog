@@ -101,6 +101,7 @@ Two operational notes:
 
 ## Related posts
 
+- [Continuous batching, measured: llama.cpp static vs continuous scheduling](/posts/continuous-batching-llm-serving-llama-cpp-measured/) - the scheduler comparison in more depth, with medians of three runs.
 - [vLLM vs TGI vs TensorRT-LLM: self-hosted LLM serving latency](/posts/vllm-vs-tgi-vs-tensorrt-llm-serving-latency/) - the serving layer where AWQ and GPTQ checkpoints actually run. Its figures are unpublished data.
 - [LoRA vs QLoRA vs full fine-tuning: the GPU memory, cost, and eval-score tradeoffs](/posts/lora-vs-full-fine-tuning-cost-quality-enterprise/) - the upstream decision; quantization happens after the merge.
 - [Fine-tuning pipelines need regression gates before the first run](/posts/fine-tuning-pipeline-regression-gates/) - where the quantized artifact's eval delta belongs.

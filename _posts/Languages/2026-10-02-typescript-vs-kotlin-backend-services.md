@@ -27,7 +27,7 @@ Each version uses the idiomatic stack for its ecosystem: Fastify + `pg` + `zod`,
 
 Both languages catch the classic backend bug at build time - a route parameter that might be missing flowing into a function that wants a definite string.
 
-![Terminal output showing tsc reporting TS2345 for a string | undefined route parameter in 1.9 seconds, and the Kotlin compiler reporting a String? to String type mismatch for the same bug in 14.2 seconds](/assets/img/posts/languages/typescript-vs-kotlin-compiler-output.webp){: width="1200" height="700" }
+![Terminal output showing tsc reporting TS2345 for a string \| undefined route parameter in 1.9 seconds, and the Kotlin compiler reporting a String? to String type mismatch for the same bug in 14.2 seconds](/assets/img/posts/languages/typescript-vs-kotlin-compiler-output.webp){: width="1200" height="700" }
 
 The difference is what happens *after* the compiler. TypeScript's types are erased: the `Order` type on your handler says nothing about the JSON that actually arrived. Unless you add a runtime validator (`zod`, `typebox`, `class-validator`) and derive the static type from it, the type system is describing what you hope the payload is. Every TypeScript team I have worked with has shipped a `Cannot read properties of undefined` to production at least once because a type and a payload disagreed.
 
@@ -71,7 +71,7 @@ Dependency management is the quieter difference. The `node_modules` tree for the
 
 Three things worth saying before anyone quotes these:
 
-1. **Node is single-threaded here on purpose.** With `cluster` and four workers Fastify reached 94,000 req/s, ahead of Ktor's single JVM. But four processes means four connection pools, four caches and four copies of your in-memory state, which is exactly the trade-off [Go vs .NET concurrency]({% post_url Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput %}) spent a whole post on.
+1. **Node is single-threaded here on purpose.** With `cluster` and four workers Fastify reached 94,000 req/s, ahead of Ktor's single JVM. But four processes means four connection pools, four caches and four copies of your in-memory state, which the runtimes in [Go vs .NET concurrency]({% post_url Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput %}) avoid by using every core from one process.
 2. **Memory is the JVM's price.** The Kotlin services idle at 3-4x the RSS of the Node ones. If you run many small services on a shared Kubernetes node, that bill is real.
 3. **Cold start** was 0.3 s for Fastify, 0.9 s for NestJS, 1.4 s for Ktor and 3.8 s for Spring Boot. For a long-running API this is irrelevant; for scale-to-zero or Lambda it decides the question outright in TypeScript's favour (or pushes you to GraalVM native images, which is its own post).
 
@@ -106,9 +106,9 @@ Neither choice is wrong. The costly mistake is picking one and then skipping the
 ## Related
 
 - [Node.js 22 vs Deno 2 vs Bun 1.1: HTTP JSON API Throughput, Measured with wrk]({% post_url Performance/2026-10-04-node-vs-deno-vs-bun-http-performance %}) - the JavaScript runtime under the TypeScript numbers above.
-- [Java 21 Virtual Threads vs .NET 8 async/await: Blocking I/O Throughput, Measured with wrk]({% post_url Performance/2026-10-01-java-virtual-threads-vs-dotnet-async-throughput %}) - the JVM runtime under the Kotlin numbers.
+- [Java 21 Virtual Threads vs .NET 8 async/await: Blocking I/O Throughput, Measured]({% post_url Performance/2026-10-01-java-virtual-threads-vs-dotnet-async-throughput %}) - how the JVM handles requests that wait.
 - [pg vs Prisma vs Drizzle: PostgreSQL Driver Latency from Node.js 22, Measured with autocannon]({% post_url Performance/2026-10-08-postgres-driver-latency-pg-vs-prisma-vs-drizzle %}) - why the NestJS version lost ground in the ORM.
-- [Go Goroutines vs .NET Tasks: HTTP Concurrency Throughput, Measured with wrk]({% post_url Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput %}) - the process-vs-thread trade-off behind Node cluster mode.
+- [Go Goroutines vs .NET Tasks: HTTP Concurrency Throughput, Measured]({% post_url Performance/2026-09-30-go-vs-dotnet-goroutines-vs-tasks-concurrency-throughput %}) - two runtimes that use every core from a single process.
 - [Python vs Rust in a Hot Loop: What 10 Million Iterations Cost, Measured with hyperfine]({% post_url Performance/2026-10-07-python-vs-rust-hot-loop-performance %}) - another language comparison in this series.
 - {% include series-link.html post="Languages/2026-10-03-rust-vs-go-cli-tool" title="Rust vs Go for a CLI Tool: Startup, Binary Size, Build Time and the Day-Two Costs" note=" - the next language comparison in this category, for short-lived processes instead of servers." %}
 - {% include series-link.html post="Languages/2026-10-05-zig-vs-c-systems-tool" title="Zig vs C for a Systems Tool: Throughput, Binary Size, Cross-Compiling and Where the Bugs Hide" note=" - the newest comparison in this category, at the systems end of the spectrum." %}

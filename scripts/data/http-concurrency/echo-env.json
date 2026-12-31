@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-30T17:53:37Z",
+ "cpu": "Apple M2 Pro, 12 cores",
+ "os": "macOS 27.0.1",
+ "go": "go1.27.5",
+ "dotnet": [
+  "8.0.14",
+  "10.0.10"
+ ],
+ "downstream_wait": "20ms",
+ "nice": 10,
+ "warm_s": 5,
+ "secs": 10,
+ "connections": 256
+}

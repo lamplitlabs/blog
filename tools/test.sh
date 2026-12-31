@@ -134,6 +134,44 @@ preflight() {
   fi
 }
 
+# Print the post paths in tools/grandfathered/$1, one per line, without blank
+# lines and # comment lines. A list that cannot be read fails the check: it must
+# not pass for an empty one. Assign the output on a line of its own, since
+# `local x="$(...)"` hides the exit status from `set -e`.
+read_grandfathered() {
+  local list="tools/grandfathered/$1"
+  if [[ ! -f $list || ! -r $list ]]; then
+    echo "error: grandfather list $list is missing or unreadable; restore it (a list with no posts left is a file with only comments)." >&2
+    exit 1
+  fi
+  sed -E '/^[[:space:]]*(#|$)/d' "$list"
+}
+
+# Print one "<file><TAB><value>" line for every value of the front-matter list
+# key $1 (tags or categories) in every post. Reads the three styles used in
+# _posts: space-separated (`key: a b`), inline list (`key: [a, b]`) and
+# multi-line YAML list (`key:` followed by `  - a` lines).
+front_matter_values() {
+  awk -v key="$1" '
+    FNR == 1 { fm = 0; in_list = 0 }
+    /^---[[:space:]]*$/ { fm++; in_list = 0; next }
+    fm != 1 { next }
+    in_list && /^[[:space:]]*-[[:space:]]+/ {
+      sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
+      if ($0 != "") print FILENAME "\t" $0
+      next
+    }
+    { in_list = 0 }
+    index($0, key ":") == 1 {
+      $0 = substr($0, length(key) + 2)
+      sub(/^[[:space:]]+/, "")
+      if ($0 == "") { in_list = 1; next }
+      gsub(/[][,"'"'"']/, " ")
+      for (i = 1; i <= NF; i++) print FILENAME "\t" $i
+    }
+  ' $_posts
+}
+
 # Fail when two posts use the same tag with different letter case (e.g. "Azurite"
 # vs "azurite"): Jekyll would then emit a "Conflict:" line buried in the build
 # output and silently drop one tag page. Reads every front-matter style used in
@@ -142,23 +180,7 @@ preflight() {
 # recursively (_posts/AI, _posts/Beginner, ... too), not just _posts/*.md.
 check_tag_case_duplicates() {
   local tags dupes
-  tags="$(awk '
-    FNR == 1 { fm = 0; in_tags = 0 }
-    /^---[[:space:]]*$/ { fm++; in_tags = 0; next }
-    fm != 1 { next }
-    in_tags && /^[[:space:]]*-[[:space:]]+/ {
-      sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
-      if ($0 != "") print $0
-      next
-    }
-    { in_tags = 0 }
-    /^tags:/ {
-      sub(/^tags:[[:space:]]*/, "")
-      if ($0 == "") { in_tags = 1; next }
-      gsub(/[][,"'"'"']/, " ")
-      for (i = 1; i <= NF; i++) print $i
-    }
-  ' $_posts | sort -u)"
+  tags="$(front_matter_values tags | cut -f2 | sort -u)"
 
   dupes="$(printf '%s\n' "$tags" | awk '{ k = tolower($0); if (k in seen) print seen[k] " / " $0; else seen[k] = $0 }')"
 
@@ -181,62 +203,29 @@ check_tag_case_duplicates() {
 # split after sort -u) so a failure names the posts to fix instead of leaving
 # the author to bisect which post introduced "ai" vs "AI".
 check_category_case_duplicates() {
-  local categories dupes
-  categories="$(awk '
-    FNR == 1 { fm = 0; in_categories = 0 }
-    /^---[[:space:]]*$/ { fm++; in_categories = 0; next }
-    fm != 1 { next }
-    in_categories && /^[[:space:]]*-[[:space:]]+/ {
-      sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
-      if ($0 != "") print $0 SUBSEP FILENAME
-      next
-    }
-    { in_categories = 0 }
-    /^categories:/ {
-      sub(/^categories:[[:space:]]*/, "")
-      if ($0 == "") { in_categories = 1; next }
-      gsub(/[][,"'"'"']/, " ")
-      for (i = 1; i <= NF; i++) print $i SUBSEP FILENAME
-    }
-  ' $_posts | sort -u)"
+  local values dupes distinct
+  values="$(front_matter_values categories | sort)"
 
-  dupes="$(printf '%s\n' "$categories" | awk '
-    BEGIN { FS = OFS = SUBSEP }
+  # One block per category spelled in more than one way: the spellings, then
+  # every post that uses one of them.
+  dupes="$(printf '%s\n' "$values" | awk -F '\t' '
+    NF < 2 { next }
     {
-      k = tolower($1)
-      if (k in seen) {
-        key = seen[k] OFS $1
-        if ($1 == seen[k]) {
-          # Same spelling in another post: not a collision. Remember the file
-          # (or extend an already-flagged pair) so a later real variant lists it.
-          if (key in files) {
-            if (!((OFS files[key] OFS) ~ (OFS $2 OFS))) files[key] = files[key] OFS $2
-          } else if (!((OFS seen_file[k] OFS) ~ (OFS $2 OFS))) seen_file[k] = seen_file[k] OFS $2
-        } else if (!(key in files)) files[key] = seen_file[k] OFS $2
-        else if (!((OFS files[key] OFS) ~ (OFS $2 OFS))) files[key] = files[key] OFS $2
-      } else { seen[k] = $1; seen_file[k] = $2 }
+      k = tolower($2)
+      if (!(($2) in spelled)) { spelled[$2] = 1; n[k]++; names[k] = (k in names) ? names[k] " / " $2 : $2 }
+      if (!((k, $1) in seen)) { seen[k, $1] = 1; files[k] = files[k] "\n         in: " $1 }
     }
-    END { for (key in files) print key, files[key] }
-  ' | sort)"
+    END { for (k in n) if (n[k] > 1) print "       " names[k] files[k] }
+  ')"
 
   if [[ -n $dupes ]]; then
     echo "error: categories that differ only by letter case were found in _posts/:" >&2
-    while IFS= read -r line; do
-      variants="${line%% ~ *}"; files="${line#* ~ }"
-      printf '       %s\n' "$variants" >&2
-      printf '         in: %s\n' "${files//, /$'\n'         in: }" >&2
-    done <<< "$(printf '%s\n' "$dupes" | awk '
-      BEGIN { FS = SUBSEP }
-      {
-        variants = $1 " / " $2; flist = ""
-        for (i = 3; i <= NF; i++) flist = (flist == "" ? $i : flist ", " $i)
-        print variants " ~ " flist
-      }
-    ' )"
+    printf '%s\n' "$dupes" >&2
     echo "       Use one spelling per category so Jekyll does not drop a category page with a 'Conflict:' warning." >&2
     exit 1
   fi
-  echo "category-case-duplicates: 0 case-variant category collisions across $(printf '%s\n' "$categories" | grep -c .) distinct categories in $_posts_total posts (rule: categories equal under tolower() but spelled differently)"
+  distinct="$(printf '%s\n' "$values" | cut -f2 | sort -u | grep -c .)"
+  echo "category-case-duplicates: 0 case-variant category collisions across $distinct distinct categories in $_posts_total posts (rule: categories equal under tolower() but spelled differently)"
 }
 
 # Report (and ratchet) tag synonym clusters: posts tagged ".NET", ".NET7", ".NET8" or
@@ -249,7 +238,7 @@ TAG_SYNONYM_GROUPS='dotnet .NET .NET7 .NET8 dotnet8 net net8;csharp c# C# CSharp
 TAG_SYNONYM_ALLOWED=0
 check_tag_synonym_groups() {
   local hits count
-  hits="$(awk -v groups="$TAG_SYNONYM_GROUPS" '
+  hits="$(front_matter_values tags | awk -F '\t' -v groups="$TAG_SYNONYM_GROUPS" '
     BEGIN {
       n = split(groups, lines, ";")
       for (l = 1; l <= n; l++) {
@@ -257,22 +246,8 @@ check_tag_synonym_groups() {
         for (i = 2; i <= m; i++) canon[w[i]] = w[1]
       }
     }
-    FNR == 1 { fm = 0; in_tags = 0 }
-    /^---[[:space:]]*$/ { fm++; in_tags = 0; next }
-    fm != 1 { next }
-    in_tags && /^[[:space:]]*-[[:space:]]+/ {
-      sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
-      if ($0 in canon) print FILENAME ": " $0 " -> " canon[$0]
-      next
-    }
-    { in_tags = 0 }
-    /^tags:/ {
-      sub(/^tags:[[:space:]]*/, "")
-      if ($0 == "") { in_tags = 1; next }
-      gsub(/[][,"'"'"']/, " ")
-      for (i = 1; i <= NF; i++) if ($i in canon) print FILENAME ": " $i " -> " canon[$i]
-    }
-  ' $_posts | sort)"
+    $2 in canon { print $1 ": " $2 " -> " canon[$2] }
+  ' | sort)"
   count="$(printf '%s\n' "$hits" | grep -c . || true)"
 
   if ((count > TAG_SYNONYM_ALLOWED)); then
@@ -748,52 +723,11 @@ report_image_link_coverage() {
 # Rule: |(w/h) / (40/21) - 1| <= 3%, in integers 100*|21w - 40h| <= 120h
 # (1200x630 and 1500x788 pass, 1500x640 fails). Sizes come from the file
 # headers (WebP VP8/VP8L/VP8X, PNG, GIF, JPEG) with plain Ruby, no gems.
-# HEADER_RATIO_GRANDFATHERED lists the posts whose header was already off-ratio
-# on 2026-10-31; the list only shrinks: re-export the header at 40:21 and delete
-# its line (a note names entries that pass now). Any other post fails.
+# tools/grandfathered/header-ratio.txt lists the posts whose header was already
+# off-ratio; any other post fails.
 check_header_aspect_ratio() {
-  local HEADER_RATIO_GRANDFATHERED="
-    _posts/2023-03-25-GCP_Authentication_Without_JSON_file.md
-    _posts/2023-04-03-Automatic_Database_Backup_Of_Golden_Configuration_Environment_D365_FO.md
-    _posts/2023-04-21-D365_FO_EDMX_Trimmer.md
-    _posts/2023-07-25-Azure_B2C_Custom_Policies_Deployment.md
-    _posts/2023-08-09-Moq_Issue.md
-    _posts/2024-01-10-Cosmos_DB_Sdk_System_Text_Json_Issue.md
-    _posts/AI/2024-05-23-things-to-consider-azure-openai.md
-    _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
-    _posts/AI/2026-10-12-ai-pricing-calculator-estimating-llm-api-costs-before-you-ship.md
-    _posts/AI/2026-10-12-api-format-converter-one-chat-request-four-provider-payloads.md
-    _posts/AI/2026-10-12-embedding-visualizer-checking-vector-similarity-before-you-trust-retrieval.md
-    _posts/AI/2026-10-12-function-call-schema-builder-tool-definitions-without-hand-written-json.md
-    _posts/AI/2026-10-12-model-context-window-chart-how-much-fits-before-you-start-trimming.md
-    _posts/AI/2026-10-12-openapi-to-mcp-server-generator-turning-rest-apis-into-agent-tools.md
-    _posts/AI/2026-10-12-prompt-template-editor-and-prompt-diff-versioning-prompts-like-code.md
-    _posts/AI/2026-10-12-structured-output-validator-catching-schema-drift-before-it-reaches-your-code.md
-    _posts/AI/2026-10-12-text-chunker-for-rag-previewing-chunk-boundaries-before-you-embed.md
-    _posts/AI/2026-10-12-token-counter-checking-prompt-size-and-context-window-fit.md
-    _posts/AI/2026-10-19-enterprise-ai-use-case-intake-risk-tiers-governance.md
-    _posts/Automation/2024-02-09-auto-post-RSS-feed-to-twitter-and-mastodon-using-logicapps.md
-    _posts/Automation/2024-02-11-auto-post-RSS-feed-to-social-media-using-github.md
-    _posts/Automation/2024-02-11-how-to-post-on-linkedin-using-rest-api-part1.md
-    _posts/Automation/2024-02-11-how-to-post-on-linkedin-using-rest-api-part2.md
-    _posts/Automation/2024-02-14-how-to-post-on-facebook-page-using-rest-api-part1.md
-    _posts/Automation/2024-02-18-how-to-post-on-facebook-page-using-rest-api-part2.md
-    _posts/Automation/2024-07-05-how-to-post-content-on-thread-using-api-part1.md
-    _posts/Automation/2024-07-05-how-to-post-content-on-thread-using-api-part2.md
-    _posts/Automation/2025-04-16-automate-drawio-azure-devops.md
-    _posts/Automation/2025-04-16-automate-drawio-github-actions.md
-    _posts/Beginner/2024-01-11-Software_Engineer-Beginner.md
-    _posts/Beginner/2024-01-12-Language_Of_Computers.md
-    _posts/Beginner/2026-10-05-Variables_Values_References.md
-    _posts/Beginner/2026-10-06-How_Language_Models_Work.md
-    _posts/Languages/2026-10-22-go-sync-pool-string-interning-tokenizer-sidecar.md
-    _posts/OData/2024-01-13-odata-csharp-benchmark.md
-    _posts/OData/2024-01-13-odata-csharp-custom-httpclient-client.md
-    _posts/OData/2024-01-13-odata-csharp-odata-client.md
-    _posts/OData/2024-01-13-odata-csharp-simple-odata-client.md
-    _posts/OData/2024-01-13-odata.md
-    _posts/OData/2026-10-05-odata-query-performance-pitfalls-dotnet.md
-"
+  local HEADER_RATIO_GRANDFATHERED
+  HEADER_RATIO_GRANDFATHERED="$(read_grandfathered header-ratio.txt)"
   local measured
   measured="$(for f in $_posts; do
     awk -v file="$f" '
@@ -895,7 +829,7 @@ check_header_aspect_ratio() {
   sum="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "SUM" { print $2 "/" $3 " header images off 40:21 by more than 3%, " $4 " of them grandfathered" }')"
   echo "header-aspect-ratio: $sum (rule: the front-matter image:/path: file of each post has width/height within 3% of 40:21, the box Chirpy crops post headers to)"
   if [[ -n $stale ]]; then
-    echo "note: grandfathered post(s) whose header now passes or is gone; delete them from HEADER_RATIO_GRANDFATHERED in tools/test.sh:" >&2
+    echo "note: grandfathered post(s) whose header now passes or is gone; delete them from tools/grandfathered/header-ratio.txt:" >&2
     printf '       %s\n' $stale >&2
   fi
   if [[ -n $bad ]]; then
@@ -915,36 +849,11 @@ check_header_aspect_ratio() {
 # post. Fix: give the header its own file under assets/img/headers/<cat>/ and
 # repoint only the front matter, or embed a different body figure. Fenced code
 # blocks and inline code spans are skipped, as in the other body-image scans.
-# HEADER_INLINE_GRANDFATHERED lists the posts that already shared the file on
-# 2026-11-05; the list only shrinks: split the files and delete the line (a note
-# names entries that pass now). Any other post fails.
+# tools/grandfathered/header-inline.txt lists the posts that already shared the
+# file; any other post fails.
 check_header_not_inline_body_image() {
-  local HEADER_INLINE_GRANDFATHERED="
-    _posts/AI/2026-09-29-azure-openai-429-rate-limit-retry-dotnet.md
-    _posts/AI/2026-09-29-structured-outputs-azure-openai-dotnet.md
-    _posts/AI/2026-09-30-azure-openai-function-calling-dotnet.md
-    _posts/AI/2026-09-30-evaluating-rag-retriever-golden-set-dotnet.md
-    _posts/AI/2026-09-30-streaming-azure-openai-responses-dotnet.md
-    _posts/AI/2026-10-01-azure-openai-batch-api-dotnet.md
-    _posts/AI/2026-10-01-azure-openai-embeddings-semantic-search-dotnet.md
-    _posts/AI/2026-10-01-llm-test-generation-mutation-testing-dotnet.md
-    _posts/AI/2026-10-02-azure-openai-content-filter-dotnet.md
-    _posts/AI/2026-10-02-testing-llm-prompts-dotnet.md
-    _posts/AI/2026-10-03-ai-sdlc-dotnet-teams.md
-    _posts/AI/2026-10-03-enterprise-ai-governance-azure-openai.md
-    _posts/AI/2026-10-04-enterprise-ai-canary-rollout-llm-model-prompt-rollback.md
-    _posts/AI/2026-10-07-enterprise-ai-azure-openai-fine-tuning-vs-rag-knowledge-base.md
-    _posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
-    _posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
-    _posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
-    _posts/AI/2026-10-12-enterprise-ai-azure-openai-data-residency-compliance-checklist.md
-    _posts/AI/2026-10-12-enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.md
-    _posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
-    _posts/Beginner/2026-10-06-How_Language_Models_Work.md
-    _posts/Beginner/2026-10-07-Calling_A_Model_From_Code.md
-    _posts/Beginner/2026-10-08-Grounding_A_Model_With_Your_Documents.md
-    _posts/Beginner/2026-10-09-Retries_Timeouts_And_Rate_Limits.md
-"
+  local HEADER_INLINE_GRANDFATHERED
+  HEADER_INLINE_GRANDFATHERED="$(read_grandfathered header-inline.txt)"
   local report
   report="$(for f in $_posts; do
     awk "$_AWK_STRIP_CODE"'
@@ -1020,13 +929,196 @@ check_header_not_inline_body_image() {
   sum="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "SUM" { print $2 "/" $3 " posts embed their header image in the body, " $4 " of them grandfathered" }')"
   echo "header-inline-body-image: $sum (rule: the front-matter image:/path: file is not also a body ![...]() or <img> of the same post)"
   if [[ -n $stale ]]; then
-    echo "note: grandfathered post(s) whose header is no longer embedded in the body; delete them from HEADER_INLINE_GRANDFATHERED in tools/test.sh:" >&2
+    echo "note: grandfathered post(s) whose header is no longer embedded in the body; delete them from tools/grandfathered/header-inline.txt:" >&2
     printf '       %s\n' $stale >&2
   fi
   if [[ -n $bad ]]; then
     echo "error: $(printf '%s\n' "$bad" | grep -c .) post(s) embed their front-matter header image in the body:" >&2
     printf '%s\n' "$bad" | sed 's/^/       /' >&2
     echo "       Give the header its own file (e.g. assets/img/headers/<category>/) and repoint only image.path, so a 40:21 re-export of the header leaves the body figure intact." >&2
+    exit 1
+  fi
+}
+
+# Fail when a post claims a measurement of its own but gives a reader nothing to
+# check it with. A claim is the word "measured" in the title or description, or
+# in the body a capitalised "Measured" (a heading, a table head, "Measured on
+# ...") or "we/I measured" and "we/I ran". It is backed when the post names a
+# harness folder that exists in this tree (scripts/<dir>; for scripts/data the
+# named file must exist), or when it carries the label "unpublished data" in
+# its description, in a "> **Note, ...**" block, or in a paragraph that says
+# "this post". The same words beside a link to another post label that post, not
+# this one, so they do not count.
+#
+# Not claims: a lower-case "measured" elsewhere in the body ("their team
+# measured", "as measured by X"), "measured by", "not measured", "not a
+# benchmark I ran", "we ran into", quoted text, block quotes, link and image
+# text, fenced code and inline code, and a sentence that only points to the post
+# with the numbers ("when I measured that rule (link), ..."). "We ran" counts
+# when its sentence names a test or a number, or the post gives figures with
+# units.
+#
+# tools/grandfathered/measured-claim.txt lists the posts that already failed; any
+# other post fails.
+check_measured_claims_backed() {
+  local MEASURED_CLAIM_GRANDFATHERED
+  MEASURED_CLAIM_GRANDFATHERED="$(read_grandfathered measured-claim.txt)"
+  local scan
+  scan="$(for f in $_posts; do
+    awk "$_AWK_STRIP_CODE"'
+      # The words the post says itself: code, quoted text, images and link text
+      # (titles of other posts carry "Measured") are blanked. A link to another
+      # post leaves the marker <POST>.
+      function own_words(s,   out, t) {
+        s = strip_code_spans(s)
+        gsub(/\]\([^)]*(\/posts\/|post_url)[^)]*\)/, "](<POST>)", s)
+        out = ""
+        while (match(s, /!?\[[^]]*\](\([^)]*\)|\[[^]]*\])/)) {
+          t = substr(s, RSTART, RLENGTH)
+          out = out substr(s, 1, RSTART - 1) (t ~ /<POST>/ ? " <POST> " : " ")
+          s = substr(s, RSTART + RLENGTH)
+        }
+        s = out s
+        gsub(/“|”/, "\"", s); gsub(/’/, "\x27", s)
+        gsub(/"[^"]*"/, " ", s)
+        gsub(/[*_]/, "", s)
+        gsub(/[[:space:]]+/, " ", s)
+        return " " s " "
+      }
+      # Text up to the end of the first sentence.
+      function sentence(s) {
+        if (match(s, /[.!?:;]([[:space:])]|$)/)) return substr(s, 1, RSTART)
+        return s
+      }
+      # The unfinished sentence at the end of s.
+      function sentence_start(s) {
+        while (match(s, /[.!?:;][[:space:])]/)) s = substr(s, RSTART + RLENGTH)
+        return s
+      }
+      function claim(why) {
+        if (first == "") { gsub(/[[:space:]]+/, " ", why); sub(/^ /, "", why); first = substr(why, 1, 110) }
+      }
+      function scan_meta(   s) {
+        if (key == "description" && tolower(val) ~ /unpublished data/) label = 1
+        s = " " tolower(val) " "
+        gsub(/(not|never|nobody|nor|than|be|as) measured/, " ", s)
+        gsub(/measured by[^a-z0-9]/, " ", s)
+        gsub(/[^a-z0-9](they|their [a-z]+|authors|researchers|study|paper|survey) measured/, " ", s)
+        if (key != "" && (s ~ /[^a-z0-9-]measured[^a-z0-9]/ || s ~ /[^a-z0-9](we|i) ran[^a-z0-9]/)) claim(key ": " val)
+        key = val = ""
+      }
+      function scan_para(   s, m, before, rest) {
+        if (para == "") return
+        s = own_words(para); para = ""
+        if (tolower(s) ~ /unpublished data/ && tolower(s) ~ /this post/ && s !~ /<POST>/) label = 1
+        if (s ~ FIGURE) figures = 1
+        m = s; gsub(/[^A-Za-z0-9-]Measured by[^A-Za-z0-9]/, " ", m)
+        if (match(m, /[^A-Za-z0-9-]Measured[^A-Za-z0-9]/)) claim(substr(m, RSTART + 1))
+        while (match(s, OWN)) {
+          # Cut s first: the helpers call match() and reset RSTART.
+          m = substr(s, RSTART + 1, RLENGTH - 2)
+          before = substr(s, 1, RSTART)
+          s = substr(s, RSTART + RLENGTH - 1)
+          before = sentence_start(before)
+          rest = sentence(s)
+          if (rest ~ /<POST>/ && tolower(before) ~ /(what|when|numbers?|figures?|results?) $/) continue
+          if (m !~ /ran$/) { claim(m rest); continue }
+          if (rest ~ /^ (into|out|over|short|up|through) /) continue
+          if (before ~ /(^| )(not|no|never) [^,;]*$/) continue
+          if (tolower(before rest) ~ /benchmark|test|experiment|measur|request|[0-9]/) claim(m rest)
+          else if (ran == "") ran = m rest
+        }
+      }
+      function scan_quote() {
+        if (tolower(quote) ~ /unpublished data/) label = 1
+        quote = ""
+      }
+      BEGIN {
+        OWN = "[^A-Za-z0-9]([Ww]e|I)( have|\x27ve)?( also| then| first| only| actually| just| each| even| again)? (re-?)?(measured|ran)[^A-Za-z0-9]"
+        FIGURE = "[0-9] ?(%|ms|us|ns|s|x|[kKMG]i?B|req/s|rps|seconds?|minutes?|hours?|days?|weeks?)[^A-Za-z0-9]"
+      }
+      { sub(/\r$/, "") }
+      /^---[[:space:]]*$/ && fm < 2 { scan_meta(); fm++; next }
+      fm == 1 {
+        # A folded value goes on over indented lines.
+        if ($0 ~ /^[[:space:]]/) { if (key != "") val = val " " $0; next }
+        scan_meta()
+        if ($0 ~ /^(title|description):/) {
+          key = $0; sub(/:.*/, "", key)
+          val = $0; sub(/^[a-z]+:[[:space:]]*/, "", val)
+        }
+        next
+      }
+      fm != 2 { next }
+      /^[[:space:]]*(```|~~~)/ { fence = !fence; scan_para(); scan_quote(); next }
+      fence { next }
+      /^[[:space:]]*>/ { scan_para(); sub(/^[[:space:]]*>/, ""); quote = quote " " $0; next }
+      { scan_quote() }
+      /^[[:space:]]*$/ { scan_para(); next }
+      # A heading, list item, table row or image starts a paragraph of its own.
+      /^[[:space:]]*([-*+][[:space:]]|[0-9]+\.[[:space:]]|#|\||!\[)/ { scan_para() }
+      { para = para " " $0 }
+      /^[[:space:]]*#/ { scan_para() }
+      END {
+        scan_para(); scan_quote()
+        if (ran != "" && figures) claim(ran)
+        if (first != "") print (label ? "LABEL" : "CLAIM") "\t" FILENAME "\t" first
+      }
+    ' "$f"
+  done)"
+  local kind post why refs ref dir report=""
+  while IFS=$'\t' read -r kind post why; do
+    [[ -n $kind ]] || continue
+    if [[ $kind == CLAIM ]]; then
+      # Paths of another repository or folder (x/scripts/y) are not ours; the
+      # blog/ checkout and its GitHub URLs are.
+      refs="$(sed -E 's#(^|[^A-Za-z0-9_-])((https://github\.com/)?lamplitlabs/)?blog/((blob|tree)/main/)?scripts/#\1 scripts/#g' "$post" |
+        { grep -oE '(^|[^A-Za-z0-9_./-])/?(\./)?scripts/[A-Za-z0-9_][A-Za-z0-9_./-]*' || true; } |
+        sed -E 's#^.*scripts/#scripts/#; s#[./]+$##' | sort -u)"
+      for ref in $refs; do
+        dir="${ref#scripts/}"
+        dir="scripts/${dir%%/*}"
+        if [[ $dir == scripts/data ]]; then
+          [[ $ref == scripts/data/?* && -e $ref ]] || continue
+        elif [[ ! -d $dir ]]; then
+          continue
+        fi
+        kind=HARNESS
+        break
+      done
+    fi
+    report+="$kind"$'\t'"$post"$'\t'"$why"$'\n'
+  done <<<"$scan"
+  report="$(printf '%s' "$report" | MEASURED_CLAIM_GRANDFATHERED="$MEASURED_CLAIM_GRANDFATHERED" awk -F '\t' '
+    BEGIN {
+      n = split(ENVIRON["MEASURED_CLAIM_GRANDFATHERED"], list, "\n")
+      for (i = 1; i <= n; i++) {
+        g = list[i]; gsub(/^[[:space:]]+|[[:space:]]+$/, "", g)
+        if (g != "") keep[g] = 1
+      }
+    }
+    { total++; count[$1]++; seen[$2] = $1 }
+    $1 != "CLAIM" { next }
+    $2 in keep { held++; next }
+    { print "BAD\t" $2 " -> " $3 }
+    END {
+      for (g in keep) if (seen[g] != "CLAIM") print "STALE\t" g
+      printf "SUM\t%d\t%d\t%d\t%d\t%d\n", count["CLAIM"], total, held, count["HARNESS"], count["LABEL"]
+    }
+  ')"
+  local bad stale sum
+  bad="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "BAD" { print $2 }')"
+  stale="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "STALE" { print $2 }' | sort)"
+  sum="$(printf '%s\n' "$report" | awk -F '\t' '$1 == "SUM" { print $2 "/" $3 " posts that claim their own measurement have no harness and no label, " $4 " of them grandfathered (" $5 " name a harness, " $6 " are labelled)" }')"
+  echo "measured-claims-backed: $sum (rule: a post that says it measured or ran something names an existing scripts/<dir> or carries the \"unpublished data\" label)"
+  if [[ -n $stale ]]; then
+    echo "note: grandfathered post(s) that now pass or are gone; delete them from tools/grandfathered/measured-claim.txt:" >&2
+    printf '       %s\n' $stale >&2
+  fi
+  if [[ -n $bad ]]; then
+    echo "error: $(printf '%s\n' "$bad" | grep -c .) post(s) claim their own measurement with nothing a reader can check:" >&2
+    printf '%s\n' "$bad" | sed 's/^/       /' >&2
+    echo "       Commit the harness and name its folder (scripts/<dir>) in the post, or put a note under the front matter: \"> **Note, <date>.** The figures in this post are unpublished data. ...\". If the figures are someone else's, say whose they are." >&2
     exit 1
   fi
 }
@@ -1096,30 +1188,15 @@ check_post_descriptions() {
 # multi-line YAML list. Posts directly under _posts/ are not checked.
 check_folder_categories() {
   local bad
-  bad="$(for f in $_posts; do
-    folder="${f#_posts/}"
-    [[ $folder == */* ]] || continue
-    folder="${folder%%/*}"
-    want="$(printf '%s' "$folder" | tr '[:upper:]' '[:lower:]')"
-    awk -v want="$want" '
-      FNR == 1 { fm = 0; in_cat = 0; found = 0 }
-      /^---[[:space:]]*$/ { fm++; in_cat = 0; next }
-      fm != 1 { next }
-      in_cat && /^[[:space:]]*-[[:space:]]+/ {
-        sub(/^[[:space:]]*-[[:space:]]+/, ""); gsub(/["'"'"']/, ""); sub(/[[:space:]]+$/, "")
-        if (tolower($0) == want) found = 1
-        next
-      }
-      { in_cat = 0 }
-      /^categories:/ {
-        sub(/^categories:[[:space:]]*/, "")
-        if ($0 == "") { in_cat = 1; next }
-        gsub(/[][,"'"'"']/, " ")
-        for (i = 1; i <= NF; i++) if (tolower($i) == want) found = 1
-      }
-      END { exit found ? 0 : 1 }
-    ' "$f" || echo "$f (expected category: $want)"
-  done)"
+  # The first input lists the posts, the second their category values.
+  bad="$(awk -F '\t' '
+    function folder(f,   part) { return split(f, part, "/") > 2 ? tolower(part[2]) : "" }
+    NR == FNR { if (folder($0) != "") post[++n] = $0; next }
+    tolower($2) == folder($1) { found[$1] = 1 }
+    END {
+      for (i = 1; i <= n; i++) if (!(post[i] in found)) print post[i] " (expected category: " folder(post[i]) ")"
+    }
+  ' <(printf '%s\n' "$_posts") <(front_matter_values categories))"
   if [[ -n $bad ]]; then
     echo "error: posts whose front-matter 'categories' does not contain their _posts/ folder name were found:" >&2
     printf '       %s\n' "$bad" >&2
@@ -1695,6 +1772,34 @@ puts 'blog-privacy: verification matches ads.txt; footer and privacy notice chec
 RUBY
 }
 
+# A page must let its reader zoom; _plugins/accessible-viewport.rb removes the
+# theme's `user-scalable=no`, and a theme upgrade could reword it past the plugin.
+# A bare "|" in a line of prose makes kramdown read the whole line as a table
+# with no header row: an image whose alt says "string | undefined" is never
+# drawn (the page shows its markdown in two cells), and "|A| is 1.1265" turns a
+# bullet into a boxed table. htmlproofer sees valid HTML either way. A table
+# written on purpose has a header row, so it starts with <thead>.
+check_accidental_tables() {
+  local root="$SITE_DIR$_baseurl/posts" rows count
+  rows="$(grep -rl --include=index.html '<table><tbody>' "$root" || true)"
+  count="$(printf '%s\n' "$rows" | grep -c . || true)"
+  if ((count > 0)); then
+    echo "error: $count built post page(s) hold a table with no header row:" >&2
+    printf '%s\n' "$rows" | sed 's/^/       /' >&2
+    echo "       A bare '|' in prose or image alt text does this. Write it as '\\|' or put it in a code span." >&2
+    exit 1
+  fi
+  echo "accidental-table-coverage: $count built post pages hold a table with no header row (rule: any >0 fails)"
+}
+
+check_zoom_allowed() {
+  if grep -rlE --include='*.html' '<meta[^>]*name="viewport"|user-scalable' "$SITE_DIR" |
+    xargs grep -lE 'user-scalable *= *(no|0)|maximum-scale *= *1' >/dev/null; then
+    echo "ERROR: a built page forbids zooming (user-scalable=no or maximum-scale=1)" >&2
+    exit 1
+  fi
+}
+
 main() {
   preflight
   collect_posts
@@ -1711,6 +1816,7 @@ main() {
   report_image_link_coverage
   check_header_aspect_ratio
   check_header_not_inline_body_image
+  check_measured_claims_backed
   report_alt_coverage
   report_body_image_coverage
   check_body_image_alt_length
@@ -1771,9 +1877,11 @@ main() {
   check_glightbox_before_bundle
   check_feed_well_formed
   check_raw_markdown_links
+  check_accidental_tables
   check_product_ads
   check_blog_privacy
   check_social_preview_images
+  check_zoom_allowed
 
   # test
   bundle exec htmlproofer "$SITE_DIR" \
@@ -1819,6 +1927,11 @@ while (($#)); do
   opt="$1"
   case $opt in
   -c | --config)
+    if [[ -z ${2:-} ]]; then
+      echo -e "> Option '$opt' needs a config file\n"
+      help
+      exit 1
+    fi
     _config="$2"
     shift
     shift

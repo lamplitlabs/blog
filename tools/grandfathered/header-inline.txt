@@ -1,0 +1,29 @@
+# Posts that already showed their header image file in the body on 2026-11-05.
+# Read by check_header_not_inline_body_image in tools/test.sh; any other post
+# fails that check. The list only shrinks: split the files and delete the line
+# (a note names entries that pass now). One path per line; blank lines and lines
+# starting with # are skipped.
+
+_posts/AI/2026-09-29-structured-outputs-azure-openai-dotnet.md
+_posts/AI/2026-09-30-azure-openai-function-calling-dotnet.md
+_posts/AI/2026-09-30-evaluating-rag-retriever-golden-set-dotnet.md
+_posts/AI/2026-09-30-streaming-azure-openai-responses-dotnet.md
+_posts/AI/2026-10-01-azure-openai-batch-api-dotnet.md
+_posts/AI/2026-10-01-azure-openai-embeddings-semantic-search-dotnet.md
+_posts/AI/2026-10-01-llm-test-generation-mutation-testing-dotnet.md
+_posts/AI/2026-10-02-azure-openai-content-filter-dotnet.md
+_posts/AI/2026-10-02-testing-llm-prompts-dotnet.md
+_posts/AI/2026-10-03-ai-sdlc-dotnet-teams.md
+_posts/AI/2026-10-03-enterprise-ai-governance-azure-openai.md
+_posts/AI/2026-10-04-enterprise-ai-canary-rollout-llm-model-prompt-rollback.md
+_posts/AI/2026-10-07-enterprise-ai-azure-openai-fine-tuning-vs-rag-knowledge-base.md
+_posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
+_posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
+_posts/AI/2026-10-11-ai-sdlc-coding-agents-in-the-dev-lifecycle-handoff-points.md
+_posts/AI/2026-10-12-enterprise-ai-azure-openai-data-residency-compliance-checklist.md
+_posts/AI/2026-10-12-enterprise-ai-azure-openai-vs-self-hosted-vendor-lock-in-exit-cost.md
+_posts/AI/2026-10-27-lora-vs-full-fine-tuning-cost-quality-enterprise.md
+_posts/Beginner/2026-10-06-How_Language_Models_Work.md
+_posts/Beginner/2026-10-07-Calling_A_Model_From_Code.md
+_posts/Beginner/2026-10-08-Grounding_A_Model_With_Your_Documents.md
+_posts/Beginner/2026-10-09-Retries_Timeouts_And_Rate_Limits.md

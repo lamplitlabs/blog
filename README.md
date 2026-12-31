@@ -70,6 +70,13 @@ included) and prints one summary line per check:
   `description:` or its description is outside 50-160 characters. When all posts
   pass it prints `description-coverage: all <total> posts have a front-matter
   description of 50-160 characters (...)`.
+- `measured-claims-backed`: the build **fails** if a post claims a measurement of
+  its own ("Measured" in the title or description, "we measured", "we ran",
+  "I ran") but neither names a harness folder that exists here
+  (`scripts/<dir>`) nor carries the label "unpublished data", for example
+  `> **Note, <date>.** The figures in this post are unpublished data.` Figures
+  measured by someone else do not count. `tools/grandfathered/measured-claim.txt`
+  holds the older posts that still fail; it only shrinks.
 - `image-coverage`: reports posts without an image (front-matter `image:`,
   Markdown `![` or `<img`). Prints
   `image-coverage: <count>/<total> posts without image (...)` followed by the
@@ -163,7 +170,7 @@ included) and prints one summary line per check:
 - `header-aspect-ratio`: the build **fails** if a post's front-matter
   `image:`/`path:` file has width/height more than 3% away from 40:21, the box
   Chirpy crops post headers to (anything else loses its left/right or top/bottom
-  edges). Posts on the grandfather list in `tools/test.sh` are exempt. Prints
+  edges). Posts listed in `tools/grandfathered/header-ratio.txt` are exempt. Prints
   `header-aspect-ratio: <count>/<total> ... (...)`. Export new headers at
   1500x788 or 1600x840.
 
@@ -174,8 +181,8 @@ included) and prints one summary line per check:
 - `header-inline-body-image`: the build **fails** if a post shows its
   front-matter header image (`image:`/`path:`) again in the body, as
   `![...](...)` or `<img>`. Give the header its own file, for example under
-  `assets/img/headers/<category>/`. Older posts on the grandfather list in
-  `tools/test.sh` are exempt.
+  `assets/img/headers/<category>/`. Older posts listed in
+  `tools/grandfathered/header-inline.txt` are exempt.
 
 - `body-image-dimensions`: the build **fails** if an inline body image has no
   width and height, because the page jumps as it loads and `#anchor` links land
@@ -220,6 +227,10 @@ included) and prints one summary line per check:
 
 - `raw-markdown-link-coverage`: after the build, **fails** if a post page shows
   a Markdown link to `/posts/...` as plain text outside code.
+
+- `accidental-table-coverage`: after the build, **fails** if a post page holds a
+  table with no header row. A bare `|` in prose or image alt text does that and
+  hides the image; write `\|` or use a code span.
 
 - `blog-privacy`: after the build, **fails** if the AdSense account tag on the
   home or privacy page does not match `ads.txt`, a required footer link is

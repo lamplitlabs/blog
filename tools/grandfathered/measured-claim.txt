@@ -1,0 +1,59 @@
+# Posts that already failed check_measured_claims_backed in tools/test.sh on
+# 2026-12-30; any other post fails that check. The list only shrinks: back or
+# label the post and delete the line (a note names entries that pass now). One
+# path per line; blank lines and lines starting with # are skipped.
+
+# Next to be backed or labelled, one commit each. Keep the blank lines: they
+# stop two deletions from conflicting.
+_posts/Performance/2026-10-14-dotnet-vs-node-llm-gateway-throughput.md
+
+_posts/AI/2026-10-08-enterprise-ai-azure-openai-ptu-vs-pay-as-you-go-sustained-load.md
+
+# The rest, sorted.
+_posts/AI/2026-10-01-llm-test-generation-mutation-testing-dotnet.md
+_posts/AI/2026-10-04-rag-vs-fine-tuning-enterprise-internal-copilot.md
+_posts/AI/2026-10-08-ai-sdlc-code-review-agent-metrics.md
+_posts/AI/2026-10-08-ai-sdlc-human-vs-agent-pr-review-test-coverage-quality.md
+_posts/AI/2026-10-09-enterprise-ai-azure-openai-d365fo-vendor-invoice-coding.md
+_posts/AI/2026-10-09-real-cost-of-ai-automation.md
+_posts/AI/2026-10-10-enterprise-ai-self-hosted-llm-vs-azure-openai-cost-latency.md
+_posts/AI/2026-10-11-ai-sdlc-prompt-injection-defences-for-coding-agents.md
+_posts/AI/2026-10-12-ai-sdlc-dotnet-framework-to-dotnet8-migration-coding-agent.md
+_posts/AI/2026-10-13-ai-sdlc-practices.md
+_posts/AI/2026-10-16-lamplit-tools-d365-walkthrough.md
+_posts/AI/2026-10-18-ai-sdlc-agents-md-instruction-files-coding-agents-actually-follow.md
+_posts/AI/2026-10-18-ai-sdlc-cost-per-merged-pr-coding-agent-token-budgets.md
+_posts/AI/2026-10-18-enterprise-ai-shadow-ai-llm-usage-register-governance.md
+_posts/AI/2026-10-21-enterprise-ai-client-side-rate-limiting-azure-openai-429-storms.md
+_posts/AI/2026-10-28-quantization-gguf-vs-awq-vs-gptq-quality-latency.md
+_posts/Languages/2026-10-02-typescript-vs-kotlin-backend-services.md
+_posts/Languages/2026-10-06-python-vs-typescript-internal-cli-tool.md
+_posts/Languages/2026-10-08-swift-vs-rust-data-cli.md
+_posts/Languages/2026-10-10-go-vs-nodejs-json-api.md
+_posts/Languages/2026-10-11-java-vs-kotlin-spring-boot-microservice.md
+_posts/Languages/2026-10-11-rust-vs-python-ai-inference-microservice.md
+_posts/Languages/2026-10-14-typescript-vs-go-vs-rust-for-llm-tooling.md
+_posts/Languages/2026-10-16-rust-ownership-for-dotnet-developers.md
+_posts/Languages/2026-10-21-rust-vs-go-error-handling-ai-agent-tool-calls.md
+_posts/Languages/2026-10-22-go-context-cancellation-llm-streaming-agents.md
+_posts/Languages/2026-10-25-go-llm-gateway-hedged-requests-load-shedding.md
+_posts/Languages/2026-10-26-go-pprof-alloc-space-escape-analysis.md
+_posts/Languages/2026-10-31-go-pprof-profiling-guide-cpu-goroutine-mutex.md
+_posts/OData/2026-10-08-odata-batch-requests-dotnet-one-round-trip.md
+_posts/OData/2026-10-09-odata-paging-strategies-large-d365-datasets-dotnet.md
+_posts/OData/2026-10-10-odata-bulk-writes-d365-dotnet-throttling.md
+_posts/Performance/2026-09-30-dotnet-cache-latency-memory-vs-redis-hybridcache.md
+_posts/Performance/2026-10-03-regex-engine-performance-rust-go-dotnet-node.md
+_posts/Performance/2026-10-04-node-vs-deno-vs-bun-http-performance.md
+_posts/Performance/2026-10-05-ef-core-query-performance-dotnet.md
+_posts/Performance/2026-10-06-grpc-vs-rest-json-performance-dotnet-go.md
+_posts/Performance/2026-10-07-python-vs-rust-hot-loop-performance.md
+_posts/Performance/2026-10-08-postgres-driver-latency-pg-vs-prisma-vs-drizzle.md
+_posts/Performance/2026-10-09-cosmos-db-sdk-serialization-cost-dotnet.md
+_posts/Performance/2026-10-15-embedding-throughput-dotnet-vs-python-vs-go-batch-sizes.md
+_posts/Performance/2026-10-21-rust-mimalloc-vs-glibc-malloc.md
+_posts/Performance/2026-10-22-go-sync-pool-http-p99-live-handler.md
+_posts/Performance/2026-10-22-go-sync-pool-vs-allocation-benchmark.md
+_posts/Performance/2026-10-22-rust-small-string-optimization-llm-tokenizer-sidecar.md
+_posts/Performance/2026-10-24-rust-lto-codegen-units-release-profile.md
+_posts/Performance/2026-10-29-rust-flamegraph-llm-token-batcher-allocation-reduction.md

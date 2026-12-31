@@ -53,8 +53,10 @@ What you get by default depends on the tool:
 
 - TRL's [`SFTTrainer`](https://huggingface.co/docs/trl/sft_trainer) uses the
   answer only when the dataset has separate prompt and completion columns. With
-  one text column, or with chat messages, it uses the full sequence unless you
-  set `assistant_only_loss=True`.
+  one text column it uses the full sequence, and the `assistant_only_loss`
+  option does not apply. With a `messages` column it uses the full sequence
+  unless you set `assistant_only_loss=True`, which needs a chat template with
+  {% raw %}`{% generation %}`{% endraw %} markers.
 - The Transformers
   [`DataCollatorForLanguageModeling`](https://huggingface.co/docs/transformers/main_classes/data_collator)
   with `mlm=False` copies the inputs to the labels and masks only padding.

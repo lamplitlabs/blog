@@ -4,22 +4,45 @@
 {%- assign featured = site.data.products.featured | default: empty -%}
 {%- assign internal = site.data.products.internal | default: empty -%}
 {%- comment -%}
-  Related posts: up to three of the newest posts that share at least one tag
-  with this page (the page itself excluded). Jekyll's own related list is,
-  without LSI, only the newest posts, so every page listed the same three.
+  Related posts: up to three posts that share the most tags with this page,
+  newest first among equals. Left out are the page itself, posts the article or
+  the list above already links to, and the posts the theme's "Further Reading"
+  block picks. That block comes later on the page, so it is run here once,
+  unprinted, to learn its picks.
+
+  `taken` holds everything already linked. Its quotes and # become slashes, so a
+  link counts with or without the closing slash, a #section or our own domain.
+  A sort key is shared tags * 10000 - the post's position in site.posts.
 {%- endcomment -%}
 {%- assign related = '' | split: '' -%}
 {%- assign page_tags = page.tags | default: empty -%}
 {%- if page_tags.size > 0 -%}
+  {%- capture taken -%}
+    {% include related-posts.html lang=lang %}
+    {% for product in featured %}"{{ product.url }}" {% endfor %}
+    {% for product in internal %}"{{ product.url }}" {% endfor %}
+    "{{ page.url }}" {{ content }}
+  {%- endcapture -%}
+  {%- assign taken = taken | replace: '"', '/' | replace: '#', '/' -%}
+  {%- assign keys = '' | split: '' -%}
   {%- for post in site.posts -%}
-    {%- if related.size >= 3 -%}{%- break -%}{%- endif -%}
-    {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+    {%- assign shared = 0 -%}
     {%- for tag in page_tags -%}
-      {%- if post.tags contains tag -%}
-        {%- assign related = related | push: post -%}
-        {%- break -%}
-      {%- endif -%}
+      {%- if post.tags contains tag -%}{%- assign shared = shared | plus: 1 -%}{%- endif -%}
     {%- endfor -%}
+    {%- if shared > 0 -%}
+      {%- assign key = shared | times: 10000 | minus: forloop.index0 -%}
+      {%- assign keys = keys | push: key -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign keys = keys | sort | reverse -%}
+  {%- for key in keys -%}
+    {%- if related.size >= 3 -%}{%- break -%}{%- endif -%}
+    {%- assign position = key | plus: 9999 | divided_by: 10000 | times: 10000 | minus: key -%}
+    {%- assign post = site.posts[position] -%}
+    {%- unless taken contains post.url -%}
+      {%- assign related = related | push: post -%}
+    {%- endunless -%}
   {%- endfor -%}
 {%- endif -%}
 

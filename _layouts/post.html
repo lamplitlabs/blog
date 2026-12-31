@@ -100,7 +100,7 @@ script_includes:
   {% if enable_toc %}
     <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
       <span class="label text-truncate">{{ page.title }}</span>
-      <button type="button" class="toc-trigger btn me-1">
+      <button type="button" class="toc-trigger btn me-1" aria-label="{{ site.data.locales[lang].panel.toc }}">
         <i class="fa-solid fa-list-ul fa-fw"></i>
       </button>
     </div>
@@ -203,3 +203,13 @@ script_includes:
   </div>
   <!-- div.post-tail-wrapper -->
 </article>
+
+{%- comment -%}
+  A code block or table that scrolls sideways must take keyboard focus, or its
+  right-hand side cannot be read without a mouse (Safari does not do this itself).
+{%- endcomment -%}
+<script>
+  document.querySelectorAll('.highlight, .table-wrapper').forEach((box) => {
+    if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
+  });
+</script>

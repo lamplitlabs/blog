@@ -1933,6 +1933,16 @@ puts 'blog-privacy: verification matches ads.txt; footer and privacy notice chec
 RUBY
 }
 
+# A page must let its reader zoom; _plugins/accessible-viewport.rb removes the
+# theme's `user-scalable=no`, and a theme upgrade could reword it past the plugin.
+check_zoom_allowed() {
+  if grep -rlE --include='*.html' '<meta[^>]*name="viewport"|user-scalable' "$SITE_DIR" |
+    xargs grep -lE 'user-scalable *= *(no|0)|maximum-scale *= *1' >/dev/null; then
+    echo "ERROR: a built page forbids zooming (user-scalable=no or maximum-scale=1)" >&2
+    exit 1
+  fi
+}
+
 main() {
   preflight
   collect_posts
@@ -2013,6 +2023,7 @@ main() {
   check_product_ads
   check_blog_privacy
   check_social_preview_images
+  check_zoom_allowed
 
   # test
   bundle exec htmlproofer "$SITE_DIR" \

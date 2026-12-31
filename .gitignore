@@ -31,6 +31,8 @@ yarn*
 !.tool-versions
 !.travis.yml
 !.markdownlint.yaml
+!.hive/
+!.hive/**
 
 # bundler cache
 .bundle

@@ -210,3 +210,95 @@ article h1,
 .post-navigation p {
   overflow-wrap: anywhere;
 }
+
+/*
+  Accessibility fixes on top of the theme.
+*/
+
+/* "Older"/"Newer" above the post buttons (_includes/post-nav.html). */
+.post-navigation .btn::before {
+  content: attr(data-label);
+}
+
+/* Long titles on a tag or category page wrap instead of running off a phone. */
+#page-category li > a,
+#page-tag li > a {
+  min-width: 0;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+/* A visible ring for keyboard users; the theme removes it from several controls. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--link-color) !important;
+  outline-offset: 1px;
+}
+
+/*
+  Below the theme's "lg" width the sidebar is only moved off screen, so Tab and
+  screen readers still walked through all of its links. Hide it while closed.
+*/
+@media all and (max-width: 849.98px) {
+  #sidebar {
+    visibility: hidden;
+    transition:
+      transform 0.4s ease,
+      visibility 0.4s;
+  }
+
+  [sidebar-display] #sidebar {
+    visibility: visible;
+  }
+}
+
+/* Links inside running text are told apart by more than their colour. */
+#breadcrumb a,
+.related-products li a,
+.categories .list-group a {
+  text-decoration: underline;
+}
+
+/* Text colours that reach 4.5:1 against their backgrounds. */
+@mixin readable-light {
+  --text-muted-color: #6a6a6a;
+  --highlight-lineno-color: #6a6a6a;
+}
+
+@mixin readable-dark {
+  --text-muted-color: #999999;
+  --blockquote-text-color: #999999;
+  --sidebar-muted-color: #9a9a9a;
+}
+
+:root[data-bs-theme='light'] {
+  @include readable-light;
+}
+
+:root[data-bs-theme='dark'] {
+  @include readable-dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) {
+    @include readable-light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    @include readable-dark;
+  }
+}
+
+/* The theme fixes picture captions at a grey too dark for the dark theme. */
+a.popup + em {
+  color: var(--text-muted-color) !important;
+}
+
+/* The lexer marks text it cannot parse as an error; do not paint it as one. */
+.highlight .err {
+  color: inherit !important;
+  background-color: transparent !important;
+}

@@ -1,4 +1,6 @@
 <!-- Synced from jekyll-theme-chirpy 7.6.0 (_includes/post-nav.html).
+     Site change: the buttons carry their "Older"/"Newer" word in data-label, not
+     aria-label, which replaced the post title in the name a screen reader says.
      Site change: the "Next in <category>" line above the previous/next buttons,
      rendered by _includes/series-link.html in category mode, so readers can move
      on to the next post in the same category instead of only the next by date.
@@ -14,12 +16,12 @@
     <a
       href="{{ site.baseurl }}{{ page.previous.url }}"
       class="btn btn-outline-primary"
-      aria-label="{{ previous }}"
+      data-label="{{ previous }}"
     >
       <p>{{ page.previous.title }}</p>
     </a>
   {% else %}
-    <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
+    <div class="btn btn-outline-primary disabled" data-label="{{ previous }}">
       <p>-</p>
     </div>
   {% endif %}
@@ -28,12 +30,12 @@
     <a
       href="{{ site.baseurl }}{{page.next.url}}"
       class="btn btn-outline-primary"
-      aria-label="{{ next }}"
+      data-label="{{ next }}"
     >
       <p>{{ page.next.title }}</p>
     </a>
   {% else %}
-    <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">
+    <div class="btn btn-outline-primary disabled" data-label="{{ next }}">
       <p>-</p>
     </div>
   {% endif %}

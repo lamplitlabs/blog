@@ -1927,6 +1927,11 @@ while (($#)); do
   opt="$1"
   case $opt in
   -c | --config)
+    if [[ -z ${2:-} ]]; then
+      echo -e "> Option '$opt' needs a config file\n"
+      help
+      exit 1
+    fi
     _config="$2"
     shift
     shift

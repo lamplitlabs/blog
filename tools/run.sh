@@ -12,7 +12,7 @@ help() {
   echo "   bash tools/run.sh [options]"
   echo
   echo "Options:"
-  echo "     -H, --host [HOST]    Host to bind to."
+  echo "     -H, --host <HOST>    Host to bind to."
   echo "     -p, --production     Run Jekyll in 'production' mode."
   echo "     -h, --help           Print this help information."
 }
@@ -21,6 +21,11 @@ while (($#)); do
   opt="$1"
   case $opt in
   -H | --host)
+    if [[ -z ${2:-} ]]; then
+      echo -e "> Option '$opt' needs a host\n"
+      help
+      exit 1
+    fi
     host="$2"
     shift 2
     ;;

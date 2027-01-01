@@ -88,7 +88,7 @@ Things we deliberately did **not** do: build a provider-abstraction layer over t
 An ADR with four lines of numbers beats a debate. Ours says:
 
 - Stay on **Azure OpenAI `gpt-4o-mini` pay-as-you-go** (option A). Three-year run + mitigated exit is **$80k**, lowest of the four.
-- **No multi-year reservation** on either side until monthly volume is stable above 10 B tokens; the reservation savings are smaller than the exit they create.
+- **No multi-year reservation** on either side until monthly volume is stable above 10 B tokens, because a reservation pays only if you stay long enough. This post prices one-year terms, not multi-year ones. A full year at the one-year price saves $23,400 on option B (against one-month reservations), and $23,868 on C and $71,604 on D (against pay-as-you-go VMs). Leaving halfway through the year writes off $66,300, $20,322 and $60,966. So a full year's saving is larger than that write-off for C and D, but not for B. If you do leave halfway, you have earned only half the saving, and that is less than the write-off for all three.
 - The three mitigations above are **done and tested**, and the self-hosted path is a tagged deployment that the quarterly review re-runs against the golden set. Lock-in is now measured as "$41k and three weeks", reviewed every quarter, rather than feared.
 
 Lock-in is not a property of the vendor. It is a property of how many of your own artifacts only make sense against one model. Count them, price them, and the Azure OpenAI vs self-hosted argument mostly answers itself.

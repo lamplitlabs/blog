@@ -28,7 +28,7 @@ Every agent PR must carry a machine-readable trailer: which agent, which model a
 - name: Require agent provenance trailer
   if: contains(github.event.pull_request.labels.*.name, 'agent')
   run: |
-    body="${{ github.event.pull_request.body }}"
+    body="${% raw %}{{ github.event.pull_request.body }}{% endraw %}"
     for key in Agent Model Task-Id Prompt-Hash; do
       echo "$body" | grep -q "^$key:" || { echo "missing $key trailer"; exit 1; }
     done

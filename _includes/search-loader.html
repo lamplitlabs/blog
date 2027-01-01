@@ -30,23 +30,28 @@
     const results = document.getElementById('search-results');
     const template = `{{ result_elem | strip_newlines }}`;
     const notFound = `{{ not_found }}`;
-    const field = (value) => String(value || '').toLowerCase();
+    /* The index holds <, > and & as HTML entities and apostrophes and quotes as
+       typographic ones. Match on what a reader can type; show the index as is. */
+    const entities = { lt: '<', gt: '>', amp: '&', quot: '"', '#39': "'" };
+    const field = (value) => String(value || '')
+      .replace(/&(lt|gt|amp|quot|#39);/g, (_, name) => entities[name])
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"')
+      .toLowerCase();
     const message = (text) => `<p class="mt-5">${text}</p>`;
     let posts = null; /* null until the index has loaded */
     let loading = false;
 
-    const rank = (post, words) => {
-      const title = field(post.title);
+    /* Takes a post whose values have been through field(). */
+    const rank = (text, words) => {
+      const title = text.title || '';
       const names = title.split(/[^a-z0-9+#.]+/);
       if (words.every((w) => names.includes(w))) return 4;
       if (words.every((w) => title.includes(w))) return 3;
-      const topics = field(post.tags) + ' ' + field(post.categories);
+      const topics = text.tags + ' ' + text.categories;
       if (words.every((w) => topics.includes(w))) return 2;
       /* Any one field (body text, address, date), as the library matched. */
-      return Object.values(post).some((value) => {
-        const text = field(value);
-        return words.every((w) => text.includes(w));
-      }) ? 1 : 0;
+      return Object.values(text).some((value) => words.every((w) => value.includes(w))) ? 1 : 0;
     };
 
     const search = () => {
@@ -60,7 +65,7 @@
       }
       /* The index lists the newest post first and the sort is stable. */
       const found = posts
-        .map((post) => ({ post, score: rank(post, words) }))
+        .map(({ post, text }) => ({ post, score: rank(text, words) }))
         .filter((hit) => hit.score > 0)
         .sort((a, b) => b.score - a.score)
         .slice(0, 10);
@@ -83,7 +88,13 @@
           if (!response.ok) throw new Error(response.status);
           return response.json();
         })
-        .then((json) => { posts = json; search(); })
+        .then((json) => {
+          posts = json.map((post) => ({
+            post,
+            text: Object.fromEntries(Object.entries(post).map(([key, value]) => [key, field(value)])),
+          }));
+          search();
+        })
         .catch(() => {
           if (input.value.trim()) results.innerHTML = message('Search could not load. Type again to retry.');
         })

@@ -256,6 +256,9 @@ included) and prints one summary line per check:
   read these tags. The usual cause is an `image:`/`path:` value without a
   leading `/`. When clean it prints `social-preview-images: 0/<n>
   og:image/twitter:image tags point at a missing file (...)`.
+- `share-links`: the build **fails** if a share button (X, Facebook, Telegram,
+  LinkedIn, Mastodon) would hand the other site a title or address that differs
+  from the page's own once decoded, for example a title cut at a `#` or `&`.
 
 - `future-external-links`: runs after the main `htmlproofer` pass, which
   skips external URLs (`--disable-external`) so CI stays fast and immune to

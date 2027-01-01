@@ -1796,6 +1796,46 @@ puts "social-preview-images: 0/#{checked} og:image/twitter:image tags point at a
 RUBY
 }
 
+# The share buttons put the post's title and address into another site's query
+# string. A '#', '&' or '+' left unencoded there cut the title short and dropped
+# the address ("Should we move to c# 8 ..." shared as "Should we move to c").
+# Decode every link as the receiving site does. Run after the build.
+check_share_links() {
+  bundle exec ruby -rnokogiri -ryaml -ruri -rdate - "$SITE_DIR$_baseurl" "${_config%%,*}" <<'RUBY'
+root, config = ARGV
+site = YAML.safe_load_file(config, permitted_classes: [Date, Time], aliases: true).fetch('title').to_s
+# What a receiving site reads: nothing after '#', '&' between fields, '+' as a space.
+query = ->(s) { s.sub(/#.*/m, '').split('&').to_h { |f| k, v = f.split('=', 2); [k, URI.decode_www_form_component(v.to_s)] } }
+checked = 0
+bad = []
+Dir.glob('**/*.html', base: root).sort.each do |page|
+  doc = Nokogiri::HTML(File.read(File.join(root, page), encoding: 'UTF-8'))
+  box = doc.at_css('.share-wrapper') or next
+  title = "#{doc.at_css('title').text.delete_suffix(" | #{site}")} - #{site}"
+  url = doc.at_css('link[rel="canonical"]')['href']
+  wrong = ->(name, got, want) { bad << "#{page}: #{name} gets #{got.inspect}, not #{want.inspect}" if got != want }
+  box.css('a[href*="?"]').each do |a|
+    host = a['href'][%r{\Ahttps?://([^/?]+)}, 1]
+    q = query.(a['href'].split('?', 2).last)
+    checked += 1
+    text = q['text'] || q['title']
+    wrong.(host, text, title) if text
+    wrong.(host, q['url'] || q['u'], url)
+  end
+  box.css('share-to-mastodon').each do |m|
+    checked += 1
+    wrong.('Mastodon', query.("text=#{m['message']}%20#{m['url']}")['text'], "#{title} #{url}")
+  end
+end
+abort "share-links: no share link found in #{root}, nothing was checked" if checked.zero?
+unless bad.empty?
+  abort "share-links: #{bad.size} wrong values in #{checked} share links:\n  #{bad.first(20).join("\n  ")}\n" \
+        'Encode the values in _includes/post-sharing.html with url_encode.'
+end
+puts "share-links: 0/#{checked} share links lose part of the title or address (rule: any >0 fails)"
+RUBY
+}
+
 check_blog_privacy() {
   bundle exec ruby -rnokogiri - "$SITE_DIR" <<'RUBY'
 root = ARGV.fetch(0)
@@ -1929,6 +1969,7 @@ main() {
   check_product_ads
   check_blog_privacy
   check_social_preview_images
+  check_share_links
   check_zoom_allowed
 
   # test

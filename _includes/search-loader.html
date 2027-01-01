@@ -104,5 +104,11 @@
     /* The phone layout's search button focuses the box too. */
     input.addEventListener('focus', load);
     input.addEventListener('input', search);
+
+    /* The theme's Cancel removes the results but leaves the words in the box, so
+       they came back on reopening and new typing was added to their end. */
+    document.getElementById('search-cancel').addEventListener('click', () => {
+      input.value = '';
+    });
   });
 </script>

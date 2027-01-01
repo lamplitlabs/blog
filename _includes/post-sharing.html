@@ -2,14 +2,18 @@
 {%- comment -%}
   Synced from jekyll-theme-chirpy 7.6.0 (_includes/post-sharing.html).
   Site change: the Mastodon control is a span, not a button around the
-  component's own link, and it carries text for a screen reader.
+  component's own link, and it carries text for a screen reader. The title is
+  url_encoded (uri_escape leaves # & and + raw, which cut the shared text) and
+  URL is filled in before TITLE, so a title saying "URL" keeps the word.
 {%- endcomment -%}
 
 <div class="share-wrapper d-flex align-items-center">
   <span class="share-label text-muted">{{ site.data.locales[include.lang].post.share }}</span>
   <span class="share-icons">
     {% capture title %}{{ page.title }} - {{ site.title }}{% endcapture %}
-    {% assign title = title | uri_escape %}
+    {% comment %} Titles write generics as &lt;T&gt;; share the characters. {% endcomment %}
+    {% assign title = title | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' %}
+    {% assign title = title | url_encode | replace: '+', '%20' %}
     {% assign url = page.url | absolute_url | url_encode %}
 
     {% for share in site.data.share.platforms -%}
@@ -36,7 +40,7 @@
         {% continue %}
       {% endif %}
 
-      {% assign link = share.link | replace: 'TITLE', title | replace: 'URL', url %}
+      {% assign link = share.link | replace: 'URL', url | replace: 'TITLE', title %}
 
       <a href="{{ link }}" target="_blank" rel="noopener" {{ tooltip }}>
         <i class="fa-fw {{ share.icon }}"></i>

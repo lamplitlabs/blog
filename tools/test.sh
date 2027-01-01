@@ -1590,6 +1590,53 @@ check_raw_generic_tags() {
   fi
 }
 
+# Liquid runs before Markdown, code blocks included, so a literal {{ ... }} or
+# {% ... %} in a sample (GitHub Actions, Azure Pipelines, Helm) is evaluated and
+# vanishes without any Liquid Warning: four posts showed a bare "$" or an empty
+# value until 565dbcd. Fail on such a tag inside a fenced block or an inline
+# code span that is not wrapped in {% raw %}.
+check_liquid_in_code() {
+  local hits count
+  hits="$(for f in $_posts; do
+    awk "$_AWK_STRIP_CODE"'
+      # Drop {% raw %}...{% endraw %} regions; "raw" carries over lines.
+      function unraw(s,   out) {
+        out = ""
+        while (match(s, raw ? "[{]%-?[ \t]*endraw[ \t]*-?%[}]" : "[{]%-?[ \t]*raw[ \t]*-?%[}]")) {
+          if (!raw) out = out substr(s, 1, RSTART - 1)
+          s = substr(s, RSTART + RLENGTH)
+          raw = !raw
+        }
+        return raw ? out : out s
+      }
+      function tags(s) { return gsub(/[{][{%]/, "&", s) }
+      FNR == 1 { fm = 0; raw = 0; fence = ""; off = 0 }
+      /^---[[:space:]]*$/ && fm < 2 { fm++; next }
+      fm == 1 { if ($0 ~ /^render_with_liquid:[[:space:]]*false/) off = 1; next }
+      off { next }
+      {
+        s = unraw($0)
+        if (match($0, /^[[:space:]]*(````*|~~~~*)/)) {
+          mark = substr($0, RSTART, RLENGTH); sub(/^[[:space:]]*/, "", mark)
+          if (fence == "") { fence = mark; next }
+          if (index(mark, fence) == 1) { fence = ""; next }
+        }
+        if (fence != "" ? tags(s) : tags(s) > tags(strip_code_spans(s)))
+          print FILENAME ":" FNR ": " $0
+      }
+    ' "$f"
+  done)"
+  count=0
+  [[ -n $hits ]] && count="$(printf '%s\n' "$hits" | grep -c .)"
+  echo "liquid-in-code: $count line(s) of post code hold a Liquid tag outside a raw block (rule: any >0 fails)"
+  if ((count > 0)); then
+    echo "error: Liquid evaluates these before Markdown, so readers do not see the sample as written:" >&2
+    printf '%s\n' "$hits" | sed 's/^/       /' >&2
+    echo "       Wrap the literal {{ ... }} or {% ... %} in {% raw %}...{% endraw %}." >&2
+    exit 1
+  fi
+}
+
 # The product these posts used to call "Pulse" (coming soon) shipped as Hive,
 # https://hivefleet.dev, and on 2026-11-27 every mention was renamed: 162 in 45
 # files (157 of them in 41 posts), the two posts about it included (their old
@@ -1826,6 +1873,7 @@ main() {
   check_today_not_future
   check_old_product_name
   check_raw_generic_tags
+  check_liquid_in_code
 
   # clean up
   if [[ -d $SITE_DIR ]]; then

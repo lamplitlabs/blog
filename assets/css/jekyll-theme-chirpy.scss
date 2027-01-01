@@ -302,3 +302,19 @@ a.popup + em {
   color: inherit !important;
   background-color: transparent !important;
 }
+
+/* The Mastodon share control carries text for a screen reader only. The theme's
+   stylesheet has no .visually-hidden rule, so hide it here, and drop the
+   underline the component draws on its link around the icon. */
+.share-mastodon {
+  --wc-stm-link-text-decoration: none;
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

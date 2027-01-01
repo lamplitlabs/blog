@@ -2,6 +2,8 @@
   Search loader: overrides the one in jekyll-theme-chirpy 7.6.0.
   The two captures below are the theme's; the script ranks the matches itself
   instead of calling Simple-Jekyll-Search, which keeps the first ten in date order.
+  The index holds the full text of every post, so it is fetched when a reader
+  opens the search box, not on every page view.
 -->
 
 {% capture result_elem %}
@@ -29,7 +31,9 @@
     const template = `{{ result_elem | strip_newlines }}`;
     const notFound = `{{ not_found }}`;
     const field = (value) => String(value || '').toLowerCase();
+    const message = (text) => `<p class="mt-5">${text}</p>`;
     let posts = null; /* null until the index has loaded */
+    let loading = false;
 
     const rank = (post, words) => {
       const title = field(post.title);
@@ -48,7 +52,12 @@
     const search = () => {
       const words = field(input.value).split(/\s+/).filter(Boolean);
       results.innerHTML = '';
-      if (!posts || !words.length) return;
+      if (!words.length) return;
+      if (!posts) {
+        results.innerHTML = message('Loading search…');
+        load();
+        return;
+      }
       /* The index lists the newest post first and the sort is stable. */
       const found = posts
         .map((post) => ({ post, score: rank(post, words) }))
@@ -65,9 +74,24 @@
         : notFound;
     };
 
+    /* Runs once; after a failure the next focus or key press tries again. */
+    const load = () => {
+      if (posts || loading) return;
+      loading = true;
+      fetch('{{ '/assets/js/data/search.json' | relative_url }}')
+        .then((response) => {
+          if (!response.ok) throw new Error(response.status);
+          return response.json();
+        })
+        .then((json) => { posts = json; search(); })
+        .catch(() => {
+          if (input.value.trim()) results.innerHTML = message('Search could not load. Type again to retry.');
+        })
+        .finally(() => { loading = false; });
+    };
+
+    /* The phone layout's search button focuses the box too. */
+    input.addEventListener('focus', load);
     input.addEventListener('input', search);
-    fetch('{{ '/assets/js/data/search.json' | relative_url }}')
-      .then((response) => response.json())
-      .then((json) => { posts = json; search(); });
   });
 </script>

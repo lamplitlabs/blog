@@ -88,13 +88,13 @@ jobs:
         Xvfb :99 -screen 0 1024x768x24 &
         export DISPLAY=:99
         sleep 3
-        for i in $(seq 0 $(( ${{ steps.count.outputs.count }} - 1 ))); do
+        for i in $(seq 0 $(( ${% raw %}{{ steps.count.outputs.count }}{% endraw %} - 1 ))); do
           ./squashfs-root/drawio -x -f png --page-index $i -o docs/images/deathstar-blueprint-page-$i.png docs/drawio/deathstar-blueprint.drawio
         done
 
     - name: Commit and Push Exported Images
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${% raw %}{{ secrets.GITHUB_TOKEN }}{% endraw %}
       run: |
         git config --global user.name "github-actions"
         git config --global user.email "github-actions@github.com"

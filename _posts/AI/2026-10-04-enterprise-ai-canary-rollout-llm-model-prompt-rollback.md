@@ -77,7 +77,7 @@ Once shadow looks sane, send real users to it. We do the split in Azure API Mana
 ```xml
 <inbound>
   <set-variable name="roll" value="@(new Random().Next(0, 100))" />
-  <set-variable name="canaryWeight" value="{{canary-weight}}" />
+  <set-variable name="canaryWeight" value="{% raw %}{{canary-weight}}{% endraw %}" />
   <choose>
     <when condition="@(int.Parse((string)context.Variables["roll"]) < int.Parse((string)context.Variables["canaryWeight"]))">
       <set-backend-service backend-id="aoai-canary" />

@@ -33,28 +33,28 @@ parameters:
 jobs:
   - job: ValidateAndDeploy
     pool:
-      vmImage: ${{ parameters.VmImage }}
+      vmImage: ${% raw %}{{ parameters.VmImage }}{% endraw %}
     steps:
       - checkout: self
       - task: PowerShell@2
         displayName: Replace Tokens
         inputs:
           filePath: "pipelines/scripts/ReplaceToken.ps1"
-          arguments: -folderPath ${{ parameters.PoliciesFolderPath }}  -keysToReplace ${{ parameters.KeysToReplace }}
+          arguments: -folderPath ${% raw %}{{ parameters.PoliciesFolderPath }}{% endraw %}  -keysToReplace ${% raw %}{{ parameters.KeysToReplace }}{% endraw %}
           pwsh: true
 
       - task: PowerShell@2
         displayName: Validate policies
         inputs:
           filePath: "pipelines/scripts/ValidateXml.ps1"
-          arguments: ${{ parameters.PoliciesFolderPath }}
+          arguments: ${% raw %}{{ parameters.PoliciesFolderPath }}{% endraw %}
           pwsh: true
 
       - task: PowerShell@2
         displayName: Deploy policies
         inputs:
           filePath: "pipelines/scripts/Deploy.ps1"
-          arguments: $(ClientId) $(ClientSecret) $(TenantId) ${{ parameters.PoliciesFolderPath }}
+          arguments: $(ClientId) $(ClientSecret) $(TenantId) ${% raw %}{{ parameters.PoliciesFolderPath }}{% endraw %}
           pwsh: true
 ```
 

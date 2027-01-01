@@ -1,0 +1,30 @@
+The agent reads the file, then plans: timeout = 60
+$ cat settings.py      # by the time it writes
+    region = 'eu'
+    retries = 3
+    timeout = 30
+    debug = False
+
+$ write the whole file
+    retries = 3
+    timeout = 60
+    debug = False
+
+$ replace line 2
+    region = 'eu'
+    timeout = 60
+    timeout = 30
+    debug = False
+
+$ replace 'timeout = 30', found once
+    region = 'eu'
+    retries = 3
+    timeout = 60
+    debug = False
+
+$ safe_edit.write -> merged
+    region = 'eu'
+    retries = 3
+    timeout = 60
+    debug = False
+

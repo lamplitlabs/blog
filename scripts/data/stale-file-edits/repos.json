@@ -1,0 +1,32 @@
+{
+ "git": {
+  "head": "b8df996a24bc06948c56486b388fbc1434fcb18b",
+  "merges": 3000,
+  "merges_with_shared_file": 1581,
+  "cases": 4216
+ },
+ "cargo": {
+  "head": "f4ff71ccbdaaa1ab8c5f1c317ef29b2d4ce8a96b",
+  "merges": 3000,
+  "merges_with_shared_file": 417,
+  "cases": 700
+ },
+ "prometheus": {
+  "head": "6078d907a3982218e9db19b6155fde52fb93a464",
+  "merges": 3000,
+  "merges_with_shared_file": 952,
+  "cases": 2525
+ },
+ "pytest": {
+  "head": "38878cdfb9bc8b4a0a7a46eca42c1f1f50044d0f",
+  "merges": 3000,
+  "merges_with_shared_file": 569,
+  "cases": 1202
+ },
+ "hive": {
+  "head": "4dcc63d1a832ee6b93ee50e0d86a4e5e68773e62",
+  "merges": 1026,
+  "merges_with_shared_file": 282,
+  "cases": 1821
+ }
+}

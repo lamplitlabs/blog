@@ -1,0 +1,410 @@
+{
+ "cases": 10464,
+ "all": {
+  "whole_file": {
+   "same": 138,
+   "differs": 10326,
+   "refused": 0
+  },
+  "line_numbers": {
+   "same": 3767,
+   "differs": 6379,
+   "refused": 318
+  },
+  "search_min": {
+   "same": 8313,
+   "differs": 182,
+   "refused": 1969
+  },
+  "search_3": {
+   "same": 7682,
+   "differs": 75,
+   "refused": 2707
+  },
+  "git_apply": {
+   "same": 7672,
+   "differs": 53,
+   "refused": 2739
+  },
+  "merge_file": {
+   "same": 8417,
+   "differs": 67,
+   "refused": 1980
+  }
+ },
+ "repos": {
+  "git": {
+   "cases": 4216,
+   "whole_file": {
+    "same": 12,
+    "differs": 4204,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 1550,
+    "differs": 2621,
+    "refused": 45
+   },
+   "search_min": {
+    "same": 3827,
+    "differs": 45,
+    "refused": 344
+   },
+   "search_3": {
+    "same": 3551,
+    "differs": 17,
+    "refused": 648
+   },
+   "git_apply": {
+    "same": 3549,
+    "differs": 17,
+    "refused": 650
+   },
+   "merge_file": {
+    "same": 3829,
+    "differs": 22,
+    "refused": 365
+   }
+  },
+  "cargo": {
+   "cases": 700,
+   "whole_file": {
+    "same": 3,
+    "differs": 697,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 386,
+    "differs": 307,
+    "refused": 7
+   },
+   "search_min": {
+    "same": 686,
+    "differs": 0,
+    "refused": 14
+   },
+   "search_3": {
+    "same": 656,
+    "differs": 0,
+    "refused": 44
+   },
+   "git_apply": {
+    "same": 656,
+    "differs": 0,
+    "refused": 44
+   },
+   "merge_file": {
+    "same": 700,
+    "differs": 0,
+    "refused": 0
+   }
+  },
+  "prometheus": {
+   "cases": 2525,
+   "whole_file": {
+    "same": 99,
+    "differs": 2426,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 1081,
+    "differs": 1389,
+    "refused": 55
+   },
+   "search_min": {
+    "same": 1980,
+    "differs": 87,
+    "refused": 458
+   },
+   "search_3": {
+    "same": 1814,
+    "differs": 33,
+    "refused": 678
+   },
+   "git_apply": {
+    "same": 1810,
+    "differs": 15,
+    "refused": 700
+   },
+   "merge_file": {
+    "same": 2071,
+    "differs": 20,
+    "refused": 434
+   }
+  },
+  "pytest": {
+   "cases": 1202,
+   "whole_file": {
+    "same": 5,
+    "differs": 1197,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 500,
+    "differs": 681,
+    "refused": 21
+   },
+   "search_min": {
+    "same": 1110,
+    "differs": 15,
+    "refused": 77
+   },
+   "search_3": {
+    "same": 1025,
+    "differs": 6,
+    "refused": 171
+   },
+   "git_apply": {
+    "same": 1022,
+    "differs": 1,
+    "refused": 179
+   },
+   "merge_file": {
+    "same": 1123,
+    "differs": 1,
+    "refused": 78
+   }
+  },
+  "hive": {
+   "cases": 1821,
+   "whole_file": {
+    "same": 19,
+    "differs": 1802,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 250,
+    "differs": 1381,
+    "refused": 190
+   },
+   "search_min": {
+    "same": 710,
+    "differs": 35,
+    "refused": 1076
+   },
+   "search_3": {
+    "same": 636,
+    "differs": 19,
+    "refused": 1166
+   },
+   "git_apply": {
+    "same": 635,
+    "differs": 20,
+    "refused": 1166
+   },
+   "merge_file": {
+    "same": 694,
+    "differs": 24,
+    "refused": 1103
+   }
+  }
+ },
+ "clean": {
+  "cases": 8484,
+  "whole_file": {
+   "same": 56,
+   "differs": 8428,
+   "refused": 0
+  },
+  "line_numbers": {
+   "same": 3668,
+   "differs": 4730,
+   "refused": 86
+  },
+  "search_min": {
+   "same": 8133,
+   "differs": 74,
+   "refused": 277
+  },
+  "search_3": {
+   "same": 7666,
+   "differs": 48,
+   "refused": 770
+  },
+  "git_apply": {
+   "same": 7661,
+   "differs": 49,
+   "refused": 774
+  },
+  "merge_file": {
+   "same": 8417,
+   "differs": 67,
+   "refused": 0
+  }
+ },
+ "conflict": {
+  "cases": 1980,
+  "whole_file": {
+   "same": 82,
+   "differs": 1898,
+   "refused": 0
+  },
+  "line_numbers": {
+   "same": 99,
+   "differs": 1649,
+   "refused": 232
+  },
+  "search_min": {
+   "same": 180,
+   "differs": 108,
+   "refused": 1692
+  },
+  "search_3": {
+   "same": 16,
+   "differs": 27,
+   "refused": 1937
+  },
+  "git_apply": {
+   "same": 11,
+   "differs": 4,
+   "refused": 1965
+  },
+  "merge_file": {
+   "same": 0,
+   "differs": 0,
+   "refused": 1980
+  }
+ },
+ "bands": {
+  "1-5": {
+   "cases": 3096,
+   "whole_file": {
+    "same": 72,
+    "differs": 3024,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 1668,
+    "differs": 1412,
+    "refused": 16
+   },
+   "search_min": {
+    "same": 2455,
+    "differs": 25,
+    "refused": 616
+   },
+   "search_3": {
+    "same": 2317,
+    "differs": 3,
+    "refused": 776
+   },
+   "git_apply": {
+    "same": 2315,
+    "differs": 4,
+    "refused": 777
+   },
+   "merge_file": {
+    "same": 2457,
+    "differs": 6,
+    "refused": 633
+   }
+  },
+  "6-20": {
+   "cases": 2941,
+   "whole_file": {
+    "same": 42,
+    "differs": 2899,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 1193,
+    "differs": 1645,
+    "refused": 103
+   },
+   "search_min": {
+    "same": 2428,
+    "differs": 50,
+    "refused": 463
+   },
+   "search_3": {
+    "same": 2281,
+    "differs": 20,
+    "refused": 640
+   },
+   "git_apply": {
+    "same": 2281,
+    "differs": 14,
+    "refused": 646
+   },
+   "merge_file": {
+    "same": 2472,
+    "differs": 18,
+    "refused": 451
+   }
+  },
+  "21-100": {
+   "cases": 2960,
+   "whole_file": {
+    "same": 21,
+    "differs": 2939,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 737,
+    "differs": 2067,
+    "refused": 156
+   },
+   "search_min": {
+    "same": 2333,
+    "differs": 46,
+    "refused": 581
+   },
+   "search_3": {
+    "same": 2110,
+    "differs": 20,
+    "refused": 830
+   },
+   "git_apply": {
+    "same": 2103,
+    "differs": 13,
+    "refused": 844
+   },
+   "merge_file": {
+    "same": 2372,
+    "differs": 18,
+    "refused": 570
+   }
+  },
+  "over 100": {
+   "cases": 1467,
+   "whole_file": {
+    "same": 3,
+    "differs": 1464,
+    "refused": 0
+   },
+   "line_numbers": {
+    "same": 169,
+    "differs": 1255,
+    "refused": 43
+   },
+   "search_min": {
+    "same": 1097,
+    "differs": 61,
+    "refused": 309
+   },
+   "search_3": {
+    "same": 974,
+    "differs": 32,
+    "refused": 461
+   },
+   "git_apply": {
+    "same": 973,
+    "differs": 22,
+    "refused": 472
+   },
+   "merge_file": {
+    "same": 1116,
+    "differs": 25,
+    "refused": 326
+   }
+  }
+ },
+ "twice": {
+  "whole_file": 5,
+  "line_numbers": 288,
+  "search_min": 9,
+  "search_3": 3,
+  "git_apply": 2,
+  "merge_file": 0
+ }
+}

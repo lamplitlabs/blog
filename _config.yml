@@ -190,6 +190,7 @@ exclude:
   - "*.gemspec"
   - tools
   - scripts
+  - scratch
   - README.md
   - LICENSE
   - template

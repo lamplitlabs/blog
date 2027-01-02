@@ -318,3 +318,11 @@ a.popup + em {
     white-space: nowrap;
   }
 }
+
+/*
+  Home page cards: show the whole header picture. The theme fills a box that is
+  narrower than the picture on wider screens, which cut the words off its sides.
+*/
+#post-list .card .preview-img img {
+  object-fit: contain;
+}

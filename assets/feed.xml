@@ -8,7 +8,8 @@ permalink: /feed.xml
 # "a page with <|im_start|>user ..." put a raw '<' inside <summary> and made
 # the feed unparseable XML. Every text value is now passed through xml_escape
 # where it is written, and the whole-feed '&' replace is dropped (it would
-# otherwise turn the escaped '&lt;' into '&amp;lt;').
+# otherwise turn the escaped '&lt;' into '&amp;lt;'). A summary that already
+# writes '&lt;' or '&gt;' is turned back into characters first, for the same reason.
 ---
 
 <feed xmlns="http://www.w3.org/2005/Atom">
@@ -52,7 +53,8 @@ permalink: /feed.xml
   {% endif %}
 
   {% capture post_summary %}{% include post-summary.html max_length=400 %}{% endcapture %}
-  <summary>{{ post_summary | strip | xml_escape }}</summary>
+  {% assign post_summary = post_summary | strip | replace: '&lt;', '<' | replace: '&gt;', '>' %}
+  <summary>{{ post_summary | xml_escape }}</summary>
 
   </entry>
 {% endfor %}

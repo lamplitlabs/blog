@@ -82,7 +82,9 @@
         <i class="far fa-file-lines fa-fw me-1"></i>
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
         {%- if post.description %}
-        <span class="text-muted"> — {{ post.description | strip_html | strip_newlines | truncate: 100 }}</span>
+        {%- comment -%} Turn &lt; and &gt; into characters first, so the cut never lands inside one. {%- endcomment -%}
+        {%- assign summary = post.description | replace: '&lt;', '<' | replace: '&gt;', '>' %}
+        <span class="text-muted"> — {{ summary | strip_newlines | truncate: 100 | escape_once }}</span>
         {%- endif %}
       </li>
       {%- endfor %}

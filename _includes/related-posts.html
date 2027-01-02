@@ -1,10 +1,11 @@
 {%- comment -%}
   This file replaces the theme's own _includes/related-posts.html
-  (jekyll-theme-chirpy 7.6). Only the block's id differs: many posts end with
+  (jekyll-theme-chirpy 7.6). The block's id differs: many posts end with
   their own "Related posts" heading, which gets id="related-posts", so the
   theme's id appeared twice on the page. The theme's styles for the block follow
-  the new id in assets/css/jekyll-theme-chirpy.scss. Keep the rest in step with
-  the theme when it is upgraded.
+  the new id in assets/css/jekyll-theme-chirpy.scss. The summary is also passed
+  through escape_once, so a description naming Span<T> shows as written. Keep
+  the rest in step with the theme when it is upgraded.
 {%- endcomment -%}
 <!-- Recommend the other 3 posts according to the tags and categories of the current post. -->
 
@@ -90,7 +91,8 @@
               {% include datetime.html date=post.date lang=include.lang %}
               <h4 class="pt-0 my-2">{{ post.title }}</h4>
               <div class="text-muted">
-                <p>{% include post-summary.html %}</p>
+                {% capture post_summary %}{% include post-summary.html %}{% endcapture %}
+                <p>{{ post_summary | escape_once }}</p>
               </div>
             </div>
           </a>

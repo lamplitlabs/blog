@@ -75,11 +75,29 @@ Reading the table honestly:
 
 ## Step 3: Buy down the lock-in before you need it
 
-The audit gives you a to-do list that is far cheaper than the exit. We did these three in one sprint, about $22k of time, and they cut the unmitigated exit for option A from $105k to roughly $41k:
+The audit gives you a to-do list that is far cheaper than the exit. We did these three in one sprint, about $22k of time, and they cut the exit for option A from $105k to roughly $68k:
 
 1. **Store raw chunk text next to every vector, and make re-embedding a batch job that already exists.** We wrote the job, ran it once against the self-hosted `bge-m3` on the vLLM node (11 hours, $62 of GPU) and kept the second index cold. The 3 for embeddings becomes a 1.
 2. **Put every prompt behind the golden-set gate against two models.** The CI step runs the 400 items against `gpt-4o-mini` and against Llama 3.1 70B weekly and fails if either drops below 0.88. Keeping the second model within two points means the re-tuning line shrinks from three weeks to one.
 3. **Own the gateway concerns.** Quotas, auth token exchange, token logging and the audit trail already live in APIM from the [quota and chargeback post]({% post_url AI/2026-10-05-enterprise-ai-apim-token-quotas-chargeback-azure-openai %}); we moved the content-filter decision behind the same policy so that swapping the backend does not change what the client sees. The 2s for auth and filtering become 1s.
+
+Here is option A's exit again, row by row. Only the four rows that these mitigations touch change; the two rows that are $0 for option A are left out.
+
+| Exit item | Before | Mitigated | Assumption |
+|---|---|---|---|
+| Client/API | $3,520 | $3,520 | Unchanged |
+| Prompt re-tuning | $39,600 | $13,200 | 3 engineers x 1 week, not 3 |
+| Re-embedding | $2,100 | $62 | One more full run of the existing job |
+| Re-index, dual-read | $8,800 | $8,800 | Unchanged: still needs live validation |
+| Content filter | $13,200 | $6,600 | Half the effort (estimate) |
+| Auth and quotas | $4,400 | $2,200 | Half the effort (estimate) |
+| Parallel run | $6,774 | $6,774 | Unchanged: still 2 months |
+| Platform stand-up | $26,400 | $26,400 | Unchanged: not one of the three |
+| **Total** | **$104,794** | **$67,556** | **$37,238 less** |
+
+The two halved rows are the softest numbers: they assume that a score going from 2 to 1 means half the work, which is an estimate and not a measured time. If those two rows did not shrink at all, the mitigated exit would be $76,356. Platform stand-up stays at full price because this post has no figure for how much of it the tagged self-hosted deployment (see the decision below) would save. The sprint's $22k is not in the table.
+
+*Updated 2 January 2027: this section used to quote a lower mitigated exit without showing the rows. That figure matches this table only if platform stand-up is left out, and none of the three mitigations covers it. The totals here and in the decision below now follow from the table.*
 
 Things we deliberately did **not** do: build a provider-abstraction layer over the SDK (the OpenAI-compatible surface already is that layer, and a homemade one is a maintenance tax), and avoid fine-tuning out of fear (if you fine-tune, prefer LoRA adapters on an open-weights model that you can export; a fine-tuned managed deployment is the one genuinely non-portable artifact).
 
@@ -87,9 +105,9 @@ Things we deliberately did **not** do: build a provider-abstraction layer over t
 
 An ADR with four lines of numbers beats a debate. Ours says:
 
-- Stay on **Azure OpenAI `gpt-4o-mini` pay-as-you-go** (option A). Three-year run + mitigated exit is **$80k**, lowest of the four.
+- Stay on **Azure OpenAI `gpt-4o-mini` pay-as-you-go** (option A). Three-year run + mitigated exit is **$107k** ($39,312 + $67,556), lowest of the four: the run cost alone is higher for each of the others, starting at $122k for option C. Adding the $22k sprint makes it $129k, still below option C's $186k with its unmitigated exit.
 - **No multi-year reservation** on either side until monthly volume is stable above 10 B tokens; the reservation savings are smaller than the exit they create.
-- The three mitigations above are **done and tested**, and the self-hosted path is a tagged deployment that the quarterly review re-runs against the golden set. Lock-in is now measured as "$41k and three weeks", reviewed every quarter, rather than feared.
+- The three mitigations above are **done and tested**, and the self-hosted path is a tagged deployment that the quarterly review re-runs against the golden set. Lock-in is now measured as "$68k and three weeks", reviewed every quarter, rather than feared. In the tables above, three weeks is one week of prompt re-tuning plus two weeks of dual-read validation; platform stand-up and the two-month parallel run come on top.
 
 Lock-in is not a property of the vendor. It is a property of how many of your own artifacts only make sense against one model. Count them, price them, and the Azure OpenAI vs self-hosted argument mostly answers itself.
 

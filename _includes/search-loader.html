@@ -33,8 +33,9 @@
     /* The index holds <, > and & as HTML entities and apostrophes and quotes as
        typographic ones. Match on what a reader can type; show the index as is. */
     const entities = { lt: '<', gt: '>', amp: '&', quot: '"', '#39': "'" };
-    const field = (value) => String(value || '')
-      .replace(/&(lt|gt|amp|quot|#39);/g, (_, name) => entities[name])
+    const decode = (value) => String(value || '')
+      .replace(/&(lt|gt|amp|quot|#39);/g, (_, name) => entities[name]);
+    const field = (value) => decode(value)
       .replace(/[\u2018\u2019]/g, "'")
       .replace(/[\u201c\u201d]/g, '"')
       .toLowerCase();
@@ -54,6 +55,51 @@
       return Object.values(text).some((value) => words.every((w) => value.includes(w))) ? 1 : 0;
     };
 
+    /* A phone shows about 130 characters of the text under a result. */
+    const LEAD = 30;
+    const SPAN = 90;
+    const escapeHtml = (value) => value.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+    /* Where the text mentions the words: the phrase as typed, else the first
+       stretch of SPAN characters that holds the most of them. -1 if none does. */
+    const mention = (content, words) => {
+      const phrase = words.join(' ');
+      const whole = content.indexOf(' ' + phrase);
+      if (whole >= 0) return whole + 1;
+      const exact = content.indexOf(phrase);
+      if (exact >= 0) return exact;
+      let best = -1;
+      let most = 0;
+      for (const word of words) {
+        for (let at = content.indexOf(word); at >= 0; at = content.indexOf(word, at + 1)) {
+          const near = content.slice(at, at + SPAN);
+          const count = words.filter((w) => near.includes(w)).length;
+          if (count > most) [best, most] = [at, count];
+          if (most === words.length) return best;
+        }
+      }
+      return best;
+    };
+
+    /* The passage that mentions the words, with the words in bold. */
+    const excerpt = (post, text, words) => {
+      const at = mention(text.content, words);
+      if (at < 0) return post.content;
+      const shown = decode(post.content);
+      const start = at <= LEAD ? 0 : shown.indexOf(' ', at - LEAD - 1) + 1;
+      const from = start > at ? at : start;
+      const passage = shown.slice(from, from + 300);
+      const plain = text.content.slice(from, from + 300);
+      let html = from ? '… ' : '';
+      for (let i = 0; i < passage.length;) {
+        const hit = words.filter((w) => plain.startsWith(w, i)).sort((a, b) => b.length - a.length)[0];
+        const part = escapeHtml(passage.slice(i, i + (hit ? hit.length : 1)));
+        html += hit ? `<strong>${part}</strong>` : part;
+        i += hit ? hit.length : 1;
+      }
+      return html;
+    };
+
     const search = () => {
       const words = field(input.value).split(/\s+/).filter(Boolean);
       results.innerHTML = '';
@@ -65,15 +111,17 @@
       }
       /* The index lists the newest post first and the sort is stable. */
       const found = posts
-        .map(({ post, text }) => ({ post, score: rank(text, words) }))
+        .map(({ post, text }) => ({ post, text, score: rank(text, words) }))
         .filter((hit) => hit.score > 0)
         .sort((a, b) => b.score - a.score)
         .slice(0, 10);
       results.innerHTML = found.length
-        ? found.map(({ post }) => template.replace(/\{(\w+)\}/g, (_, key) => {
+        ? found.map(({ post, text, score }) => template.replace(/\{(\w+)\}/g, (_, key) => {
             if (!post[key]) return '';
             if (key === 'categories') return `<div class="me-sm-4"><i class="far fa-folder fa-fw"></i>${post[key]}</div>`;
             if (key === 'tags') return `<div><i class="fa fa-tag fa-fw"></i>${post[key]}</div>`;
+            /* A title, tag or category match already shows its words. */
+            if (key === 'content' && score === 1) return excerpt(post, text, words);
             return post[key];
           })).join('')
         : notFound;

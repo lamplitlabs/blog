@@ -13,9 +13,9 @@ Posts here are written from hands-on work: debugging production issues, wiring u
 services, streaming responses from Azure OpenAI, and the small fixes that take an afternoon
 to find and a sentence to explain.
 
-Newer topics include [Rust](/categories/rust/) and [Go](/categories/go/) for
-systems work, the [AI SDLC](/categories/ai-sdlc/) (how teams build software
-with coding agents), [AI security](/categories/security/), and
+Newer topics include [Rust](/tags/rust/) and [Go](/tags/go/) for
+systems work, the [AI SDLC](/tags/ai-sdlc/) (how teams build software
+with coding agents), [AI security](/tags/ai-security/), and
 [model training and fine-tuning](/tags/fine-tuning/) (plus
 [model-training](/tags/model-training/) notes) for adapting models to your
 own data.
